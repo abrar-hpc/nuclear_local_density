@@ -67,17 +67,6 @@ doc: Doxyfile
 	@echo "Generating documentation..."
 	doxygen Doxyfile
 
-# Install dependencies
-install:
-	@echo "Updating package list"
-	sudo apt-get update
-	@echo "Installing Doxygen and graphviz"
-	sudo apt install doxygen graphviz
-	@echo "Installing miscellaneous packages"
-	sudo apt install ffmpeg cmake pkg-config
-	@echo "Installing Google Test"
-	sudo apt install libgtest-dev
-	@(cd /usr/src/googletest && sudo cmake . && sudo make)
 
 # Clean up build directory
 clean:
