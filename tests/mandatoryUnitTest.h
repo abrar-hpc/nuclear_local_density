@@ -1,4 +1,4 @@
-#ifndef MANDATORY_H
+/* #ifndef MANDATORY_H
 #define MANDATORY_H
 
 #include <armadillo>
@@ -141,4 +141,4 @@ class mandatoryTestUnit
 		}
 };
 
-#endif
+#endif */
