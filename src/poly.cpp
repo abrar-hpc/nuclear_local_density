@@ -11,10 +11,10 @@ arma::vec Poly::hermite(int n)
     return hermiteVals.row(n);
 }
 
-double Poly::evaluate(int n, double z) 
+double Poly::evaluateHermite(int n, double z) 
 {
 
-    arma::vec resultVec = arma::vec(n+1,arma::fill::zeros);
+    arma::vec resultVec = arma::zeros(n+1);
 
     resultVec[0] = 1;
     resultVec[1] = 2 * z;
@@ -35,15 +35,51 @@ arma::mat Poly::calcHermite(int n, arma::vec zVals)
     {
         for(size_t j = 0; j < zVals.n_elem; j++)
         {
-            hermiteVals[i, j] = evaluate(i, zVals[j]);
+            hermiteVals.row(i)[j] = evaluateHermite(i, zVals[j]);
         } 
     }
            
-    // return hermiteVals;
+    return hermiteVals;
 
 }
 
 arma::vec Poly::laguerre(int m, int n)
 {
     return laguerreVals.tube(m, n);
+}
+
+double Poly::evaluateLaguerre(int m, int n, double z) 
+{
+
+    arma::mat resultMat = arma::zeros(m+1,n+1);
+
+
+    resultMat.row(m)[0] = 1;
+    resultMat.row(m)[1] = 1 - m - z;
+
+    for (int i = 0; i < m + 1; i++)
+    {    for(int j = 2; j < n + 1; j++)
+        {
+            resultMat.row(i)[j] = (2 + (m - 1 - z) / n) * resultMat.row(i)[j-1] - (1 + (m-1)/n) * resultMat.row(i)[j-2];
+        }
+    }
+
+    return resultMat.row(m)[n];
+}
+
+arma::cube Poly::calcLaguerre(int m, int n, arma::vec zVals)
+{
+    laguerreVals.resize(m, n, zVals.n_elem);
+    for(int i = 0; i < m; i++)
+    {
+        for (int j = 0; j < n; j++){
+            for(size_t k = 0; k < zVals.n_elem; k++)
+            {
+                laguerreVals.tube(i,j)[k] = evaluateLaguerre(i, j, zVals[k]);
+            } 
+        }
+    }
+           
+    return laguerreVals;
+
 }
