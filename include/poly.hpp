@@ -17,11 +17,13 @@ public:
 
     arma::vec hermite(int n);
 
-    double evaluate(int n, double z);
+    double evaluateHermite(int n, double z);
 
     arma::mat calcHermite(int n, arma::vec zVals);
 
     arma::vec laguerre(int m, int n);
+
+    double evaluateLaguerre(int m, int n, double z);
 
     arma::cube calcLaguerre(int m, int n, arma::vec zVals);
 
