@@ -6,10 +6,15 @@ INCLUDE_DIR = include
 
 # Compiler
 CC = g++
-CFLAGS = -Wall -Werror -std=c++14 -O2 -I$(INCLUDE_DIR)
 
+STDFLAGS = -std=c++11
+STDFLAGS_TEST = -std=c++14
+
+CFLAGS = -Wall -Werror $(STDFLAGS) -O2 -I$(INCLUDE_DIR)
+
+CFLAGS_TEST = -Wall -Werror $(STDFLAGS_TEST) -I$(INCLUDE_DIR)
 # Linker flags
-LDFLAGS = -larmadillo -lopenblas -llapack
+LDFLAGS = -larmadillo -lopenblas -llapack -lgsl -lgslcblas
 
 # Target executable
 TARGET = $(BUILD_DIR)/main
@@ -23,12 +28,13 @@ GTEST_CFLAGS = $(shell pkg-config --cflags gtest)
 GTEST_LIBS = $(shell pkg-config --libs gtest)
 
 # Test source and object files
-TEST_SOURCES = $(wildcard $(TEST_DIR)/*_test.cpp)
+TEST_SOURCES = $(wildcard $(TEST_DIR)/*Test.cpp)
 TEST_OBJECTS = $(TEST_SOURCES:$(TEST_DIR)/%.cpp=$(BUILD_DIR)/%.o)
 TEST_EXECUTABLES = $(TEST_OBJECTS:$(BUILD_DIR)/%.o=$(BUILD_DIR)/%)
 
 # Default target: Build the main program
 all: $(TARGET)
+all-dev: install-dev doc clean all			# For development purposes only
 
 # Link the target executable
 $(TARGET): $(OBJECTS) $(BUILD_DIR)/main.o
@@ -48,18 +54,18 @@ $(BUILD_DIR)/%.o: $(SRC_DIR)/%.cpp
 # Compile test source files
 $(BUILD_DIR)/%.o: $(TEST_DIR)/%.cpp
 	@mkdir -p $(BUILD_DIR)
-	$(CC) $(CFLAGS) $(GTEST_CFLAGS) -I$(INCLUDE_DIR) -c $< -o $@
+	$(CC) $(CFLAGS_TEST) $(GTEST_CFLAGS) -I$(INCLUDE_DIR) -c $< -o $@
 
-# Link test executables
+# Link test executables (added gsl and gslcblas linking for test executables)
 $(BUILD_DIR)/%: $(BUILD_DIR)/%.o $(OBJECTS)
-	$(CC) $(CFLAGS) -o $@ $^ $(GTEST_LIBS) -lpthread
+	$(CC) $(CFLAGS) -o $@ $^ $(GTEST_LIBS) -lgtest -lgsl -lgslcblas -lpthread
 
 # Run all tests
 test: $(TEST_EXECUTABLES)
 	@echo "Running tests..."
 	@for test_exec in $(TEST_EXECUTABLES); do \
 		echo "Running $$test_exec..."; \
-		$$test_exec; \
+		$$test_exec --gtest_color=yes; \
 	done
 
 # Generate the documentation
@@ -67,9 +73,27 @@ doc: Doxyfile
 	@echo "Generating documentation..."
 	doxygen Doxyfile
 
+# Install dependencies
+install-dev:	# For development purposes only				
+
+	@echo "Updating package list"
+	sudo apt-get update
+	@echo "Installing Latex"
+	sudo apt install texlive-latex-base
+	@echo "Installing Armadillo, openblas and lapack and Boost"
+	sudo apt install libarmadillo-dev libopenblas-dev liblapack-dev libboost-all-dev libgsl-dev
+	@echo "Installing Doxygen and graphviz"
+	sudo apt install doxygen graphviz
+	@echo "Installing miscellaneous packages"
+	sudo apt install ffmpeg cmake pkg-config
+	@echo "Installing Google Test"
+	sudo apt install libgtest-dev
+	@(cd /usr/src/googletest && sudo cmake . && sudo make)
+	@echo "Installing Python requirements"
+	pip install -r requirements.txt
 
 # Clean up build directory
 clean:
-	rm -rf $(BUILD_DIR)
+	@rm -rf $(BUILD_DIR)
 
-.PHONY: all clean test doc install
+.PHONY: all clean test doc install-dev all-dev
