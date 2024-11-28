@@ -10,6 +10,7 @@ Basis::Basis(double b_perp, double bz, unsigned int N, double Q, double threshol
     {
         std::cerr << "Basis truncation parameters are too small." << std::endl;
     }
+    calculate_truncation();
 }
 
 
@@ -35,10 +36,29 @@ arma::vec Basis::rPart(arma::vec r, int m, int n) {
 }
 
 
-double Basis::v(int i){
+double Basis::nu(int i){
     return (N + 2) * std::pow(Q, 2.0 / 3) + 0.5 - i * Q;
 }
 
-void Basis::calculate_maxquantumnumbers(){
+void Basis::calculate_truncation(){
+
+    // Calcul de mMax
+    for(mMax = 0; nu(mMax) >= 1; ++mMax);
+    --mMax;
+
+    // Calcul de nMax pour chaque m
+    nMax = arma::ivec(mMax);  // Vecteur de mMax éléments
+    for (int m = 0; m < mMax; ++m) {
+        nMax[m] = static_cast<int>(0.5 * (mMax - m - 1) + 1);
+    }
+
+    // Calcul de n_zMax pour chaque (m, n)
+    n_zMax = arma::imat(mMax, nMax.max());
+    for (int m = 0; m < mMax; ++m) {
+        for (int n = 0; n < nMax[m]; ++n) {
+            n_zMax(m, n) = static_cast<int>(nu(m + 2 * n + 1));
+        }
+    }
+
 }
 

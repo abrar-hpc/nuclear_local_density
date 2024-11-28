@@ -26,9 +26,9 @@ public:
     arma::vec zPart(arma::vec z, int nz);
     arma::vec rPart(arma::vec r, int m, int n);
 
-    void calculate_maxquantumnumbers();
+    void calculate_truncation();
 
-    double v(int i);
+    double nu(int i);
 
     arma::mat basisFunc(int m, int n, int n_z, arma::vec z, arma::vec r);
 
