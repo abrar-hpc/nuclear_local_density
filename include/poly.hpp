@@ -4,19 +4,14 @@
 
 
 class Poly {
+private:
+    arma::mat hermitePolys;  
+    arma::cube laguerrePolys;
+
 public:
-    Poly();
+    void calcHermite(int maxOrder, arma::vec zVals);
+    arma::vec hermite(int n);
 
-    arma::mat hermiteVals;  
-    arma::cube laguerreVals; 
-
-    arma::vec hermite(int n);  
-    double evaluateHermite(int n, double z);  
-
-    void calcHermite(int n, arma::vec zVals); 
-
-    arma::vec laguerre(int m, int n); 
-    double evaluateLaguerre(int m, int n, double z);
-
-    void calcLaguerre(int m, int n, arma::vec zVals); 
+    void calcLaguerre(int maxM, int maxOrder, arma::vec zVals);
+    arma::vec laguerre(int m, int n);
 };
