@@ -6,9 +6,7 @@
 class Basis {
 private:
     double b_perp;  
-    double bz;
-    int n_max;
-    double m_max;   
+    double bz; 
     Poly poly;   
 
     unsigned int N;

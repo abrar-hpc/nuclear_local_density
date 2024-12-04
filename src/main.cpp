@@ -12,14 +12,9 @@ int main()
 {
     arma::mat rho;
     rho.load("data/rho.arma", arma::arma_ascii);
-    arma::vec rVals = {3.1, 2.3, 1.0, 0.0, 0.1, 4.3, 9.2, 13.7};
-    arma::vec zVals = {-10.1, -8.4, -1.0, 0.0, 0.1, 4.3, 9.2, 13.7};
+    arma::vec rVals = arma::linspace(0,15,100);
+    arma::vec zVals = arma::linspace(-100,100,100);
     Basis basis(1.935801664793151,      2.829683956491218,     14,     1.3);
     arma::mat result = calculate_density_naive(rho, basis, rVals, zVals);
-    nlohmann::json jsonResult;
-    jsonResult["result"] = arma::conv_to<std::vector<std::vector<double>>>::from(result);
-    std::ofstream outFile("data/results.json");
-    outFile << jsonResult.dump(4);
-    outFile.close();
-    return 0;
+    save_density(result, rVals, zVals, "data/density.json");
 }
