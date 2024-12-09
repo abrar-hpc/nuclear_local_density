@@ -12,9 +12,11 @@ int main()
 {
     arma::mat rho;
     rho.load("data/rho.arma", arma::arma_ascii);
-    arma::vec rVals = arma::linspace(0,15,100);
-    arma::vec zVals = arma::linspace(-100,100,100);
+    arma::vec rVals = arma::linspace(-10,10,32);
+    arma::vec zVals = arma::linspace(-10,10,32);
     Basis basis(1.935801664793151,      2.829683956491218,     14,     1.3);
-    arma::mat result = calculate_density_naive(rho, basis, rVals, zVals);
-    save_density(result, rVals, zVals, "data/density.json");
+    Density density;
+    arma::mat result = desnity.calculate_density_naive(rho, basis, rVals, zVals);
+
+    density.save_density(result, rVals, zVals, "data/density.json");
 }

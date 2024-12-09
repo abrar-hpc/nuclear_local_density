@@ -1,0 +1,28 @@
+\doxysection{main.\+cpp}
+\hypertarget{main_8cpp_source}{}\label{main_8cpp_source}\index{src/main.cpp@{src/main.cpp}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00001}00001\ \textcolor{comment}{//\ \#include\ <iostream>}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00002}00002\ \textcolor{preprocessor}{\#include\ "{}poly.hpp"{}}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00003}00003\ \textcolor{preprocessor}{\#include\ "{}basis.hpp"{}}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00004}00004\ \textcolor{preprocessor}{\#include\ "{}density.hpp"{}}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00005}00005\ \textcolor{preprocessor}{\#include\ "{}json.hpp"{}}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00006}00006\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00007}00007\ \textcolor{preprocessor}{\#include\ <armadillo>}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00008}00008\ \textcolor{keyword}{using\ }json\ =\ nlohmann::json;}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00009}00009\ \textcolor{comment}{//\ \#include\ "{}1d\_oscillator.hpp"{}}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00010}00010\ \textcolor{comment}{//\ \#include\ <iomanip>}}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00011}00011\ \textcolor{keywordtype}{int}\ main()}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00012}00012\ \{}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00013}00013\ \ \ \ \ arma::mat\ rho;}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00014}00014\ \ \ \ \ rho.load(\textcolor{stringliteral}{"{}data/rho.arma"{}},\ arma::arma\_ascii);}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00015}00015\ \ \ \ \ arma::vec\ rVals\ =\ arma::linspace(-\/10,10,32);}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00016}00016\ \ \ \ \ arma::vec\ zVals\ =\ arma::linspace(-\/10,10,32);}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00017}00017\ \ \ \ \ \mbox{\hyperlink{classBasis}{Basis}}\ basis(1.935801664793151,\ \ \ \ \ \ 2.829683956491218,\ \ \ \ \ 14,\ \ \ \ \ 1.3);}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00018}00018\ \ \ \ \ \mbox{\hyperlink{classDensity}{Density}}\ density;}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00019}00019\ \ \ \ \ arma::mat\ result\ =\ desnity.\mbox{\hyperlink{classDensity_a31bb7a688fed990f2a0d860546c0d6f7}{calculate\_density\_naive}}(rho,\ basis,\ rVals,\ zVals);}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00020}00020\ }
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00021}00021\ \ \ \ \ density.\mbox{\hyperlink{classDensity_aaa1f22f6b5854d3425b9f72745be1bc9}{save\_density}}(result,\ rVals,\ zVals,\ \textcolor{stringliteral}{"{}data/density.json"{}});}
+\DoxyCodeLine{\Hypertarget{main_8cpp_source_l00022}00022\ \}}
+
+\end{DoxyCode}

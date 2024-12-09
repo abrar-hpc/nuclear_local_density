@@ -1,0 +1,152 @@
+\doxysection{Density Class Reference}
+\hypertarget{classDensity}{}\label{classDensity}\index{Density@{Density}}
+
+
+Class for calculating and manipulating nuclear density.  
+
+
+
+
+{\ttfamily \#include $<$density.\+hpp$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+arma\+::mat \mbox{\hyperlink{classDensity_a31bb7a688fed990f2a0d860546c0d6f7}{calculate\+\_\+density\+\_\+naive}} (const arma\+::mat \&rho, const \mbox{\hyperlink{classBasis}{Basis}} \&basis, const arma\+::vec \&r\+Vals, const arma\+::vec \&z\+Vals)
+\begin{DoxyCompactList}\small\item\em Calculate density using a naive approach (2D) \end{DoxyCompactList}\item 
+arma\+::mat \mbox{\hyperlink{classDensity_ae9dc88a78e972cf6c8de6df601ebce74}{calculate\+\_\+density\+\_\+opt}} (const arma\+::mat \&rho, const \mbox{\hyperlink{classBasis}{Basis}} \&basis, const arma\+::vec \&r\+Vals, const arma\+::vec \&z\+Vals)
+\begin{DoxyCompactList}\small\item\em Calculate density using an optimized approach (2D) \end{DoxyCompactList}\item 
+arma\+::cube \mbox{\hyperlink{classDensity_ab48448457a37659735719fc7380ac3f3}{calculate\+\_\+density\+\_\+naive}} (const arma\+::mat \&rho, const \mbox{\hyperlink{classBasis}{Basis}} \&basis, const arma\+::vec \&x\+Vals, const arma\+::vec \&y\+Vals, const arma\+::vec \&z\+Vals)
+\begin{DoxyCompactList}\small\item\em Calculate density using a naive approach (3D) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDensity_aaa1f22f6b5854d3425b9f72745be1bc9}{save\+\_\+density}} (const arma\+::mat \&result, const arma\+::vec \&r\+Vals, const arma\+::vec \&z\+Vals, const std\+::string \&filename)
+\begin{DoxyCompactList}\small\item\em Save calculated density to a file. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classDensity_a99046638cef631a4c7d9ad4f476ef749}{cube\+To\+Df3}} (const arma\+::cube \&m)
+\begin{DoxyCompactList}\small\item\em Convert a 3D cube to DF3 format. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Class for calculating and manipulating nuclear density. 
+
+Definition at line \mbox{\hyperlink{density_8hpp_source_l00009}{9}} of file \mbox{\hyperlink{density_8hpp_source}{density.\+hpp}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classDensity_a31bb7a688fed990f2a0d860546c0d6f7}\label{classDensity_a31bb7a688fed990f2a0d860546c0d6f7} 
+\index{Density@{Density}!calculate\_density\_naive@{calculate\_density\_naive}}
+\index{calculate\_density\_naive@{calculate\_density\_naive}!Density@{Density}}
+\doxysubsubsection{\texorpdfstring{calculate\_density\_naive()}{calculate\_density\_naive()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily arma\+::mat Density\+::calculate\+\_\+density\+\_\+naive (\begin{DoxyParamCaption}\item[{const arma\+::mat \&}]{rho,  }\item[{const \mbox{\hyperlink{classBasis}{Basis}} \&}]{basis,  }\item[{const arma\+::vec \&}]{r\+Vals,  }\item[{const arma\+::vec \&}]{z\+Vals }\end{DoxyParamCaption})}
+
+
+
+Calculate density using a naive approach (2D) 
+
+
+\begin{DoxyParams}{Parameters}
+{\em rho} & \doxylink{classDensity}{Density} matrix \\
+\hline
+{\em basis} & \doxylink{classBasis}{Basis} object \\
+\hline
+{\em r\+Vals} & Vector of r values \\
+\hline
+{\em z\+Vals} & Vector of z values \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+arma\+::mat Calculated density 
+\end{DoxyReturn}
+\Hypertarget{classDensity_ab48448457a37659735719fc7380ac3f3}\label{classDensity_ab48448457a37659735719fc7380ac3f3} 
+\index{Density@{Density}!calculate\_density\_naive@{calculate\_density\_naive}}
+\index{calculate\_density\_naive@{calculate\_density\_naive}!Density@{Density}}
+\doxysubsubsection{\texorpdfstring{calculate\_density\_naive()}{calculate\_density\_naive()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily arma\+::cube Density\+::calculate\+\_\+density\+\_\+naive (\begin{DoxyParamCaption}\item[{const arma\+::mat \&}]{rho,  }\item[{const \mbox{\hyperlink{classBasis}{Basis}} \&}]{basis,  }\item[{const arma\+::vec \&}]{x\+Vals,  }\item[{const arma\+::vec \&}]{y\+Vals,  }\item[{const arma\+::vec \&}]{z\+Vals }\end{DoxyParamCaption})}
+
+
+
+Calculate density using a naive approach (3D) 
+
+
+\begin{DoxyParams}{Parameters}
+{\em rho} & \doxylink{classDensity}{Density} matrix \\
+\hline
+{\em basis} & \doxylink{classBasis}{Basis} object \\
+\hline
+{\em x\+Vals} & Vector of x values \\
+\hline
+{\em y\+Vals} & Vector of y values \\
+\hline
+{\em z\+Vals} & Vector of z values \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+arma\+::cube Calculated density 
+\end{DoxyReturn}
+\Hypertarget{classDensity_ae9dc88a78e972cf6c8de6df601ebce74}\label{classDensity_ae9dc88a78e972cf6c8de6df601ebce74} 
+\index{Density@{Density}!calculate\_density\_opt@{calculate\_density\_opt}}
+\index{calculate\_density\_opt@{calculate\_density\_opt}!Density@{Density}}
+\doxysubsubsection{\texorpdfstring{calculate\_density\_opt()}{calculate\_density\_opt()}}
+{\footnotesize\ttfamily arma\+::mat Density\+::calculate\+\_\+density\+\_\+opt (\begin{DoxyParamCaption}\item[{const arma\+::mat \&}]{rho,  }\item[{const \mbox{\hyperlink{classBasis}{Basis}} \&}]{basis,  }\item[{const arma\+::vec \&}]{r\+Vals,  }\item[{const arma\+::vec \&}]{z\+Vals }\end{DoxyParamCaption})}
+
+
+
+Calculate density using an optimized approach (2D) 
+
+
+\begin{DoxyParams}{Parameters}
+{\em rho} & \doxylink{classDensity}{Density} matrix \\
+\hline
+{\em basis} & \doxylink{classBasis}{Basis} object \\
+\hline
+{\em r\+Vals} & Vector of r values \\
+\hline
+{\em z\+Vals} & Vector of z values \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+arma\+::mat Calculated density 
+\end{DoxyReturn}
+\Hypertarget{classDensity_a99046638cef631a4c7d9ad4f476ef749}\label{classDensity_a99046638cef631a4c7d9ad4f476ef749} 
+\index{Density@{Density}!cubeToDf3@{cubeToDf3}}
+\index{cubeToDf3@{cubeToDf3}!Density@{Density}}
+\doxysubsubsection{\texorpdfstring{cubeToDf3()}{cubeToDf3()}}
+{\footnotesize\ttfamily std\+::string Density\+::cube\+To\+Df3 (\begin{DoxyParamCaption}\item[{const arma\+::cube \&}]{m }\end{DoxyParamCaption})}
+
+
+
+Convert a 3D cube to DF3 format. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Input 3D cube \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+std\+::string DF3 formatted string 
+\end{DoxyReturn}
+\Hypertarget{classDensity_aaa1f22f6b5854d3425b9f72745be1bc9}\label{classDensity_aaa1f22f6b5854d3425b9f72745be1bc9} 
+\index{Density@{Density}!save\_density@{save\_density}}
+\index{save\_density@{save\_density}!Density@{Density}}
+\doxysubsubsection{\texorpdfstring{save\_density()}{save\_density()}}
+{\footnotesize\ttfamily void Density\+::save\+\_\+density (\begin{DoxyParamCaption}\item[{const arma\+::mat \&}]{result,  }\item[{const arma\+::vec \&}]{r\+Vals,  }\item[{const arma\+::vec \&}]{z\+Vals,  }\item[{const std\+::string \&}]{filename }\end{DoxyParamCaption})}
+
+
+
+Save calculated density to a file. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em result} & Calculated density matrix \\
+\hline
+{\em r\+Vals} & Vector of r values \\
+\hline
+{\em z\+Vals} & Vector of z values \\
+\hline
+{\em filename} & Name of the file to save the density \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+include/density.\+hpp\end{DoxyCompactItemize}

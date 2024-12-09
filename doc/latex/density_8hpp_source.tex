@@ -1,0 +1,23 @@
+\doxysection{density.\+hpp}
+\hypertarget{density_8hpp_source}{}\label{density_8hpp_source}\index{include/density.hpp@{include/density.hpp}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{density_8hpp_source_l00001}00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{\Hypertarget{density_8hpp_source_l00002}00002\ }
+\DoxyCodeLine{\Hypertarget{density_8hpp_source_l00003}00003\ \textcolor{preprocessor}{\#include\ <armadillo>}}
+\DoxyCodeLine{\Hypertarget{density_8hpp_source_l00004}00004\ \textcolor{preprocessor}{\#include\ "{}basis.hpp"{}}}
+\DoxyCodeLine{\Hypertarget{density_8hpp_source_l00005}00005\ }
+\DoxyCodeLine{\Hypertarget{density_8hpp_source_l00009}\mbox{\hyperlink{classDensity}{00009}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classDensity}{Density}}\ \{}
+\DoxyCodeLine{\Hypertarget{density_8hpp_source_l00010}00010\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{density_8hpp_source_l00019}\mbox{\hyperlink{classDensity_a31bb7a688fed990f2a0d860546c0d6f7}{00019}}\ \ \ \ \ arma::mat\ \mbox{\hyperlink{classDensity_a31bb7a688fed990f2a0d860546c0d6f7}{calculate\_density\_naive}}(\textcolor{keyword}{const}\ arma::mat\&\ rho,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classBasis}{Basis}}\&\ basis,\ \textcolor{keyword}{const}\ arma::vec\&\ rVals,\ \textcolor{keyword}{const}\ arma::vec\&\ zVals);}
+\DoxyCodeLine{\Hypertarget{density_8hpp_source_l00020}00020\ }
+\DoxyCodeLine{\Hypertarget{density_8hpp_source_l00029}\mbox{\hyperlink{classDensity_ae9dc88a78e972cf6c8de6df601ebce74}{00029}}\ \ \ \ \ arma::mat\ \mbox{\hyperlink{classDensity_ae9dc88a78e972cf6c8de6df601ebce74}{calculate\_density\_opt}}(\textcolor{keyword}{const}\ arma::mat\&\ rho,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classBasis}{Basis}}\&\ basis,\ \textcolor{keyword}{const}\ arma::vec\&\ rVals,\ \textcolor{keyword}{const}\ arma::vec\&\ zVals);}
+\DoxyCodeLine{\Hypertarget{density_8hpp_source_l00030}00030\ }
+\DoxyCodeLine{\Hypertarget{density_8hpp_source_l00040}\mbox{\hyperlink{classDensity_ab48448457a37659735719fc7380ac3f3}{00040}}\ \ \ \ \ arma::cube\ \mbox{\hyperlink{classDensity_ab48448457a37659735719fc7380ac3f3}{calculate\_density\_naive}}(\textcolor{keyword}{const}\ arma::mat\&\ rho,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classBasis}{Basis}}\&\ basis,\ \textcolor{keyword}{const}\ arma::vec\&\ xVals,\ \textcolor{keyword}{const}\ arma::vec\&\ yVals,\ \textcolor{keyword}{const}\ arma::vec\&\ zVals);}
+\DoxyCodeLine{\Hypertarget{density_8hpp_source_l00041}00041\ }
+\DoxyCodeLine{\Hypertarget{density_8hpp_source_l00049}\mbox{\hyperlink{classDensity_aaa1f22f6b5854d3425b9f72745be1bc9}{00049}}\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classDensity_aaa1f22f6b5854d3425b9f72745be1bc9}{save\_density}}(\textcolor{keyword}{const}\ arma::mat\&\ result,\ \textcolor{keyword}{const}\ arma::vec\&\ rVals,\ \textcolor{keyword}{const}\ arma::vec\&\ zVals,\ \textcolor{keyword}{const}\ std::string\&\ filename);}
+\DoxyCodeLine{\Hypertarget{density_8hpp_source_l00050}00050\ }
+\DoxyCodeLine{\Hypertarget{density_8hpp_source_l00056}\mbox{\hyperlink{classDensity_a99046638cef631a4c7d9ad4f476ef749}{00056}}\ \ \ \ \ std::string\ \mbox{\hyperlink{classDensity_a99046638cef631a4c7d9ad4f476ef749}{cubeToDf3}}(\textcolor{keyword}{const}\ arma::cube\&\ m);}
+\DoxyCodeLine{\Hypertarget{density_8hpp_source_l00057}00057\ \};}
+
+\end{DoxyCode}

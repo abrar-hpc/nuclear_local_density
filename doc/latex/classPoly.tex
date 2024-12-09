@@ -1,0 +1,128 @@
+\doxysection{Poly Class Reference}
+\hypertarget{classPoly}{}\label{classPoly}\index{Poly@{Poly}}
+
+
+Class for calculating and storing Hermite and Laguerre polynomials.  
+
+
+
+
+{\ttfamily \#include $<$poly.\+hpp$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classPoly_aaba8d31c3c6e27770782e55c427e1d9a}{calc\+Hermite}} (int max\+Order, arma\+::vec z\+Vals)
+\begin{DoxyCompactList}\small\item\em Calculate Hermite polynomials up to a maximum order. \end{DoxyCompactList}\item 
+arma\+::vec \mbox{\hyperlink{classPoly_af6bdeaa15631cf25d84564317655e37d}{hermite}} (int n)
+\begin{DoxyCompactList}\small\item\em Retrieve a specific Hermite polynomial. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classPoly_a739d9e133ecd29f976fffe37ca744e5d}{calc\+Laguerre}} (int maxM, int max\+Order, arma\+::vec z\+Vals)
+\begin{DoxyCompactList}\small\item\em Calculate Laguerre polynomials up to maximum m and order. \end{DoxyCompactList}\item 
+arma\+::vec \mbox{\hyperlink{classPoly_af8bda478e742e860fbe6f3b857a8bd7f}{laguerre}} (int m, int n)
+\begin{DoxyCompactList}\small\item\em Retrieve a specific Laguerre polynomial. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Class for calculating and storing Hermite and Laguerre polynomials. 
+
+Definition at line \mbox{\hyperlink{poly_8hpp_source_l00008}{8}} of file \mbox{\hyperlink{poly_8hpp_source}{poly.\+hpp}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classPoly_aaba8d31c3c6e27770782e55c427e1d9a}\label{classPoly_aaba8d31c3c6e27770782e55c427e1d9a} 
+\index{Poly@{Poly}!calcHermite@{calcHermite}}
+\index{calcHermite@{calcHermite}!Poly@{Poly}}
+\doxysubsubsection{\texorpdfstring{calcHermite()}{calcHermite()}}
+{\footnotesize\ttfamily void Poly\+::calc\+Hermite (\begin{DoxyParamCaption}\item[{int}]{max\+Order,  }\item[{arma\+::vec}]{z\+Vals }\end{DoxyParamCaption})}
+
+
+
+Calculate Hermite polynomials up to a maximum order. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em max\+Order} & The maximum order of Hermite polynomials to calculate \\
+\hline
+{\em z\+Vals} & Vector of z values for which to calculate the polynomials \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{poly_8cpp_source_l00005}{5}} of file \mbox{\hyperlink{poly_8cpp_source}{poly.\+cpp}}.
+
+\Hypertarget{classPoly_a739d9e133ecd29f976fffe37ca744e5d}\label{classPoly_a739d9e133ecd29f976fffe37ca744e5d} 
+\index{Poly@{Poly}!calcLaguerre@{calcLaguerre}}
+\index{calcLaguerre@{calcLaguerre}!Poly@{Poly}}
+\doxysubsubsection{\texorpdfstring{calcLaguerre()}{calcLaguerre()}}
+{\footnotesize\ttfamily void Poly\+::calc\+Laguerre (\begin{DoxyParamCaption}\item[{int}]{maxM,  }\item[{int}]{max\+Order,  }\item[{arma\+::vec}]{z\+Vals }\end{DoxyParamCaption})}
+
+
+
+Calculate Laguerre polynomials up to maximum m and order. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em maxM} & The maximum m value for Laguerre polynomials \\
+\hline
+{\em max\+Order} & The maximum order of Laguerre polynomials to calculate \\
+\hline
+{\em z\+Vals} & Vector of z values for which to calculate the polynomials \\
+\hline
+\end{DoxyParams}
+
+
+Definition at line \mbox{\hyperlink{poly_8cpp_source_l00023}{23}} of file \mbox{\hyperlink{poly_8cpp_source}{poly.\+cpp}}.
+
+\Hypertarget{classPoly_af6bdeaa15631cf25d84564317655e37d}\label{classPoly_af6bdeaa15631cf25d84564317655e37d} 
+\index{Poly@{Poly}!hermite@{hermite}}
+\index{hermite@{hermite}!Poly@{Poly}}
+\doxysubsubsection{\texorpdfstring{hermite()}{hermite()}}
+{\footnotesize\ttfamily arma\+::vec Poly\+::hermite (\begin{DoxyParamCaption}\item[{int}]{n }\end{DoxyParamCaption})}
+
+
+
+Retrieve a specific Hermite polynomial. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em n} & The order of the Hermite polynomial to retrieve \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+arma\+::vec The requested Hermite polynomial 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{poly_8cpp_source_l00019}{19}} of file \mbox{\hyperlink{poly_8cpp_source}{poly.\+cpp}}.
+
+\Hypertarget{classPoly_af8bda478e742e860fbe6f3b857a8bd7f}\label{classPoly_af8bda478e742e860fbe6f3b857a8bd7f} 
+\index{Poly@{Poly}!laguerre@{laguerre}}
+\index{laguerre@{laguerre}!Poly@{Poly}}
+\doxysubsubsection{\texorpdfstring{laguerre()}{laguerre()}}
+{\footnotesize\ttfamily arma\+::vec Poly\+::laguerre (\begin{DoxyParamCaption}\item[{int}]{m,  }\item[{int}]{n }\end{DoxyParamCaption})}
+
+
+
+Retrieve a specific Laguerre polynomial. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & The m value of the Laguerre polynomial \\
+\hline
+{\em n} & The order of the Laguerre polynomial \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+arma\+::vec The requested Laguerre polynomial 
+\end{DoxyReturn}
+
+
+Definition at line \mbox{\hyperlink{poly_8cpp_source_l00042}{42}} of file \mbox{\hyperlink{poly_8cpp_source}{poly.\+cpp}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include/poly.\+hpp\item 
+src/poly.\+cpp\end{DoxyCompactItemize}

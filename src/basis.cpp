@@ -63,9 +63,5 @@ void Basis::calculate_truncation(){
 }
 
 arma::mat Basis::basisFunc(int m, int n, int n_z, arma::vec zVals, arma::vec rVals) {
-    arma::vec zPartVec = zPart(zVals, n_z);
-    arma::vec rPartVec = rPart(rVals, m, n);
-    arma::vec kronVec = arma::kron(zPartVec, rPartVec);
-    arma::mat result = arma::reshape(kronVec, rPartVec.n_rows, zPartVec.n_rows);
-    return result;
+    return zPart(zVals, n_z) * rPart(rVals, m, n).t();
 }

@@ -1,0 +1,155 @@
+\doxysection{density.\+cpp}
+\hypertarget{density_8cpp_source}{}\label{density_8cpp_source}\index{src/density.cpp@{src/density.cpp}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00001}00001\ \textcolor{preprocessor}{\#include\ "{}density.hpp"{}}}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00002}00002\ \textcolor{preprocessor}{\#include\ <chrono>}}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00003}00003\ \textcolor{preprocessor}{\#include\ "{}basis.hpp"{}}}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00004}00004\ \textcolor{preprocessor}{\#include\ <armadillo>}}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00005}00005\ \textcolor{preprocessor}{\#include\ "{}json.hpp"{}}}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00006}00006\ \textcolor{keyword}{using\ }json\ =\ nlohmann::json;}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00007}00007\ }
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00008}00008\ }
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00009}00009\ }
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00010}00010\ arma::mat\ calculate\_density\_naive(arma::mat\ rho,\ \mbox{\hyperlink{classBasis}{Basis}}\ basis,\ arma::vec\ rVals,\ arma::vec\ zVals)}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00011}00011\ \{}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00012}00012\ \ \ \ \ \textcolor{keyword}{auto}\ start\ =\ std::chrono::high\_resolution\_clock::now();}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00013}00013\ \ \ \ \ uint\ i\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00014}00014\ \ \ \ \ arma::mat\ result\ =\ arma::zeros(rVals.n\_rows,\ zVals.n\_rows);\ \textcolor{comment}{//\ number\ of\ points\ on\ r-\/\ and\ z-\/\ axes}}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00015}00015\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ m\ =\ 0;\ m\ <\ basis.\mbox{\hyperlink{classBasis_ab6095856207deef6f202fdc127d7c076}{mMax}};\ m++)}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00016}00016\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00017}00017\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ n\ =\ 0;\ n\ <\ basis.\mbox{\hyperlink{classBasis_a611451ea36afb2b83e64e6f12cc8f4f7}{nMax}}(m);\ n++)}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00018}00018\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00019}00019\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ n\_z\ =\ 0;\ n\_z\ <\ basis.\mbox{\hyperlink{classBasis_a457e804b99cbfb30f81bf2bb6d3f794e}{n\_zMax}}(m,\ n);\ n\_z++)}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00020}00020\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00021}00021\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint\ j\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00022}00022\ }
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00023}00023\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ mp\ =\ 0;\ mp\ <\ basis.\mbox{\hyperlink{classBasis_ab6095856207deef6f202fdc127d7c076}{mMax}};\ mp++)}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00024}00024\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00025}00025\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ np\ =\ 0;\ np\ <\ basis.\mbox{\hyperlink{classBasis_a611451ea36afb2b83e64e6f12cc8f4f7}{nMax}}(mp);\ np++)}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00026}00026\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00027}00027\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ n\_zp\ =\ 0;\ n\_zp\ <\ basis.\mbox{\hyperlink{classBasis_a457e804b99cbfb30f81bf2bb6d3f794e}{n\_zMax}}(mp,\ np);\ n\_zp++)}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00028}00028\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00029}00029\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ arma::mat\ funcA\ =\ basis.\mbox{\hyperlink{classBasis_a28c7ac919fa87c8207ddd7c836c50295}{basisFunc}}(m,\ n,\ n\_z,\ zVals,\ rVals);}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00030}00030\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ arma::mat\ funcB\ =\ basis.\mbox{\hyperlink{classBasis_a28c7ac919fa87c8207ddd7c836c50295}{basisFunc}}(mp,\ np,\ n\_zp,\ zVals,\ rVals);}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00031}00031\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ result\ +=\ funcA\ \%\ funcB\ *\ rho(i,\ j);}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00032}00032\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ j++;\ \textcolor{comment}{//\ mat\ +=\ mat\ \%\ mat\ *\ double}}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00033}00033\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00034}00034\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00035}00035\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00036}00036\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ i++;}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00037}00037\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00038}00038\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00039}00039\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00040}00040\ }
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00041}00041\ \ \ \ \ \textcolor{keywordtype}{int}\ temps\ =\ std::chrono::duration\_cast<std::chrono::milliseconds>(std::chrono::high\_resolution\_clock::now()\ -\/\ start).count();}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00042}00042\ \ \ \ \ std::cout\ <<\ temps\ <<\ \textcolor{stringliteral}{"{}\ ms"{}}\ <<\ std::endl;}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00043}00043\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00044}00044\ \}}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00045}00045\ }
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00046}00046\ }
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00047}00047\ }
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00048}00048\ }
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00049}00049\ arma::mat\ calculate\_density\_opt(arma::mat\ rho,\ \mbox{\hyperlink{classBasis}{Basis}}\ basis,\ arma::vec\ rVals,\ arma::vec\ zVals)\{}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00050}00050\ \ \ \ \ \textcolor{keyword}{auto}\ start\ =\ std::chrono::high\_resolution\_clock::now();}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00051}00051\ }
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00052}00052\ \ \ \ \ \textcolor{keywordtype}{int}\ nbR\ =\ rVals.n\_rows;}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00053}00053\ \ \ \ \ \textcolor{keywordtype}{int}\ nbZ\ =\ zVals.n\_rows;}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00054}00054\ \ \ \ \ arma::mat\ result\ =\ arma::zeros(nbR,\ nbZ);\ }
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00055}00055\ }
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00056}00056\ \ \ \ \ \textcolor{keywordtype}{int}\ maxBasisFuncs\ =\ nbR\ *\ nbZ;}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00057}00057\ \ \ \ \ arma::mat\ funcA\_all\ =\ arma::zeros(maxBasisFuncs,\ maxBasisFuncs);}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00058}00058\ \ \ \ \ arma::mat\ funcB\_all\ =\ arma::zeros(maxBasisFuncs,\ maxBasisFuncs);}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00059}00059\ }
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00060}00060\ \ \ \ \ \textcolor{keywordtype}{int}\ i\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00061}00061\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ m\ =\ 0;\ m\ <\ basis.\mbox{\hyperlink{classBasis_ab6095856207deef6f202fdc127d7c076}{mMax}};\ ++m)\ \{}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00062}00062\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ n\ =\ 0;\ n\ <\ basis.\mbox{\hyperlink{classBasis_a611451ea36afb2b83e64e6f12cc8f4f7}{nMax}}(m);\ ++n)\ \{}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00063}00063\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ n\_z\ =\ 0;\ n\_z\ <\ basis.\mbox{\hyperlink{classBasis_a457e804b99cbfb30f81bf2bb6d3f794e}{n\_zMax}}(m,\ n);\ ++n\_z)\ \{}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00064}00064\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ arma::mat\ funcA\ =\ basis.\mbox{\hyperlink{classBasis_a28c7ac919fa87c8207ddd7c836c50295}{basisFunc}}(m,\ n,\ n\_z,\ zVals,\ rVals);}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00065}00065\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ funcA\_all.row(++i)\ =\ arma::vectorise(funcA).t();}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00066}00066\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00067}00067\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00068}00068\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ j\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00069}00069\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ np\ =\ 0;\ np\ <\ basis.\mbox{\hyperlink{classBasis_a611451ea36afb2b83e64e6f12cc8f4f7}{nMax}}(m);\ ++np)\ \{}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00070}00070\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ n\_zp\ =\ 0;\ n\_zp\ <\ basis.\mbox{\hyperlink{classBasis_a457e804b99cbfb30f81bf2bb6d3f794e}{n\_zMax}}(m,\ np);\ ++n\_zp)\ \{}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00071}00071\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ arma::mat\ funcB\ =\ basis.\mbox{\hyperlink{classBasis_a28c7ac919fa87c8207ddd7c836c50295}{basisFunc}}(m,\ np,\ n\_zp,\ zVals,\ rVals);}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00072}00072\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ funcB\_all.row(++j)\ =\ arma::vectorise(funcB).t();}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00073}00073\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00074}00074\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00075}00075\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00076}00076\ }
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00077}00077\ \ \ \ \ \textcolor{keywordflow}{for}\ (uint\ k\ =\ 0;\ k\ <\ funcA\_all.n\_rows;\ ++k)\ \{}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00078}00078\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (uint\ l\ =\ 0;\ l\ <\ funcB\_all.n\_rows;\ ++l)\ \{}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00079}00079\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ rho\_val\ =\ rho(k,\ l);\ \textcolor{comment}{//\ Calcul\ de\ la\ valeur\ rho}}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00080}00080\ \ \ \ \ \ \ \ \ \ \ \ \ arma::mat\ funcA\ =\ arma::reshape(funcA\_all.row(k),\ nbR,\ nbZ);}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00081}00081\ \ \ \ \ \ \ \ \ \ \ \ \ arma::mat\ funcB\ =\ arma::reshape(funcB\_all.row(l),\ nbR,\ nbZ);}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00082}00082\ }
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00083}00083\ \ \ \ \ \ \ \ \ \ \ \ \ result\ +=\ rho\_val\ *\ (funcA\ \%\ funcB);}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00084}00084\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00085}00085\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00086}00086\ }
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00087}00087\ \ \ \ \ \textcolor{comment}{//\ result\ =\ arma::reshape(result,\ nbR,\ nbZ);}}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00088}00088\ }
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00089}00089\ \ \ \ \ \textcolor{keywordtype}{int}\ temps\ =\ std::chrono::duration\_cast<std::chrono::milliseconds>(std::chrono::high\_resolution\_clock::now()\ -\/\ start).count();}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00090}00090\ \ \ \ \ std::cout\ <<\ temps\ <<\ \textcolor{stringliteral}{"{}\ ms"{}}\ <<\ std::endl;}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00091}00091\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00092}00092\ \}}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00093}00093\ }
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00094}00094\ }
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00095}00095\ \textcolor{keywordtype}{void}\ save\_density(arma::mat\ result,\ arma::vec\ rVals,\ arma::vec\ zVals,\ std::string\ filename)}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00096}00096\ \{}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00097}00097\ \ \ \ \ json\ data;}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00098}00098\ \ \ \ \ std::vector<std::vector<double>>\ resultVec;}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00099}00099\ \ \ \ \ resultVec.reserve(result.n\_rows);}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00100}00100\ \ \ \ \ \textcolor{keywordflow}{for}\ (uint\ i\ =\ 0;\ i\ <\ result.n\_rows;\ i++)}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00101}00101\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00102}00102\ \ \ \ \ \ \ \ \ resultVec.push\_back(arma::conv\_to<std::vector<double>>::from(result.row(i)));}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00103}00103\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00104}00104\ \ \ \ \ std::vector<double>\ rValsVec\ =\ arma::conv\_to<std::vector<double>>::from(rVals);}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00105}00105\ \ \ \ \ std::vector<double>\ zValsVec\ =\ arma::conv\_to<std::vector<double>>::from(zVals);}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00106}00106\ \ \ \ \ data[\textcolor{stringliteral}{"{}rVals"{}}]\ =\ rValsVec;}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00107}00107\ \ \ \ \ data[\textcolor{stringliteral}{"{}zVals"{}}]\ =\ zValsVec;}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00108}00108\ \ \ \ \ data[\textcolor{stringliteral}{"{}density"{}}]\ =\ resultVec;}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00109}00109\ }
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00110}00110\ \ \ \ \ std::ofstream\ file(filename);}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00111}00111\ \ \ \ \ \textcolor{keywordflow}{if}\ (!file.is\_open())}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00112}00112\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00113}00113\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ std::runtime\_error(\textcolor{stringliteral}{"{}Could\ not\ open\ file\ "{}}\ +\ filename\ +\ \textcolor{stringliteral}{"{}\ for\ writing."{}});}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00114}00114\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00115}00115\ \ \ \ \ file\ <<\ data.dump(4);}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00116}00116\ \ \ \ \ file.close();}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00117}00117\ \}}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00118}00118\ }
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00119}00119\ arma::cube\ calculate\_density\_naive(arma::mat\ rho,\ \mbox{\hyperlink{classBasis}{Basis}}\ basis,\ arma::vec\ xVals,\ arma::vec\ yVals,\ arma::vec\ zVals)\{}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00120}00120\ \ \ \ \ arma::cube\ result\ =\ arma::zeros(xVals.n\_rows,\ yVals.n\_rows,\ zVals.n\_rows);}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00121}00121\ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00122}00122\ }
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00123}00123\ \}}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00124}00124\ std::string\ cubeToDf3(\textcolor{keyword}{const}\ arma::cube\ \&m)\ \{}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00125}00125\ \ \ \ \ std::stringstream\ ss(std::stringstream::out\ |\ std::stringstream::binary);}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00126}00126\ \ \ \ \ \textcolor{keywordtype}{int}\ nx\ =\ m.n\_rows;}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00127}00127\ \ \ \ \ \textcolor{keywordtype}{int}\ ny\ =\ m.n\_cols;}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00128}00128\ \ \ \ \ \textcolor{keywordtype}{int}\ nz\ =\ m.n\_slices;}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00129}00129\ \ \ \ \ ss.put(nx\ >>\ 8);}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00130}00130\ \ \ \ \ ss.put(nx\ \&\ 0xff);}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00131}00131\ \ \ \ \ ss.put(ny\ >>\ 8);}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00132}00132\ \ \ \ \ ss.put(ny\ \&\ 0xff);}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00133}00133\ \ \ \ \ ss.put(nz\ >>\ 8);}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00134}00134\ \ \ \ \ ss.put(nz\ \&\ 0xff);}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00135}00135\ \ \ \ \ \textcolor{keywordtype}{double}\ theMin\ =\ 0.0;}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00136}00136\ \ \ \ \ \textcolor{keywordtype}{double}\ theMax\ =\ m.max();}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00137}00137\ \ \ \ \ \textcolor{keywordflow}{for}\ (uint\ k\ =\ 0;\ k\ <\ m.n\_slices;\ k++)}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00138}00138\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00139}00139\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (uint\ j\ =\ 0;\ j\ <\ m.n\_cols;\ j++)}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00140}00140\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00141}00141\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (uint\ i\ =\ 0;\ i\ <\ m.n\_rows;\ i++)}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00142}00142\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00143}00143\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint\ v\ =\ 255\ *\ (fabs(m(i,\ j,\ k))\ -\/\ theMin)\ /\ (theMax\ -\/\ theMin);}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00144}00144\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ss.put(v);}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00145}00145\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00146}00146\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00147}00147\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00148}00148\ \ \ \ \ \textcolor{keywordflow}{return}\ ss.str();}
+\DoxyCodeLine{\Hypertarget{density_8cpp_source_l00149}00149\ \}}
+
+\end{DoxyCode}

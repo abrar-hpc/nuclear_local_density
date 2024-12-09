@@ -1,0 +1,73 @@
+\doxysection{basis.\+cpp}
+\hypertarget{basis_8cpp_source}{}\label{basis_8cpp_source}\index{src/basis.cpp@{src/basis.cpp}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00001}00001\ \textcolor{preprocessor}{\#include\ "{}basis.hpp"{}}}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00002}00002\ \textcolor{preprocessor}{\#include\ "{}poly.hpp"{}}}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00003}00003\ \textcolor{preprocessor}{\#include\ <cmath>}}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00004}00004\ }
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00005}00005\ }
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00006}00006\ }
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00007}\mbox{\hyperlink{classBasis_a037dc4c020fea93999918338f28ee5ad}{00007}}\ \mbox{\hyperlink{classBasis_a037dc4c020fea93999918338f28ee5ad}{Basis::Basis}}(\textcolor{keywordtype}{double}\ b\_perp,\ \textcolor{keywordtype}{double}\ bz,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ N,\ \textcolor{keywordtype}{double}\ Q,\ \textcolor{keywordtype}{double}\ threshold)\ :\ b\_perp(b\_perp),\ bz(bz),\ N(N),\ Q(Q),\ threshold(threshold)}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00008}00008\ \{}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00009}00009\ \ \ \ \ \textcolor{keywordflow}{if}\ ((N+2)*std::pow(Q,\ 2.0/3)\ <\ threshold\ -\/\ 1/2)}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00010}00010\ \ \ \ \ \{}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00011}00011\ \ \ \ \ \ \ \ \ std::cerr\ <<\ \textcolor{stringliteral}{"{}Basis\ truncation\ parameters\ are\ too\ small."{}}\ <<\ std::endl;}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00012}00012\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00013}00013\ \ \ \ \ \mbox{\hyperlink{classBasis_a797f66cc6e76ed3ee08fc55451bb0d48}{calculate\_truncation}}();}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00014}00014\ \}}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00015}00015\ }
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00016}00016\ }
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00017}\mbox{\hyperlink{classBasis_aa3e3e50a5f0c6b3c69fe1088a96a01b0}{00017}}\ arma::vec\ \mbox{\hyperlink{classBasis_aa3e3e50a5f0c6b3c69fe1088a96a01b0}{Basis::zPart}}(arma::vec\ z,\ \textcolor{keywordtype}{int}\ nz)\ \{}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00018}00018\ \ \ \ \ arma::vec\ z2\ =\ z\ /\ bz;}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00019}00019\ \ \ \ \ \textcolor{keywordtype}{double}\ normFactor\ =\ 1.0\ /\ (std::sqrt(bz\ *\ std::pow(2,\ nz)\ *\ std::sqrt(M\_PI)\ *\ std::tgamma(nz\ +\ 1)));}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00020}00020\ \ \ \ \ arma::vec\ expPart\ =\ arma::exp(-\/arma::square(z2)\ /\ (2.0));}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00021}00021\ \ \ \ \ poly.\mbox{\hyperlink{classPoly_aaba8d31c3c6e27770782e55c427e1d9a}{calcHermite}}(nz,\ z2);\ \ }
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00022}00022\ \ \ \ \ arma::vec\ hermitePart\ =\ poly.\mbox{\hyperlink{classPoly_af6bdeaa15631cf25d84564317655e37d}{hermite}}(nz);}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00023}00023\ }
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00024}00024\ \ \ \ \ \textcolor{keywordflow}{return}\ normFactor\ *\ expPart\ \%\ hermitePart;}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00025}00025\ \}}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00026}00026\ }
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00027}00027\ }
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00028}00028\ }
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00029}\mbox{\hyperlink{classBasis_ae5645b0cbf32ffa6164c7b4262b96904}{00029}}\ arma::vec\ \mbox{\hyperlink{classBasis_ae5645b0cbf32ffa6164c7b4262b96904}{Basis::rPart}}(arma::vec\ r,\ \textcolor{keywordtype}{int}\ m,\ \textcolor{keywordtype}{int}\ n)\ \{}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00030}00030\ \ \ \ \ arma::vec\ r2\ =\ r\ /\ b\_perp;}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00031}00031\ \ \ \ \ \textcolor{keywordtype}{double}\ normFactor\ =\ 1.0\ /\ (b\_perp\ *\ std::sqrt(M\_PI))\ *\ std::sqrt(std::tgamma(n+1)\ /\ std::tgamma(n+m+1));\ }
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00032}00032\ \ \ \ \ arma::vec\ expPart\ =\ arma::exp(-\/arma::square(r2)\ /\ (2.0));}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00033}00033\ \ \ \ \ poly.\mbox{\hyperlink{classPoly_a739d9e133ecd29f976fffe37ca744e5d}{calcLaguerre}}(m,\ n,\ arma::square(r2));\ }
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00034}00034\ \ \ \ \ arma::vec\ radialPart\ =\ arma::pow(r2,\ m)\ \%\ poly.\mbox{\hyperlink{classPoly_af8bda478e742e860fbe6f3b857a8bd7f}{laguerre}}(m,\ n);}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00035}00035\ \ \ \ \ \textcolor{keywordflow}{return}\ normFactor\ *\ expPart\ \%\ radialPart;}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00036}00036\ \}}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00037}00037\ }
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00038}00038\ }
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00039}\mbox{\hyperlink{classBasis_a55ee114abdb03bde57345527ca58e030}{00039}}\ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classBasis_a55ee114abdb03bde57345527ca58e030}{Basis::nu}}(\textcolor{keywordtype}{int}\ i)\{}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00040}00040\ \ \ \ \ \textcolor{keywordflow}{return}\ (N\ +\ 2)\ *\ std::pow(Q,\ 2.0\ /\ 3)\ +\ 0.5\ -\/\ i\ *\ Q;}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00041}00041\ \}}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00042}00042\ }
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00043}\mbox{\hyperlink{classBasis_a797f66cc6e76ed3ee08fc55451bb0d48}{00043}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBasis_a797f66cc6e76ed3ee08fc55451bb0d48}{Basis::calculate\_truncation}}()\{}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00044}00044\ }
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00045}00045\ \ \ \ \ \textcolor{comment}{//\ Calcul\ de\ mMax}}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00046}00046\ \ \ \ \ \textcolor{keywordflow}{for}(\mbox{\hyperlink{classBasis_ab6095856207deef6f202fdc127d7c076}{mMax}}\ =\ 0;\ \mbox{\hyperlink{classBasis_a55ee114abdb03bde57345527ca58e030}{nu}}(\mbox{\hyperlink{classBasis_ab6095856207deef6f202fdc127d7c076}{mMax}})\ >=\ 1;\ ++\mbox{\hyperlink{classBasis_ab6095856207deef6f202fdc127d7c076}{mMax}});}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00047}00047\ \ \ \ \ -\/-\/\mbox{\hyperlink{classBasis_ab6095856207deef6f202fdc127d7c076}{mMax}};}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00048}00048\ }
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00049}00049\ \ \ \ \ \textcolor{comment}{//\ Calcul\ de\ nMax\ pour\ chaque\ m}}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00050}00050\ \ \ \ \ \mbox{\hyperlink{classBasis_a611451ea36afb2b83e64e6f12cc8f4f7}{nMax}}\ =\ arma::ivec(\mbox{\hyperlink{classBasis_ab6095856207deef6f202fdc127d7c076}{mMax}});\ \ \textcolor{comment}{//\ Vecteur\ de\ mMax\ éléments}}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00051}00051\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ m\ =\ 0;\ m\ <\ \mbox{\hyperlink{classBasis_ab6095856207deef6f202fdc127d7c076}{mMax}};\ ++m)\ \{}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00052}00052\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classBasis_a611451ea36afb2b83e64e6f12cc8f4f7}{nMax}}[m]\ =\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{int}\textcolor{keyword}{>}(0.5\ *\ (\mbox{\hyperlink{classBasis_ab6095856207deef6f202fdc127d7c076}{mMax}}\ -\/\ m\ -\/\ 1)\ +\ 1);}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00053}00053\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00054}00054\ }
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00055}00055\ \ \ \ \ \textcolor{comment}{//\ Calcul\ de\ n\_zMax\ pour\ chaque\ (m,\ n)}}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00056}00056\ \ \ \ \ \mbox{\hyperlink{classBasis_a457e804b99cbfb30f81bf2bb6d3f794e}{n\_zMax}}\ =\ arma::imat(\mbox{\hyperlink{classBasis_ab6095856207deef6f202fdc127d7c076}{mMax}},\ \mbox{\hyperlink{classBasis_a611451ea36afb2b83e64e6f12cc8f4f7}{nMax}}.max());}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00057}00057\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ m\ =\ 0;\ m\ <\ \mbox{\hyperlink{classBasis_ab6095856207deef6f202fdc127d7c076}{mMax}};\ ++m)\ \{}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00058}00058\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ n\ =\ 0;\ n\ <\ \mbox{\hyperlink{classBasis_a611451ea36afb2b83e64e6f12cc8f4f7}{nMax}}[m];\ ++n)\ \{}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00059}00059\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classBasis_a457e804b99cbfb30f81bf2bb6d3f794e}{n\_zMax}}(m,\ n)\ =\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{int}\textcolor{keyword}{>}(\mbox{\hyperlink{classBasis_a55ee114abdb03bde57345527ca58e030}{nu}}(m\ +\ 2\ *\ n\ +\ 1));}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00060}00060\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00061}00061\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00062}00062\ }
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00063}00063\ \}}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00064}00064\ }
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00065}\mbox{\hyperlink{classBasis_a28c7ac919fa87c8207ddd7c836c50295}{00065}}\ arma::mat\ \mbox{\hyperlink{classBasis_a28c7ac919fa87c8207ddd7c836c50295}{Basis::basisFunc}}(\textcolor{keywordtype}{int}\ m,\ \textcolor{keywordtype}{int}\ n,\ \textcolor{keywordtype}{int}\ n\_z,\ arma::vec\ zVals,\ arma::vec\ rVals)\ \{}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00066}00066\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classBasis_aa3e3e50a5f0c6b3c69fe1088a96a01b0}{zPart}}(zVals,\ n\_z)\ *\ \mbox{\hyperlink{classBasis_ae5645b0cbf32ffa6164c7b4262b96904}{rPart}}(rVals,\ m,\ n).t();}
+\DoxyCodeLine{\Hypertarget{basis_8cpp_source_l00067}00067\ \}}
+
+\end{DoxyCode}

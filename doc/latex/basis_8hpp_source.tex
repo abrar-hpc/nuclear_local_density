@@ -1,0 +1,39 @@
+\doxysection{basis.\+hpp}
+\hypertarget{basis_8hpp_source}{}\label{basis_8hpp_source}\index{include/basis.hpp@{include/basis.hpp}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{basis_8hpp_source_l00001}00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{\Hypertarget{basis_8hpp_source_l00002}00002\ \textcolor{preprocessor}{\#include\ <armadillo>}}
+\DoxyCodeLine{\Hypertarget{basis_8hpp_source_l00003}00003\ \textcolor{preprocessor}{\#include\ "{}poly.hpp"{}}}
+\DoxyCodeLine{\Hypertarget{basis_8hpp_source_l00004}00004\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{\Hypertarget{basis_8hpp_source_l00005}00005\ }
+\DoxyCodeLine{\Hypertarget{basis_8hpp_source_l00009}\mbox{\hyperlink{classBasis}{00009}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classBasis}{Basis}}\ \{}
+\DoxyCodeLine{\Hypertarget{basis_8hpp_source_l00010}00010\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{\Hypertarget{basis_8hpp_source_l00011}00011\ \ \ \ \ \textcolor{keywordtype}{double}\ b\_perp;\ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{basis_8hpp_source_l00012}00012\ \ \ \ \ \textcolor{keywordtype}{double}\ bz;\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{basis_8hpp_source_l00013}00013\ \ \ \ \ \mbox{\hyperlink{classPoly}{Poly}}\ poly;\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{basis_8hpp_source_l00014}00014\ }
+\DoxyCodeLine{\Hypertarget{basis_8hpp_source_l00015}00015\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ N;\ \ \ \ }
+\DoxyCodeLine{\Hypertarget{basis_8hpp_source_l00016}00016\ \ \ \ \ \textcolor{keywordtype}{float}\ Q;\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{basis_8hpp_source_l00017}00017\ }
+\DoxyCodeLine{\Hypertarget{basis_8hpp_source_l00018}00018\ \ \ \ \ \textcolor{keywordtype}{double}\ threshold;\ \ }
+\DoxyCodeLine{\Hypertarget{basis_8hpp_source_l00019}00019\ }
+\DoxyCodeLine{\Hypertarget{basis_8hpp_source_l00020}00020\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{basis_8hpp_source_l00021}\mbox{\hyperlink{classBasis_ab6095856207deef6f202fdc127d7c076}{00021}}\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classBasis_ab6095856207deef6f202fdc127d7c076}{mMax}};\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\Hypertarget{basis_8hpp_source_l00022}\mbox{\hyperlink{classBasis_a611451ea36afb2b83e64e6f12cc8f4f7}{00022}}\ \ \ \ \ arma::ivec\ \mbox{\hyperlink{classBasis_a611451ea36afb2b83e64e6f12cc8f4f7}{nMax}};\ \ \ }
+\DoxyCodeLine{\Hypertarget{basis_8hpp_source_l00023}\mbox{\hyperlink{classBasis_a457e804b99cbfb30f81bf2bb6d3f794e}{00023}}\ \ \ \ \ arma::imat\ \mbox{\hyperlink{classBasis_a457e804b99cbfb30f81bf2bb6d3f794e}{n\_zMax}};\ }
+\DoxyCodeLine{\Hypertarget{basis_8hpp_source_l00024}00024\ }
+\DoxyCodeLine{\Hypertarget{basis_8hpp_source_l00033}00033\ \ \ \ \ \mbox{\hyperlink{classBasis}{Basis}}(\textcolor{keywordtype}{double}\ b\_perp,\ \textcolor{keywordtype}{double}\ bz,\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ N,\ \textcolor{keywordtype}{double}\ Q,\ \textcolor{keywordtype}{double}\ threshold\ =\ 1);}
+\DoxyCodeLine{\Hypertarget{basis_8hpp_source_l00034}00034\ }
+\DoxyCodeLine{\Hypertarget{basis_8hpp_source_l00041}00041\ \ \ \ \ arma::vec\ \mbox{\hyperlink{classBasis_aa3e3e50a5f0c6b3c69fe1088a96a01b0}{zPart}}(arma::vec\ z,\ \textcolor{keywordtype}{int}\ nz);}
+\DoxyCodeLine{\Hypertarget{basis_8hpp_source_l00042}00042\ }
+\DoxyCodeLine{\Hypertarget{basis_8hpp_source_l00050}00050\ \ \ \ \ arma::vec\ \mbox{\hyperlink{classBasis_ae5645b0cbf32ffa6164c7b4262b96904}{rPart}}(arma::vec\ r,\ \textcolor{keywordtype}{int}\ m,\ \textcolor{keywordtype}{int}\ n);}
+\DoxyCodeLine{\Hypertarget{basis_8hpp_source_l00051}00051\ }
+\DoxyCodeLine{\Hypertarget{basis_8hpp_source_l00055}00055\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBasis_a797f66cc6e76ed3ee08fc55451bb0d48}{calculate\_truncation}}();}
+\DoxyCodeLine{\Hypertarget{basis_8hpp_source_l00056}00056\ }
+\DoxyCodeLine{\Hypertarget{basis_8hpp_source_l00062}00062\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classBasis_a55ee114abdb03bde57345527ca58e030}{nu}}(\textcolor{keywordtype}{int}\ i);}
+\DoxyCodeLine{\Hypertarget{basis_8hpp_source_l00063}00063\ }
+\DoxyCodeLine{\Hypertarget{basis_8hpp_source_l00073}00073\ \ \ \ \ arma::mat\ \mbox{\hyperlink{classBasis_a28c7ac919fa87c8207ddd7c836c50295}{basisFunc}}(\textcolor{keywordtype}{int}\ m,\ \textcolor{keywordtype}{int}\ n,\ \textcolor{keywordtype}{int}\ n\_z,\ arma::vec\ z,\ arma::vec\ r);}
+\DoxyCodeLine{\Hypertarget{basis_8hpp_source_l00074}00074\ \};}
+
+\end{DoxyCode}
