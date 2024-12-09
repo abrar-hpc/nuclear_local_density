@@ -7,7 +7,7 @@ using json = nlohmann::json;
 
 
 
-arma::mat calculate_density_naive(arma::mat rho, Basis basis, arma::vec rVals, arma::vec zVals)
+arma::mat Density::calculate_density_naive(arma::mat rho, Basis basis, arma::vec rVals, arma::vec zVals)
 {
     auto start = std::chrono::high_resolution_clock::now();
     uint i = 0;
@@ -44,9 +44,11 @@ arma::mat calculate_density_naive(arma::mat rho, Basis basis, arma::vec rVals, a
 }
 
 
+////////////////////////////////
+/// DOESN'T WORK
+////////////////////////////////
 
-
-arma::mat calculate_density_opt(arma::mat rho, Basis basis, arma::vec rVals, arma::vec zVals){
+arma::mat Density::calculate_density_opt(arma::mat rho, Basis basis, arma::vec rVals, arma::vec zVals){
     auto start = std::chrono::high_resolution_clock::now();
 
     int nbR = rVals.n_rows;
@@ -92,7 +94,7 @@ arma::mat calculate_density_opt(arma::mat rho, Basis basis, arma::vec rVals, arm
 }
 
 
-void save_density(arma::mat result, arma::vec rVals, arma::vec zVals, std::string filename)
+void Density::save_density(arma::mat result, arma::vec rVals, arma::vec zVals, std::string filename)
 {
     json data;
     std::vector<std::vector<double>> resultVec;
@@ -116,12 +118,12 @@ void save_density(arma::mat result, arma::vec rVals, arma::vec zVals, std::strin
     file.close();
 }
 
-arma::cube calculate_density_naive(arma::mat rho, Basis basis, arma::vec xVals, arma::vec yVals, arma::vec zVals){
+arma::cube Density::calculate_density_naive(arma::mat rho, Basis basis, arma::vec xVals, arma::vec yVals, arma::vec zVals){
     arma::cube result = arma::zeros(xVals.n_rows, yVals.n_rows, zVals.n_rows);
     return result;
 
 }
-std::string cubeToDf3(const arma::cube &m) {
+std::string Density::cubeToDf3(const arma::cube &m) {
     std::stringstream ss(std::stringstream::out | std::stringstream::binary);
     int nx = m.n_rows;
     int ny = m.n_cols;
