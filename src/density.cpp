@@ -26,11 +26,9 @@ arma::mat Density::calculate_density_naive(arma::mat rho, Basis basis, arma::vec
                         {
                             arma::mat funcA = basis.basisFunc(m, n, n_z, zVals, rVals);
                             arma::mat funcB = basis.basisFunc(mp, np, n_zp, zVals, rVals);
-                            // std::cout << result.n_rows << ","<<result.n_cols<< std::endl;
-                            // std::cout << funcA.n_rows << ","<<funcA.n_cols<< std::endl;
-                            // std::cout << funcB.n_rows << ","<<funcB.n_cols<< std::endl;
-                            result += funcA.t() % funcB.t() * rho(i, j);
-                            j++; // mat += mat % mat * double
+
+                            result += (funcA % funcB).t() * rho(i, j);
+                            j++;
                         }
                     }
                 }
@@ -65,18 +63,20 @@ arma::mat Density::calculate_density_opt(arma::mat rho, Basis basis, arma::vec r
                 uint j = 0;
                 arma::mat funcA = basis.basisFunc(m, n, n_z, zVals, rVals);
 
-                // for (int mp = 0; mp < basis.mMax; mp++)
-                // {
-                    for (int np = 0; np < basis.nMax(m); np++)
+                for (int mp = 0; mp < basis.mMax; mp++)
+                {
+                    for (int np = 0; np < basis.nMax(mp); np++)
                     {
-                        for (int n_zp = 0; n_zp < basis.n_zMax(m, np); n_zp++)
+                        for (int n_zp = 0; n_zp < basis.n_zMax(mp, np); n_zp++)
                         {
-                            arma::mat funcB = basis.basisFunc(m, np, n_zp, zVals, rVals);
-                            result += funcA % funcB * rho(i, j);
+                            if (m == mp) {
+                                arma::mat funcB = basis.basisFunc(mp, np, n_zp, zVals, rVals);
+                                result += (funcA % funcB).t() * rho(i, j);
+                            }
                             j++; // mat += mat % mat * double
                         }
                     }
-                // }
+                }
                 i++;
             }
         }
@@ -205,7 +205,7 @@ void Density::save_to_json(const std::map<std::string, arma::vec> &vector_data,
     file.close();
 }
 
-arma::cube Density::calculate_density_naive(arma::mat rho, Basis basis, arma::vec xVals, arma::vec yVals, arma::vec zVals)
+arma::cube Density::calculate_density(arma::mat rho, Basis basis, arma::vec xVals, arma::vec yVals, arma::vec zVals)
 {
     arma::cube result = arma::zeros(xVals.n_rows, yVals.n_rows, zVals.n_rows);
     arma::mat xSquared = arma::square(xVals) * arma::ones<arma::rowvec>(yVals.n_rows);
@@ -214,7 +214,7 @@ arma::cube Density::calculate_density_naive(arma::mat rho, Basis basis, arma::ve
     for (uint k = 0; k < rGrid.n_rows; k++)
     {
         arma::vec rVals = rGrid.row(k).t();
-        arma::mat density = calculate_density_naive(rho, basis, rVals, zVals);
+        arma::mat density = calculate_density_opt(rho, basis, rVals, zVals);
         result.row(k) = density;
     }
 

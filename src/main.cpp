@@ -17,7 +17,7 @@ int main()
     arma::vec zVals = arma::linspace(-20, 20, 64);
     Basis basis(1.935801664793151, 2.829683956491218, 14, 1.3);
     Density density;
-    arma::mat result = density.calculate_density_naive(rho, basis, rVals, zVals);
+    arma::mat result = density.calculate_density_opt(rho, basis, rVals, zVals);
 
     std::map<std::string, arma::vec> vector_data = {
         {"rVals", rVals},
@@ -26,7 +26,7 @@ int main()
     density.save_density(result, rVals, zVals, "data/density.json");
     arma::vec xVals = arma::linspace(-10, 10, 32);
     arma::vec yVals = arma::linspace(-10, 10, 32);
-    arma::cube result3d = density.calculate_density_naive(rho, basis, xVals, yVals, zVals);
+    arma::cube result3d = density.calculate_density(rho, basis, xVals, yVals, zVals);
 
     std::map<std::string, arma::vec> vector_data_3d = {
         {"xVals", xVals},

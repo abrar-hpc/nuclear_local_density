@@ -39,7 +39,7 @@ public:
      * @param zVals Vector of z values
      * @return arma::cube Calculated density
      */
-    arma::cube calculate_density_naive(arma::mat rho, Basis basis, arma::vec xVals, arma::vec yVals, arma::vec zVals);
+    arma::cube calculate_density(arma::mat rho, Basis basis, arma::vec xVals, arma::vec yVals, arma::vec zVals);
 
     /**
      * @brief Save calculated density to a file
