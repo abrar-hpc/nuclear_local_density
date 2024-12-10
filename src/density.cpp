@@ -45,28 +45,33 @@ arma::mat Density::calculate_density_naive(arma::mat rho, Basis basis, arma::vec
 arma::mat Density::calculate_density_opt(arma::mat rho, Basis basis, arma::vec rVals, arma::vec zVals)
 {
     auto start = std::chrono::high_resolution_clock::now();
-
-    int nbR = rVals.n_rows;
-    int nbZ = zVals.n_rows;
-    arma::mat result = arma::zeros(nbR, nbZ);
+    arma::mat result = arma::zeros(rVals.n_rows, zVals.n_rows);
     uint i = 0;
     uint j;
     int mMax = basis.mMax;
-    for (int m = 0; m < mMax; m++){
-        for (int n = 0; n < basis.nMax(m); n++){
-            for (int n_z = 0; n_z < basis.n_zMax(m, n); n_z++){
+    for (int m = 0; m < mMax; m++)
+    {
+        for (int n = 0; n < basis.nMax(m); n++)
+        {
+            for (int n_z = 0; n_z < basis.n_zMax(m, n); n_z++)
+            {
                 j = 0;
                 arma::mat funcA = basis.basisFunc(m, n, n_z, zVals, rVals);
 
-                for (int mp = m; mp < mMax; mp++) { 
-                    for (int np = (mp == m ? n : 0); np < basis.nMax(mp); np++) { 
-                        for (int n_zp = (mp == m && np == n ? n_z : 0); n_zp < basis.n_zMax(mp, np); n_zp++) {
-                            if (m == mp) {
+                for (int mp = m; mp < mMax; mp++)
+                {
+                    for (int np = (mp == m ? n : 0); np < basis.nMax(mp); np++)
+                    {
+                        for (int n_zp = (mp == m && np == n ? n_z : 0); n_zp < basis.n_zMax(mp, np); n_zp++)
+                        {
+                            if (m == mp)
+                            {
                                 arma::mat funcB = basis.basisFunc(mp, np, n_zp, zVals, rVals);
                                 arma::mat contrib = rho(i, j) * (funcA % funcB).t();
                                 result += contrib;
 
-                                if (i != j) {
+                                if (i != j)
+                                {
                                     result += rho(j, i) * (funcB % funcA).t();
                                 }
                             }
@@ -78,34 +83,9 @@ arma::mat Density::calculate_density_opt(arma::mat rho, Basis basis, arma::vec r
             }
         }
     }
-
     int temps = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::high_resolution_clock::now() - start).count();
     std::cout << temps << " ms" << std::endl;
     return result;
-}
-
-void Density::save_density(arma::mat result, arma::vec rVals, arma::vec zVals, std::string filename)
-{
-    json data;
-    std::vector<std::vector<double>> resultVec;
-    resultVec.reserve(result.n_rows);
-    for (uint i = 0; i < result.n_rows; i++)
-    {
-        resultVec.push_back(arma::conv_to<std::vector<double>>::from(result.row(i)));
-    }
-    std::vector<double> rValsVec = arma::conv_to<std::vector<double>>::from(rVals);
-    std::vector<double> zValsVec = arma::conv_to<std::vector<double>>::from(zVals);
-    data["rVals"] = rValsVec;
-    data["zVals"] = zValsVec;
-    data["density"] = resultVec;
-
-    std::ofstream file(filename);
-    if (!file.is_open())
-    {
-        throw std::runtime_error("Could not open file " + filename + " for writing.");
-    }
-    file << data.dump(4);
-    file.close();
 }
 
 std::vector<std::vector<double>> Density::mat_to_nested_vector(const arma::mat &mat) const
@@ -245,11 +225,11 @@ std::string Density::cubeToDf3(const arma::cube &m)
     return ss.str();
 }
 
-
 void Density::saveToDf3(const arma::cube &m, const std::string &filename)
 {
     std::ofstream ofs(filename, std::ios::binary);
-    if (!ofs) {
+    if (!ofs)
+    {
         throw std::runtime_error("Failed to open file for writing: " + filename);
     }
     std::string df3Data = Density::cubeToDf3(m);
