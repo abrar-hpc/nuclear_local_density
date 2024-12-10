@@ -42,10 +42,6 @@ arma::mat Density::calculate_density_naive(arma::mat rho, Basis basis, arma::vec
     return result;
 }
 
-////////////////////////////////
-/// DOESN'T WORK
-////////////////////////////////
-
 arma::mat Density::calculate_density_opt(arma::mat rho, Basis basis, arma::vec rVals, arma::vec zVals)
 {
     auto start = std::chrono::high_resolution_clock::now();
@@ -54,26 +50,27 @@ arma::mat Density::calculate_density_opt(arma::mat rho, Basis basis, arma::vec r
     int nbZ = zVals.n_rows;
     arma::mat result = arma::zeros(nbR, nbZ);
     uint i = 0;
-    for (int m = 0; m < basis.mMax; m++)
-    {
-        for (int n = 0; n < basis.nMax(m); n++)
-        {
-            for (int n_z = 0; n_z < basis.n_zMax(m, n); n_z++)
-            {
-                uint j = 0;
+    uint j;
+    int mMax = basis.mMax;
+    for (int m = 0; m < mMax; m++){
+        for (int n = 0; n < basis.nMax(m); n++){
+            for (int n_z = 0; n_z < basis.n_zMax(m, n); n_z++){
+                j = 0;
                 arma::mat funcA = basis.basisFunc(m, n, n_z, zVals, rVals);
 
-                for (int mp = 0; mp < basis.mMax; mp++)
-                {
-                    for (int np = 0; np < basis.nMax(mp); np++)
-                    {
-                        for (int n_zp = 0; n_zp < basis.n_zMax(mp, np); n_zp++)
-                        {
+                for (int mp = m; mp < mMax; mp++) { 
+                    for (int np = (mp == m ? n : 0); np < basis.nMax(mp); np++) { 
+                        for (int n_zp = (mp == m && np == n ? n_z : 0); n_zp < basis.n_zMax(mp, np); n_zp++) {
                             if (m == mp) {
                                 arma::mat funcB = basis.basisFunc(mp, np, n_zp, zVals, rVals);
-                                result += (funcA % funcB).t() * rho(i, j);
+                                arma::mat contrib = rho(i, j) * (funcA % funcB).t();
+                                result += contrib;
+
+                                if (i != j) {
+                                    result += rho(j, i) * (funcB % funcA).t();
+                                }
                             }
-                            j++; // mat += mat % mat * double
+                            j++;
                         }
                     }
                 }
