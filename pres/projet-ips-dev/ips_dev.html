@@ -1,12 +1,13 @@
 ---
 layout: presentation
-title: Hello World Presentation
+title: "Hello World Presentation"
 custom_css: |
     <link rel="stylesheet" href="assets/css/extensions/tree-icons.css">
     <link rel="stylesheet" href="assets/css/extensions/styled-terminal.css">
 custom_scripts: |
     <script src="assets/javascript/project_tree.js"></script>
 ---
+
 
 <!-- Wrap the content in a <textarea> -->
 <textarea id="source" readonly>
@@ -18,7 +19,7 @@ class: titlepage, center
 ]
 
 .subtitle[
-Oscillateur harmonique quantique en 1D (**C++** et **Python**)
+Densité locale nucléaire (**C++** et **Python**)
 ]
 
 .vspace[]
@@ -26,9 +27,11 @@ Oscillateur harmonique quantique en 1D (**C++** et **Python**)
 ### Objectifs:
 .vspace[]
 
-1.  Calculer les fonctions d'onde $\psi$ sur un intervalle donné et les afficher.
-2.  Vérifier l'orthonormalité des fonctions d'onde (`$\langle \psi_i | \psi_j \rangle = \delta_{ij}$`).
-3.  Calculer l'énergie moyenne d'un état quantique `$n$`.
+1.  Calculer les polynômes d'Hermite et de Laguerre généralisé puis en déduire les parties radiales et axiales des fonctions d'onde.
+2.  Calculer les basis quantum values
+3.  Calculer la densité locale nucléaire avec un algorithme naïf et un algorithme optimisé.
+4.  Faire passer tous les tests unitaires
+5.  Plotter la densité locale nucléaire en 3D
 ---
 class: toc top
 # Sommaire

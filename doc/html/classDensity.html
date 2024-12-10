@@ -91,6 +91,18 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:afdeafaff05eded0c65af51bb532202ca"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classDensity.html#afdeafaff05eded0c65af51bb532202ca">save_density</a> (arma::mat result, arma::vec rVals, arma::vec zVals, std::string filename)</td></tr>
 <tr class="memdesc:afdeafaff05eded0c65af51bb532202ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Save calculated density to a file.  <a href="classDensity.html#afdeafaff05eded0c65af51bb532202ca">More...</a><br /></td></tr>
 <tr class="separator:afdeafaff05eded0c65af51bb532202ca"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2b6292806ebb44648eddafb1ad229589"><td class="memItemLeft" align="right" valign="top"><a id="a2b6292806ebb44648eddafb1ad229589"></a>
+std::vector&lt; std::vector&lt; double &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>mat_to_nested_vector</b> (const arma::mat &amp;mat) const</td></tr>
+<tr class="separator:a2b6292806ebb44648eddafb1ad229589"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad6d03eb4c95e930ae1c9492cf76ebf8d"><td class="memItemLeft" align="right" valign="top"><a id="ad6d03eb4c95e930ae1c9492cf76ebf8d"></a>
+std::vector&lt; std::vector&lt; std::vector&lt; double &gt; &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>cube_to_nested_vector</b> (const arma::cube &amp;cube) const</td></tr>
+<tr class="separator:ad6d03eb4c95e930ae1c9492cf76ebf8d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1ad9a2e22cc942e9ba5678ba36889965"><td class="memItemLeft" align="right" valign="top"><a id="a1ad9a2e22cc942e9ba5678ba36889965"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>save_to_json</b> (const std::map&lt; std::string, arma::vec &gt; &amp;vector_data, const arma::cube &amp;density, const std::string &amp;filename) const</td></tr>
+<tr class="separator:a1ad9a2e22cc942e9ba5678ba36889965"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5dbf77dd72974657f8dbdbdcfa98313d"><td class="memItemLeft" align="right" valign="top"><a id="a5dbf77dd72974657f8dbdbdcfa98313d"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>save_to_json</b> (const std::map&lt; std::string, arma::vec &gt; &amp;vector_data, const arma::mat &amp;density, const std::string &amp;filename) const</td></tr>
+<tr class="separator:a5dbf77dd72974657f8dbdbdcfa98313d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a99046638cef631a4c7d9ad4f476ef749"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classDensity.html#a99046638cef631a4c7d9ad4f476ef749">cubeToDf3</a> (const arma::cube &amp;m)</td></tr>
 <tr class="memdesc:a99046638cef631a4c7d9ad4f476ef749"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a 3D cube to DF3 format.  <a href="classDensity.html#a99046638cef631a4c7d9ad4f476ef749">More...</a><br /></td></tr>
 <tr class="separator:a99046638cef631a4c7d9ad4f476ef749"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -98,7 +110,7 @@ Public Member Functions</h2></td></tr>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Class for calculating and manipulating nuclear density. </p>
 
-<p class="definition">Definition at line <a class="el" href="density_8hpp_source.html#l00009">9</a> of file <a class="el" href="density_8hpp_source.html">density.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="density_8hpp_source.html#l00010">10</a> of file <a class="el" href="density_8hpp_source.html">density.hpp</a>.</p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="ab82605d575c55721aefd29b8d7315eab"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab82605d575c55721aefd29b8d7315eab">&#9670;&nbsp;</a></span>calculate_density_naive() <span class="overload">[1/2]</span></h2>
@@ -150,7 +162,7 @@ Public Member Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>arma::mat Calculated density </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="density_8cpp_source.html#l00010">10</a> of file <a class="el" href="density_8cpp_source.html">density.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="density_8cpp_source.html#l00008">8</a> of file <a class="el" href="density_8cpp_source.html">density.cpp</a>.</p>
 
 </div>
 </div>
@@ -211,7 +223,7 @@ Public Member Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>arma::cube Calculated density </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="density_8cpp_source.html#l00121">121</a> of file <a class="el" href="density_8cpp_source.html">density.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="density_8cpp_source.html#l00219">219</a> of file <a class="el" href="density_8cpp_source.html">density.cpp</a>.</p>
 
 </div>
 </div>
@@ -266,7 +278,7 @@ Public Member Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>arma::mat Calculated density </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="density_8cpp_source.html#l00051">51</a> of file <a class="el" href="density_8cpp_source.html">density.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="density_8cpp_source.html#l00048">48</a> of file <a class="el" href="density_8cpp_source.html">density.cpp</a>.</p>
 
 </div>
 </div>
@@ -295,7 +307,7 @@ Public Member Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>std::string DF3 formatted string </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="density_8cpp_source.html#l00126">126</a> of file <a class="el" href="density_8cpp_source.html">density.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="density_8cpp_source.html#l00234">234</a> of file <a class="el" href="density_8cpp_source.html">density.cpp</a>.</p>
 
 </div>
 </div>
@@ -348,7 +360,7 @@ Public Member Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="density_8cpp_source.html#l00097">97</a> of file <a class="el" href="density_8cpp_source.html">density.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="density_8cpp_source.html#l00101">101</a> of file <a class="el" href="density_8cpp_source.html">density.cpp</a>.</p>
 
 </div>
 </div>
