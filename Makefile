@@ -11,10 +11,10 @@ STDFLAGS = -std=c++11
 STDFLAGS_TEST = -std=c++14
 
 CFLAGS = -Wall -Werror $(STDFLAGS) -O2 -I$(INCLUDE_DIR)
-
 CFLAGS_TEST = -Wall -Werror $(STDFLAGS_TEST) -I$(INCLUDE_DIR)
+
 # Linker flags
-LDFLAGS = -larmadillo -lopenblas -llapack -lgsl -lgslcblas
+LDFLAGS = -larmadillo -lopenblas -llapack -lblas
 
 # Target executable
 TARGET = $(BUILD_DIR)/main
@@ -34,7 +34,7 @@ TEST_EXECUTABLES = $(TEST_OBJECTS:$(BUILD_DIR)/%.o=$(BUILD_DIR)/%)
 
 # Default target: Build the main program
 all: $(TARGET)
-all-dev: install-dev doc clean all			# For development purposes only
+all-dev: install-dev doc clean all # For development purposes only
 
 # Link the target executable
 $(TARGET): $(OBJECTS) $(BUILD_DIR)/main.o
@@ -54,11 +54,11 @@ $(BUILD_DIR)/%.o: $(SRC_DIR)/%.cpp
 # Compile test source files
 $(BUILD_DIR)/%.o: $(TEST_DIR)/%.cpp
 	@mkdir -p $(BUILD_DIR)
-	$(CC) $(CFLAGS_TEST) $(GTEST_CFLAGS) -I$(INCLUDE_DIR) -c $< -o $@
+	$(CC) $(CFLAGS_TEST) $(GTEST_CFLAGS) -c $< -o $@
 
-# Link test executables (added gsl and gslcblas linking for test executables)
+# Link test executables (now includes LDFLAGS)
 $(BUILD_DIR)/%: $(BUILD_DIR)/%.o $(OBJECTS)
-	$(CC) $(CFLAGS) -o $@ $^ $(GTEST_LIBS) -lgtest -lgsl -lgslcblas -lpthread
+	$(CC) $(CFLAGS) -o $@ $^ $(GTEST_LIBS) $(LDFLAGS)
 
 # Run all tests
 test: $(TEST_EXECUTABLES)
@@ -74,8 +74,7 @@ doc: Doxyfile
 	doxygen Doxyfile
 
 # Install dependencies
-install-dev:	# For development purposes only				
-
+install-dev: # For development purposes only
 	@echo "Updating package list"
 	sudo apt-get update
 	@echo "Installing Latex"
