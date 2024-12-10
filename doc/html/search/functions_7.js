@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['has_5fsubtype_656',['has_subtype',['../classbyte__container__with__subtype.html#a793fab04ad06741b6909dde032d9ea35',1,'byte_container_with_subtype']]],
-  ['hash_657',['hash',['../namespacedetail.html#a9dd43d16a6a490b032ceaca358755a29',1,'detail']]],
-  ['hermite_658',['hermite',['../classPoly.html#af6bdeaa15631cf25d84564317655e37d',1,'Poly']]]
+  ['save_5fdensity_40',['save_density',['../classDensity.html#afdeafaff05eded0c65af51bb532202ca',1,'Density']]],
+  ['save_5fto_5fjson_41',['save_to_json',['../classDensity.html#a1ad9a2e22cc942e9ba5678ba36889965',1,'Density::save_to_json(const std::map&lt; std::string, arma::vec &gt; &amp;vector_data, const arma::cube &amp;density, const std::string &amp;filename) const'],['../classDensity.html#a5dbf77dd72974657f8dbdbdcfa98313d',1,'Density::save_to_json(const std::map&lt; std::string, arma::vec &gt; &amp;vector_data, const arma::mat &amp;density, const std::string &amp;filename) const']]],
+  ['savetodf3_42',['saveToDf3',['../classDensity.html#a8796bfe6f6160379ff3f6b99f96a26f9',1,'Density']]]
 ];

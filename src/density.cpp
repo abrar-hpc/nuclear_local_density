@@ -163,46 +163,65 @@ arma::mat Density::calculate_density_naive(arma::mat rho, Basis basis, arma::vec
 arma::mat Density::calculate_density_opt(arma::mat rho, Basis basis, arma::vec rVals, arma::vec zVals)
 {
     auto start = std::chrono::high_resolution_clock::now();
-    // Enumerate all basis states (m, n, n_z)
-    std::vector<std::tuple<int, int, int>> states;
+
+    // First, count total states
+    int totalStates = 0;
     for (int m = 0; m < basis.mMax; m++)
     {
         for (int n = 0; n < basis.nMax(m); n++)
         {
             for (int nz = 0; nz < basis.n_zMax(m, n); nz++)
             {
-                states.push_back(std::make_tuple(m, n, nz));
+                totalStates++;
             }
         }
     }
 
-    // Total number of basis states
-    const size_t totalStates = states.size();
-
-    // Precompute all basis functions
-    // Each basis function: func[i] = basisFunc(m,n,n_z,zVals,rVals)
-    std::vector<arma::mat> funcs(totalStates);
-    for (size_t i = 0; i < totalStates; i++)
+    // Create a matrix to store all states (m, n, n_z)
+    // Dimension: totalStates x 3
+    arma::imat states_list(totalStates, 3, arma::fill::zeros);
     {
-        int mm, nn, nzz;
-        std::tie(mm, nn, nzz) = states[i];
-        funcs[i] = basis.basisFunc(mm, nn, nzz, zVals, rVals);
+        int idx = 0;
+        for (int m = 0; m < basis.mMax; m++)
+        {
+            for (int n = 0; n < basis.nMax(m); n++)
+            {
+                for (int nz = 0; nz < basis.n_zMax(m, n); nz++)
+                {
+                    states_list(idx, 0) = m;
+                    states_list(idx, 1) = n;
+                    states_list(idx, 2) = nz;
+                    idx++;
+                }
+            }
+        }
+    }
+
+    // Precompute all basis functions in a cube
+    // funcs: (zVals.n_rows, rVals.n_rows, totalStates)
+    arma::cube funcs(zVals.n_rows, rVals.n_rows, (arma::uword)totalStates, arma::fill::zeros);
+
+    for (int i = 0; i < totalStates; i++)
+    {
+        int mm = states_list(i, 0);
+        int nn = states_list(i, 1);
+        int nzz = states_list(i, 2);
+        funcs.slice((arma::uword)i) = basis.basisFunc(mm, nn, nzz, zVals, rVals);
     }
 
     // result = sum_{i,j} rho(i,j) * (func_i % func_j).t()
     arma::mat result = arma::zeros(rVals.n_rows, zVals.n_rows);
 
-    // For each i:
-    //   partialSumForI = sum_j [rho(i,j)*func_j]
+    // partialSumForI = sum_j [rho(i,j)*func_j]
     // Then result += (func_i % partialSumForI).t()
-    for (size_t i = 0; i < totalStates; i++)
+    for (int i = 0; i < totalStates; i++)
     {
         arma::mat partialSumForI = arma::zeros(zVals.n_rows, rVals.n_rows);
-        for (size_t j = 0; j < totalStates; j++)
+        for (int j = 0; j < totalStates; j++)
         {
-            partialSumForI += rho(i, j) * funcs[j];
+            partialSumForI += rho(i, j) * funcs.slice((arma::uword)j);
         }
-        result += (funcs[i] % partialSumForI).t();
+        result += (funcs.slice((arma::uword)i) % partialSumForI).t();
     }
 
     int temps = std::chrono::duration_cast<std::chrono::milliseconds>(
@@ -225,7 +244,6 @@ arma::cube Density::calculate_density_naive(arma::mat rho, Basis basis, arma::ve
         arma::mat density = calculate_density_naive(rho, basis, rVals, zVals);
         result.row(k) = density;
     }
-
     return result;
 }
 

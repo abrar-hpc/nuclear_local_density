@@ -341,44 +341,39 @@ class: hcenter, middle
 # Density : Calcul de la densité locale nucléaire (optimisé)
 
 ```c++
-arma::mat Density::calculate_density_opt(arma::mat rho, Basis basis, arma::vec rVals, arma::vec zVals)
-{
+arma::mat Density::calculate_density_opt(arma::mat rho, Basis basis, arma::vec rVals, arma::vec zVals) {
     auto start = std::chrono::high_resolution_clock::now();
-    // Enumerate all basis states (m, n, n_z)
-    std::vector<std::tuple<int, int, int>> states;
-    for (int m = 0; m < basis.mMax; m++){
-        for (int n = 0; n < basis.nMax(m); n++){
-            for (int nz = 0; nz < basis.n_zMax(m, n); nz++){
-                states.push_back(std::make_tuple(m, n, nz));
-            }
-        }
+    int totalStates = 0;
+    for (int m = 0; m < basis.mMax; m++) {
+        for (int n = 0; n < basis.nMax(m); n++) {
+            for (int nz = 0; nz < basis.n_zMax(m, n); nz++) {
+                totalStates++;}}}
+    arma::imat states_list(totalStates, 3, arma::fill::zeros);
+    {
+        int idx = 0;
+        for (int m = 0; m < basis.mMax; m++){
+            for (int n = 0; n < basis.nMax(m); n++){
+                for (int nz = 0; nz < basis.n_zMax(m, n); nz++){
+                    states_list(idx, 0) = m;
+                    states_list(idx, 1) = n;
+                    states_list(idx, 2) = nz;
+                    idx++;}}}
     }
-    const size_t totalStates = states.size();
-    // Precompute all basis functions
-    // Each basis function: func[i] = basisFunc(m,n,n_z,zVals,rVals)
-    std::vector<arma::mat> funcs(totalStates);
-    for (size_t i = 0; i < totalStates; i++) {
-        int mm, nn, nzz;
-        std::tie(mm, nn, nzz) = states[i];
-        funcs[i] = basis.basisFunc(mm, nn, nzz, zVals, rVals);
-    }
-    // result = sum_{i,j} rho(i,j) * (func_i % func_j).t()
+    arma::cube funcs(zVals.n_rows, rVals.n_rows, (arma::uword)totalStates, arma::fill::zeros);
+    for (int i = 0; i < totalStates; i++) {
+        int mm = states_list(i, 0);
+        int nn = states_list(i, 1);
+        int nzz = states_list(i, 2);
+        funcs.slice((arma::uword)i) = basis.basisFunc(mm, nn, nzz, zVals, rVals);}
     arma::mat result = arma::zeros(rVals.n_rows, zVals.n_rows);
-    //   partialSumForI = sum_j [rho(i,j)*func_j]
-    // Then result += (func_i % partialSumForI).t()
-    for (size_t i = 0; i < totalStates; i++) {
+    for (int i = 0; i < totalStates; i++) {
         arma::mat partialSumForI = arma::zeros(zVals.n_rows, rVals.n_rows);
-        for (size_t j = 0; j < totalStates; j++) {
-            partialSumForI += rho(i, j) * funcs[j];
-        }
-        result += (funcs[i] % partialSumForI).t();
-    }
-    int temps = std::chrono::duration_cast<std::chrono::milliseconds>(
-                    std::chrono::high_resolution_clock::now() - start)
-                    .count();
+        for (int j = 0; j < totalStates; j++){
+            partialSumForI += rho(i, j) * funcs.slice((arma::uword)j);}
+        result += (funcs.slice((arma::uword)i) % partialSumForI).t();}
+    int temps = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::high_resolution_clock::now() - start).count();
     std::cout << temps << " ms" << std::endl;
-    return result;
-}
+    return result;}
 ```
 
 *** Temps d'exécution : ~70ms (12x plus rapide  que l'algorithme naïf)***
@@ -388,178 +383,16 @@ arma::mat Density::calculate_density_opt(arma::mat rho, Basis basis, arma::vec r
 
 ---
 class: hcenter, middle
-# Quadrature pour le produit scalaire
-
-```c++
-double f(double x, void* params)
-    {
-        params_f* p_f = static_cast<params_f*>(params);
-        int n = p_f->n;
-        int m = p_f->m;
-        double N_n = p_f->N_n;
-        double N_m = p_f->N_m;
-        double alpha_osc = p_f->alpha_osc;
-
-        int s = std::max(m, n);
-        HermitePolynomial hp(s);
-        double f_x = N_n * N_m * hp.evaluate(m, alpha_osc * x) * hp.evaluate(n, alpha_osc * x);
-
-        return f_x;
-    }
-
-    double scalar_product(const params_f& p_f, const params_gsl& p_gsl)
-    {
-        double result;
-        gsl_integration_fixed_workspace* w;
-        const gsl_integration_fixed_type* T = gsl_integration_fixed_hermite;
-        gsl_function F;
-        F.function = &gsl_integrand_f;
-        F.params = const_cast<params_f*>(&p_f);
-
-        w = gsl_integration_fixed_alloc(T, p_gsl.N, p_gsl.a, p_gsl.b, p_gsl.alpha, p_gsl.beta);
-        gsl_integration_fixed(&F, &result, w);
-        gsl_integration_fixed_free(w);
-
-        return result;
-    }
-```
----
-class: hcenter, middle
-# Calcul du produit scalaire et matrice de Gram
-
-```c++
-double Quantum1DHO::scalar_product(int n, int m, int num_points) const
-{
-    double b = std::pow(alpha, 2);
-    Misc::params_gsl p_gsl = {0, b, 0, 0, num_points}; // a , b , alpha , beta , N (selon les notations des weights)
-    Misc::params_f p_f = {n, m, normalization(n), normalization(m), alpha};
-    double sp = Misc::scalar_product(p_f, p_gsl);
-    return sp;
-}
-
-void Quantum1DHO::gram_matrix()
-{
-    if (psi_data.is_empty())
-    {
-        throw std::runtime_error("Wavefunction data has not been generated yet.");
-    }
-
-    
-    arma::mat gram(max_n + 1, max_n + 1, arma::fill::zeros);
-    for (int n = 0; n <= max_n; ++n)
-    {
-        for (int m = 0; m <= n; ++m)
-        {
-            gram(n, m) = scalar_product(n, m, 20);
-            gram(m, n) = gram(n, m);
-        }
-    }
-    gram_m = gram;
-}
-```
----
-class: hcenter, middle
 # Résultats
-## Fonctions d'onde
+## Densité locales nucléaires
 .noflex[
 .rightf.w45[
-![](assets/images/psi_plot_shared.png)
+![](assets/images/density_3D.png)
 ]
 .leftf.w45[
-<video controls="yes" width="100%" height="auto" preload="auto" loop autoplay muted playsinline>
-    <source src="assets/videos/quantum_wave.mp4" type="video/mp4"/>
-</video>
+![](assets/images/density_2D.png)
 
 ]
-]
----
-class: hcenter, middle
-# Matrice de Gram
-
-<img src="assets/images/gram-matrix.png" alt="Matrice de Gram"  style="width: 600px; height: auto;">
-
-
----
-
-class: hcenter, middle
-# Énergie moyenne des états quantiques (1/3)
-
-### Calcul de l'énergie d'un état quantique
-.column.top.grow[
-.vspace[]
-.block[
-On a : `$\psi_{n}(z) = N_{n} e^{-\frac{\alpha^{2} z^{2}}{2}} H_{n}(\alpha z)$` avec
-`$N_n = \frac{\sqrt{\alpha}}{\sqrt{2^n n! \sqrt{\pi}}}$`
-]
-.vspace[
-En utilisant le fait que `$\frac{dH_n}{dz}(z)  = 2n H_{n-1}(z)$` , on obtient :
-]
-.block[
-- `$\frac{d \psi_{n}}{dz}(z) = \alpha \sqrt{2n} \psi_{n-1}(z) - \alpha^2 z \psi_{n}(z)$`
-
-- `$\frac{d^2 \psi_{n}}{dz^2}(z) = \alpha^4 z^2 \psi_{n}(z) - \alpha^2 \psi_{n}(z) - 2 \alpha^3 \sqrt{2n} z \psi_{n-1}(z) + 2 \alpha^2 \sqrt{n(n-1)} \psi_{n-2}(z)$`
-]
-.vspace[]
-.block[
-On peut alors calculer l'énergie moyenne de l'état `$n$` :
-
-`$E_n = \langle \psi_n | \hat{H} | \psi_n \rangle = \int_{-\infty}^{\infty} \psi_n(z)(-\frac{\hbar^2}{2m} \frac{d^2 \psi_n}{dz^2}(z) + \frac{1}{2} m \omega^2 z^2 \psi_{n}(z)) dz$`
-]
-.vspace[
-En remarquant que `$-\frac{\hbar^2}{2m} \alpha^4 = -\frac{1}{2} m \omega^2$` et que `$-\frac{\hbar^2}{2m} \alpha^2 = -\frac{\hbar \omega}{2}$`, on obtient :
-]
-.block[
-`$-\frac{\hbar^2}{2m} \frac{d^2 \psi_{n}}{dz^2}(z) = \frac{\hbar \omega}{2} \psi_{n}(z) - \frac{1}{2} m \omega^2 z^2 \psi_{n}(z) + \alpha z \sqrt{2n} \hbar \omega \psi_{n-1}(z) - \hbar \omega \sqrt{n(n-1)} \psi_{n-2}(z)$`
-
-D'où : `$E_n = \int_{-\infty}^{\infty} \psi_n(z)(\frac{\hbar \omega}{2} \psi_{n}(z) - \hbar \omega \sqrt{n(n-1)} \psi_{n-2}(z) + \alpha z \sqrt{2n} \hbar \omega \psi_{n-1}(z)) dz$` 
-]
-]
----
-
-class: hcenter, middle
-# Énergie moyenne des états quantiques (2/3)
-
-.column.top.grow[
-.vspace[
-On aimerait transformer le terme `$\alpha z \sqrt{2n} \hbar \omega \psi_{n-1}(z)$` en un terme de la forme `$\beta \psi_{n}(z)$`.
-
-En utilisant `$N_n = N_{n-1} \frac{1}{\sqrt{2n}}$`
-]
-.block[
-`$\alpha z \sqrt{2n} \hbar \omega \psi_{n-1}(z) = 2 \alpha z \frac{n}{\sqrt{2n}} \hbar \omega N_{n-1} e^{-\frac{\alpha^2 z^2}{2}} H_{n-1}(\alpha z) = 2 \alpha z n \hbar \omega N_{n} e^{-\frac{\alpha^2 z^2}{2}} H_{n-1}(\alpha z)$`
-]
-.vspace[
- et `$2 x H_{n-1}(x) = H_{n}(x) + 2 (n-1) H_{n-2}(x)$`, on obtient :
-]
-.block[
-`$\alpha z \sqrt{2n} \hbar \omega \psi_{n-1}(z) = n \hbar \omega e^{-\frac{\alpha^2 z^2}{2}} N_n (H_{n}(\alpha z) + 2 (n-1) H_{n-2}(\alpha z)) = n \hbar \omega \psi_{n}(z) + \sqrt{n(n-1)} \hbar \omega \psi_{n-2}(z)$`
-]
-.vspace[
-Enfin :
-]
-.block[
-`$E_n = \int_{-\infty}^{\infty} \psi_n(z)(\frac{\hbar \omega}{2} \psi_{n}(z) + n \hbar \omega \psi_{n}(z) ) dz = (n + \frac{1}{2}) \| \psi_n \|_2^2 \hbar \omega$`
-]
-]
-
----
-class: hcenter, middle
-# Énergie moyenne des états quantiques (3/3)
-.row[
-<pre><code class="plaintext">
-  Energy of state 0: 9.93e-19 J (6.2 eV)
-  Energy of state 1: 2.98e-18 J (18.6 eV)
-  Energy of state 2: 4.97e-18 J (31 eV)
-  Energy of state 3: 6.95e-18 J (43.4 eV)
-  Energy of state 4: 8.94e-18 J (55.8 eV)
-  Energy of state 5: 1.09e-17 J (68.2 eV)
-  Energy of state 6: 1.29e-17 J (80.6 eV)
-  Energy of state 7: 1.49e-17 J (93 eV)
-  Energy of state 8: 1.69e-17 J (105 eV)
-  Energy of state 9: 1.89e-17 J (118 eV)
-  Energy of state 10: 2.09e-17 J (130 eV)
-  Energy of state 11: 2.28e-17 J (143 eV)
-  </code></pre>
 ]
 ---
 # Git Graph 📈 : project history

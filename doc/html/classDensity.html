@@ -27,6 +27,7 @@
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr style="height: 56px;">
+  <td id="projectlogo"><img alt="Logo" src="ips-dev-logo.png"/></td>
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">Local Density (Nuclear System)
    </div>
@@ -89,9 +90,12 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:aabdebc7607b3600df54ba646bb65a903"><td class="memItemLeft" align="right" valign="top">arma::mat&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classDensity.html#aabdebc7607b3600df54ba646bb65a903">calculate_density_opt</a> (arma::mat rho, <a class="el" href="classBasis.html">Basis</a> basis, arma::vec rVals, arma::vec zVals)</td></tr>
 <tr class="memdesc:aabdebc7607b3600df54ba646bb65a903"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculate density using an optimized approach (2D)  <a href="classDensity.html#aabdebc7607b3600df54ba646bb65a903">More...</a><br /></td></tr>
 <tr class="separator:aabdebc7607b3600df54ba646bb65a903"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6ae1d29c41d1ff126579f9c64e513ce3"><td class="memItemLeft" align="right" valign="top">arma::cube&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classDensity.html#a6ae1d29c41d1ff126579f9c64e513ce3">calculate_density</a> (arma::mat rho, <a class="el" href="classBasis.html">Basis</a> basis, arma::vec xVals, arma::vec yVals, arma::vec zVals)</td></tr>
-<tr class="memdesc:a6ae1d29c41d1ff126579f9c64e513ce3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculate density using a naive approach (3D)  <a href="classDensity.html#a6ae1d29c41d1ff126579f9c64e513ce3">More...</a><br /></td></tr>
-<tr class="separator:a6ae1d29c41d1ff126579f9c64e513ce3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aee00499f4f3be003b2afeae70e3c51c0"><td class="memItemLeft" align="right" valign="top">arma::cube&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classDensity.html#aee00499f4f3be003b2afeae70e3c51c0">calculate_density_naive</a> (arma::mat rho, <a class="el" href="classBasis.html">Basis</a> basis, arma::vec xVals, arma::vec yVals, arma::vec zVals)</td></tr>
+<tr class="memdesc:aee00499f4f3be003b2afeae70e3c51c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculate density using a naive approach (3D)  <a href="classDensity.html#aee00499f4f3be003b2afeae70e3c51c0">More...</a><br /></td></tr>
+<tr class="separator:aee00499f4f3be003b2afeae70e3c51c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a46d1fb34dd11919d732b84a08e03b8ce"><td class="memItemLeft" align="right" valign="top">arma::cube&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classDensity.html#a46d1fb34dd11919d732b84a08e03b8ce">calculate_density_opt</a> (arma::mat rho, <a class="el" href="classBasis.html">Basis</a> basis, arma::vec xVals, arma::vec yVals, arma::vec zVals)</td></tr>
+<tr class="memdesc:a46d1fb34dd11919d732b84a08e03b8ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculates the optimized local density.  <a href="classDensity.html#a46d1fb34dd11919d732b84a08e03b8ce">More...</a><br /></td></tr>
+<tr class="separator:a46d1fb34dd11919d732b84a08e03b8ce"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afdeafaff05eded0c65af51bb532202ca"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classDensity.html#afdeafaff05eded0c65af51bb532202ca">save_density</a> (arma::mat result, arma::vec rVals, arma::vec zVals, std::string filename)</td></tr>
 <tr class="memdesc:afdeafaff05eded0c65af51bb532202ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Saves the density data to a file.  <a href="classDensity.html#afdeafaff05eded0c65af51bb532202ca">More...</a><br /></td></tr>
 <tr class="separator:afdeafaff05eded0c65af51bb532202ca"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -117,14 +121,66 @@ Public Member Functions</h2></td></tr>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Class for calculating and manipulating nuclear density. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
-<a id="a6ae1d29c41d1ff126579f9c64e513ce3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6ae1d29c41d1ff126579f9c64e513ce3">&#9670;&nbsp;</a></span>calculate_density()</h2>
+<a id="ab82605d575c55721aefd29b8d7315eab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab82605d575c55721aefd29b8d7315eab">&#9670;&nbsp;</a></span>calculate_density_naive() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">arma::cube Density::calculate_density </td>
+          <td class="memname">arma::mat Density::calculate_density_naive </td>
+          <td>(</td>
+          <td class="paramtype">arma::mat&#160;</td>
+          <td class="paramname"><em>rho</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classBasis.html">Basis</a>&#160;</td>
+          <td class="paramname"><em>basis</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">arma::vec&#160;</td>
+          <td class="paramname"><em>rVals</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">arma::vec&#160;</td>
+          <td class="paramname"><em>zVals</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Calculate density using a naive approach (2D) </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">rho</td><td><a class="el" href="classDensity.html" title="Class for calculating and manipulating nuclear density.">Density</a> matrix </td></tr>
+    <tr><td class="paramname">basis</td><td><a class="el" href="classBasis.html" title="Class representing the basis for nuclear calculations.">Basis</a> object </td></tr>
+    <tr><td class="paramname">rVals</td><td>Vector of r values </td></tr>
+    <tr><td class="paramname">zVals</td><td>Vector of z values </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>arma::mat Calculated density </dd></dl>
+
+</div>
+</div>
+<a id="aee00499f4f3be003b2afeae70e3c51c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee00499f4f3be003b2afeae70e3c51c0">&#9670;&nbsp;</a></span>calculate_density_naive() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">arma::cube Density::calculate_density_naive </td>
           <td>(</td>
           <td class="paramtype">arma::mat&#160;</td>
           <td class="paramname"><em>rho</em>, </td>
@@ -176,60 +232,8 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="ab82605d575c55721aefd29b8d7315eab"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab82605d575c55721aefd29b8d7315eab">&#9670;&nbsp;</a></span>calculate_density_naive()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">arma::mat Density::calculate_density_naive </td>
-          <td>(</td>
-          <td class="paramtype">arma::mat&#160;</td>
-          <td class="paramname"><em>rho</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="classBasis.html">Basis</a>&#160;</td>
-          <td class="paramname"><em>basis</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">arma::vec&#160;</td>
-          <td class="paramname"><em>rVals</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">arma::vec&#160;</td>
-          <td class="paramname"><em>zVals</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Calculate density using a naive approach (2D) </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">rho</td><td><a class="el" href="classDensity.html" title="Class for calculating and manipulating nuclear density.">Density</a> matrix </td></tr>
-    <tr><td class="paramname">basis</td><td><a class="el" href="classBasis.html" title="Class representing the basis for nuclear calculations.">Basis</a> object </td></tr>
-    <tr><td class="paramname">rVals</td><td>Vector of r values </td></tr>
-    <tr><td class="paramname">zVals</td><td>Vector of z values </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>arma::mat Calculated density </dd></dl>
-
-</div>
-</div>
 <a id="aabdebc7607b3600df54ba646bb65a903"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aabdebc7607b3600df54ba646bb65a903">&#9670;&nbsp;</a></span>calculate_density_opt()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#aabdebc7607b3600df54ba646bb65a903">&#9670;&nbsp;</a></span>calculate_density_opt() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -277,6 +281,66 @@ Public Member Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>arma::mat Calculated density </dd></dl>
+
+</div>
+</div>
+<a id="a46d1fb34dd11919d732b84a08e03b8ce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a46d1fb34dd11919d732b84a08e03b8ce">&#9670;&nbsp;</a></span>calculate_density_opt() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">arma::cube Density::calculate_density_opt </td>
+          <td>(</td>
+          <td class="paramtype">arma::mat&#160;</td>
+          <td class="paramname"><em>rho</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classBasis.html">Basis</a>&#160;</td>
+          <td class="paramname"><em>basis</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">arma::vec&#160;</td>
+          <td class="paramname"><em>xVals</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">arma::vec&#160;</td>
+          <td class="paramname"><em>yVals</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">arma::vec&#160;</td>
+          <td class="paramname"><em>zVals</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Calculates the optimized local density. </p>
+<p>This function computes the local density using the provided density matrix, basis set, and grid values for the x, y, and z coordinates.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">rho</td><td>The density matrix (arma::mat). </td></tr>
+    <tr><td class="paramname">basis</td><td>The basis set used for the calculation (<a class="el" href="classBasis.html" title="Class representing the basis for nuclear calculations.">Basis</a>). </td></tr>
+    <tr><td class="paramname">xVals</td><td>The grid values for the x coordinates (arma::vec). </td></tr>
+    <tr><td class="paramname">yVals</td><td>The grid values for the y coordinates (arma::vec). </td></tr>
+    <tr><td class="paramname">zVals</td><td>The grid values for the z coordinates (arma::vec). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>arma::cube The calculated local density as a 3D cube. </dd></dl>
 
 </div>
 </div>

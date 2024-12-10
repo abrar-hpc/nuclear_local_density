@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['byte_763',['byte',['../classdetail_1_1parse__error.html#a5bce7d135aa3a38d1d3f4ed7bf8615e1',1,'detail::parse_error']]]
+  ['n_5fzmax_45',['n_zMax',['../classBasis.html#a457e804b99cbfb30f81bf2bb6d3f794e',1,'Basis']]],
+  ['nmax_46',['nMax',['../classBasis.html#a611451ea36afb2b83e64e6f12cc8f4f7',1,'Basis']]]
 ];
