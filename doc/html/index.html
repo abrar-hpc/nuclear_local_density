@@ -5,13 +5,20 @@
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.9.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>IPS-DEV: IPS-DEV Documentation</title>
+<title>Local Density (Nuclear System): Main Page</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    extensions: ["tex2jax.js"],
+    jax: ["input/TeX","output/HTML-CSS"],
+});
+</script>
+<script type="text/javascript" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -20,12 +27,9 @@
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr style="height: 56px;">
-  <td id="projectlogo"><img alt="Logo" src="ips-dev-logo.png"/></td>
   <td id="projectalign" style="padding-left: 0.5em;">
-   <div id="projectname">IPS-DEV
-   &#160;<span id="projectnumber">1.0.1</span>
+   <div id="projectname">Local Density (Nuclear System)
    </div>
-   <div id="projectbrief">Wave functions calculations and plotting for the quantum 1D Harmonic Oscillator.</div>
   </td>
  </tr>
  </tbody>
@@ -65,33 +69,58 @@ $(function() {
 
 <div class="PageDoc"><div class="header">
   <div class="headertitle">
-<div class="title">IPS-DEV Documentation </div>  </div>
+<div class="title">Local Density (Nuclear System) Documentation</div>  </div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h3><a class="anchor" id="autotoc_md0"></a>
-Badges</h3>
-<p><a href="https://gitlab.pedago.ensiie.fr/aminta.diouf1/ips-dev/-/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License" style="pointer-events: none;" class="inline"/></a> <a href="https://en.cppreference.com/w/cpp/11"><img src="https://img.shields.io/badge/c%2B%2B-11-green" alt="C++11 Compliant" class="inline"/></a> <a href="https://www.python.org/download/releases/3.0/"><img src="https://img.shields.io/badge/python-3.0%2B-blue" alt="Python 3.0+" class="inline"/></a> </p>
+<div class="textblock"><h2><a class="anchor" id="autotoc_md0"></a>
+Introduction</h2>
+<p>Ce projet consiste à calculer la densité locale d'un système nucléaire. Cette densité représente la probabilité de trouver de la matière nucléaire dans une position donnée.</p>
 <h2><a class="anchor" id="autotoc_md1"></a>
-Instructions to Compile the Project</h2>
-<p>Follow these steps to run the project:</p>
-<p><b>Clone the Repository</b></p>
-<div class="fragment"><div class="line">git clone git@gitlab.pedago.ensiie.fr:aminta.diouf1/ips-dev.git</div>
-<div class="line">cd ips-dev</div>
-</div><!-- fragment --><p><b>Install Python requirements</b></p>
-<div class="fragment"><div class="line">pip install -r requirements.txt</div>
-</div><!-- fragment --><p><b>Compile the Project</b></p>
-<div class="fragment"><div class="line">make</div>
-</div><!-- fragment --><p><b>Run the Project</b></p>
-<div class="fragment"><div class="line">./build/main</div>
-</div><!-- fragment --><p><b>Generate the Documentation</b></p>
-<div class="fragment"><div class="line">doxygen Doxyfile</div>
-</div><!-- fragment --><p>You can open the documentation by opening the /doc/html/index.html file or by serving the documentation using the following command </p><div class="fragment"><div class="line">python3 -m http.server --directory ./doc/html 8000</div>
-</div><!-- fragment --><h1><a class="anchor" id="features"></a>
-Features</h1>
-<p>The IPS-DEV project simulates a <b>1D Quantum Harmonic Oscillator</b> using both <b>C++</b> and <b>Python</b>. It provides the following features:</p><ul>
-<li>Calculation of wavefunctions (ψ) for different quantum states.</li>
-<li>Visualization of the wave functions for the different quantum states. </li>
+Contexte physique</h2>
+<h3><a class="anchor" id="autotoc_md2"></a>
+Forme de la densité</h3>
+<p>La densité locale nucléaire \(\rho(r)\) peut être obtenue à partir de la densité matricielle (complexe) fournie { \(\rho_{ab}\)} en utilisant un ensemble de functions d'une base { \(\psi_i(r)\)}:</p>
+<p>\(\rho(r) \equiv \sum_{a}^{} \sum_{b}^{} \rho_{ab}\psi_a(r)\psi_b^{*}(r)\)</p>
+<p>avec:</p>
+<ul>
+<li>les entiers positifs \(a,b\), appelés les indices de la base</li>
+<li>chaque fonction de base est définie par un unique ensemble d'entiers positifs ( \(m,n,n_z\)), appelés les chiffres quantiques</li>
 </ul>
+<p>On peut donc écrire: \(\psi_a = \psi_{m_a,n_a,n_{za}}\)</p>
+<p>Finalement, l'expression de \(\rho(r)\) peut aussi être exprimée avec les chiffres quantiques L'ensemble des fonctions de la base devrait être infini, mais dans notre cas, on utilisera une troncation de la base.</p>
+<h3><a class="anchor" id="autotoc_md3"></a>
+Fonctions de la base</h3>
+<p>Elles sont définies avec les coordonnées cylindriques \(r \equiv (r_{\bot},\theta,z)\):</p>
+<p>\(\psi_{m,n,n_z}(r_{\bot},\theta,z) \equiv Z(z,n_z).R(r_{\bot},m,n).e^{im\theta}\)</p>
+<p>avec:</p>
+<ul>
+<li>\(Z(z,n_z) \equiv \frac{1}{\sqrt{b_z}}\frac{1}{\sqrt{2^{n_z}\sqrt{\pi}n_z!}}e^{-\frac{z^2}{2b_z^2}}H_{n_z}(\frac{z}{b_z})\)</li>
+<li>\(R(r_{\bot},m,n) \equiv \frac{1}{b_{\bot}\sqrt{\pi}}\sqrt{\frac{n!}{(n+|m|)!}}e^{-\frac{r_{\bot}^2}{2b_{\bot}^2}}(\frac{r_{\bot}}{b_{\bot}})^{|m|}L_n^{|m|}(\frac{r_{\bot}^2}{b_{\bot}^2})\)</li>
+</ul>
+<p>avec</p><ul>
+<li>\(b_{\bot},b_z\) les paramètres de déformation de la base</li>
+<li>\(H_k(\zeta)\) les polynômes d'Hermite</li>
+<li>\(L_k^m(\eta)\) les polynômes de Laguerre généralisé</li>
+</ul>
+<h3><a class="anchor" id="autotoc_md4"></a>
+Polynômes d'Hermite et de Laguerre</h3>
+<p>Ici, nous utilisons la définition par réccurence de ces polynômes:</p>
+<p>Hermite:</p>
+<p>\( \begin{aligned} H_{0}(\zeta) &amp;= 1 \\ H_{1}(\zeta) &amp;= 2z \\ \forall n \in \mathbb{N}^{+}, n &gt; 1,H_{n+1}(\zeta) &amp;= 2\zeta H_{n}(\zeta) - 2nH_{n-1}(\zeta) \end{aligned} \)</p>
+<p>Laguerre généralisé:</p>
+<p>\( \begin{aligned} L_{0}^m(\eta) &amp;= 1 \\ L_{1}^m(\eta) &amp;= 1 + m - \eta \\ \forall (m, n) \in \mathbb{N}^{+2}, n &gt; 1,L_n^m(\eta) &amp;= (2+\frac{m-1-\eta}{n})L_{n-1}^m(\eta) - (1+\frac{m-1}{n})L_{n-2}^m(\eta) \end{aligned} \)</p>
+<h3><a class="anchor" id="autotoc_md5"></a>
+Troncation de la base</h3>
+<p>Le principe est de tronquer la base \((m,n,n_z)\). Pour faire cela, il nous faut:</p>
+<ul>
+<li>\(\nu(i) \equiv (N+2).Q^{\frac{2}{3}} + \frac{1}{2} - i.Q\)</li>
+<li>\(m^{max} \equiv sup(i:\nu{i} \ge 1)\)</li>
+</ul>
+<p>avec \( N \in \mathbb{N}^{+},Q \in \mathbb{R}^{+}\) les paramètres de troncation de la base</p>
+<p>Les valeurs possibles pour chacun des chiffres quantiques sont définis de la façon suivante:</p>
+<p>\(0 \le m &lt; mMax \equiv m^{max}\)</p>
+<p>\(0 \le n &lt; nMax[m] \equiv \frac{1}{2}(m^{max}-m-1)+1\)</p>
+<p>\(0 \le n_z &lt; n_{z}Max[m,n] \equiv \nu(m+m^{max}+1)\) </p>
 </div></div><!-- PageDoc -->
 </div><!-- contents -->
 <!-- start footer part -->

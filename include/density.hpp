@@ -39,7 +39,34 @@ public:
      * @param zVals Vector of z values
      * @return arma::cube Calculated density
      */
-    arma::cube calculate_density(arma::mat rho, Basis basis, arma::vec xVals, arma::vec yVals, arma::vec zVals);
+    arma::cube calculate_density_naive(arma::mat rho, Basis basis, arma::vec xVals, arma::vec yVals, arma::vec zVals);
+
+    /**
+     * @brief Calculates the optimized local density.
+     *
+     * This function computes the local density using the provided density matrix, basis set,
+     * and grid values for the x, y, and z coordinates.
+     *
+     * @param rho The density matrix (arma::mat).
+     * @param basis The basis set used for the calculation (Basis).
+     * @param xVals The grid values for the x coordinates (arma::vec).
+     * @param yVals The grid values for the y coordinates (arma::vec).
+     * @param zVals The grid values for the z coordinates (arma::vec).
+     * @return arma::cube The calculated local density as a 3D cube.
+     */
+    arma::cube calculate_density_opt(arma::mat rho, Basis basis, arma::vec xVals, arma::vec yVals, arma::vec zVals);
+    /**
+     * @brief Saves the density data to a file.
+     *
+     * This function takes the computed density matrix and the corresponding
+     * radial and axial values, and saves them to a specified file.
+     *
+     * @param result The matrix containing the density data.
+     * @param rVals The vector containing the radial values.
+     * @param zVals The vector containing the axial values.
+     * @param filename The name of the file to save the data to.
+     */
+    void save_density(arma::mat result, arma::vec rVals, arma::vec zVals, std::string filename);
 
     /**
      * @brief Converts an Armadillo matrix to a nested std::vector.

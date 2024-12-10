@@ -1,6 +1,5 @@
 var searchData=
 [
-  ['omega_5fir_61',['omega_ir',['../namespaceConstants.html#af949765242b01b40231d73c6ce5a49fa',1,'Constants']]],
-  ['omega_5fradio_62',['omega_radio',['../namespaceConstants.html#a5f7ac85e4872c796b9f1352ad740407d',1,'Constants']]],
-  ['omega_5fuv_63',['omega_uv',['../namespaceConstants.html#a900e812f91cb5213c8db10d412ceaf13',1,'Constants']]]
+  ['lines_5fread_771',['lines_read',['../structdetail_1_1position__t.html#a9ec1ac6600d1364f4d1c9f67de6a670b',1,'detail::position_t']]],
+  ['loc_772',['loc',['../classdetail_1_1serializer.html#a80ca90565eec446d377ab65a023297ab',1,'detail::serializer']]]
 ];

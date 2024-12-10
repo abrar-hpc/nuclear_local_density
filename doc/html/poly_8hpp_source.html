@@ -5,13 +5,20 @@
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.9.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>IPS-DEV: include/poly.hpp Source File</title>
+<title>Local Density (Nuclear System): include/poly.hpp Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    extensions: ["tex2jax.js"],
+    jax: ["input/TeX","output/HTML-CSS"],
+});
+</script>
+<script type="text/javascript" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -20,12 +27,9 @@
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr style="height: 56px;">
-  <td id="projectlogo"><img alt="Logo" src="ips-dev-logo.png"/></td>
   <td id="projectalign" style="padding-left: 0.5em;">
-   <div id="projectname">IPS-DEV
-   &#160;<span id="projectnumber">1.0.1</span>
+   <div id="projectname">Local Density (Nuclear System)
    </div>
-   <div id="projectbrief">Wave functions calculations and plotting for the quantum 1D Harmonic Oscillator.</div>
   </td>
  </tr>
  </tbody>
@@ -90,11 +94,11 @@ $(function() {
 <div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160; </div>
 <div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160;    arma::vec <a class="code" href="classPoly.html#af8bda478e742e860fbe6f3b857a8bd7f">laguerre</a>(<span class="keywordtype">int</span> m, <span class="keywordtype">int</span> n);</div>
 <div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160;};</div>
-<div class="ttc" id="aclassPoly_html"><div class="ttname"><a href="classPoly.html">Poly</a></div><div class="ttdoc">Class for calculating and storing Hermite and Laguerre polynomials.</div><div class="ttdef"><b>Definition:</b> <a href="poly_8hpp_source.html#l00008">poly.hpp:8</a></div></div>
-<div class="ttc" id="aclassPoly_html_a739d9e133ecd29f976fffe37ca744e5d"><div class="ttname"><a href="classPoly.html#a739d9e133ecd29f976fffe37ca744e5d">Poly::calcLaguerre</a></div><div class="ttdeci">void calcLaguerre(int maxM, int maxOrder, arma::vec zVals)</div><div class="ttdoc">Calculate Laguerre polynomials up to maximum m and order.</div><div class="ttdef"><b>Definition:</b> <a href="poly_8cpp_source.html#l00023">poly.cpp:23</a></div></div>
-<div class="ttc" id="aclassPoly_html_aaba8d31c3c6e27770782e55c427e1d9a"><div class="ttname"><a href="classPoly.html#aaba8d31c3c6e27770782e55c427e1d9a">Poly::calcHermite</a></div><div class="ttdeci">void calcHermite(int maxOrder, arma::vec zVals)</div><div class="ttdoc">Calculate Hermite polynomials up to a maximum order.</div><div class="ttdef"><b>Definition:</b> <a href="poly_8cpp_source.html#l00005">poly.cpp:5</a></div></div>
-<div class="ttc" id="aclassPoly_html_af6bdeaa15631cf25d84564317655e37d"><div class="ttname"><a href="classPoly.html#af6bdeaa15631cf25d84564317655e37d">Poly::hermite</a></div><div class="ttdeci">arma::vec hermite(int n)</div><div class="ttdoc">Retrieve a specific Hermite polynomial.</div><div class="ttdef"><b>Definition:</b> <a href="poly_8cpp_source.html#l00019">poly.cpp:19</a></div></div>
-<div class="ttc" id="aclassPoly_html_af8bda478e742e860fbe6f3b857a8bd7f"><div class="ttname"><a href="classPoly.html#af8bda478e742e860fbe6f3b857a8bd7f">Poly::laguerre</a></div><div class="ttdeci">arma::vec laguerre(int m, int n)</div><div class="ttdoc">Retrieve a specific Laguerre polynomial.</div><div class="ttdef"><b>Definition:</b> <a href="poly_8cpp_source.html#l00042">poly.cpp:42</a></div></div>
+<div class="ttc" id="aclassPoly_html"><div class="ttname"><a href="classPoly.html">Poly</a></div><div class="ttdoc">Class for calculating and storing Hermite and Laguerre polynomials.</div><div class="ttdef"><b>Definition:</b> poly.hpp:8</div></div>
+<div class="ttc" id="aclassPoly_html_a739d9e133ecd29f976fffe37ca744e5d"><div class="ttname"><a href="classPoly.html#a739d9e133ecd29f976fffe37ca744e5d">Poly::calcLaguerre</a></div><div class="ttdeci">void calcLaguerre(int maxM, int maxOrder, arma::vec zVals)</div><div class="ttdoc">Calculate Laguerre polynomials up to maximum m and order.</div><div class="ttdef"><b>Definition:</b> poly.cpp:23</div></div>
+<div class="ttc" id="aclassPoly_html_aaba8d31c3c6e27770782e55c427e1d9a"><div class="ttname"><a href="classPoly.html#aaba8d31c3c6e27770782e55c427e1d9a">Poly::calcHermite</a></div><div class="ttdeci">void calcHermite(int maxOrder, arma::vec zVals)</div><div class="ttdoc">Calculate Hermite polynomials up to a maximum order.</div><div class="ttdef"><b>Definition:</b> poly.cpp:5</div></div>
+<div class="ttc" id="aclassPoly_html_af6bdeaa15631cf25d84564317655e37d"><div class="ttname"><a href="classPoly.html#af6bdeaa15631cf25d84564317655e37d">Poly::hermite</a></div><div class="ttdeci">arma::vec hermite(int n)</div><div class="ttdoc">Retrieve a specific Hermite polynomial.</div><div class="ttdef"><b>Definition:</b> poly.cpp:19</div></div>
+<div class="ttc" id="aclassPoly_html_af8bda478e742e860fbe6f3b857a8bd7f"><div class="ttname"><a href="classPoly.html#af8bda478e742e860fbe6f3b857a8bd7f">Poly::laguerre</a></div><div class="ttdeci">arma::vec laguerre(int m, int n)</div><div class="ttdoc">Retrieve a specific Laguerre polynomial.</div><div class="ttdef"><b>Definition:</b> poly.cpp:42</div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

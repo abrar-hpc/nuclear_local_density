@@ -88,6 +88,30 @@ arma::mat Density::calculate_density_opt(arma::mat rho, Basis basis, arma::vec r
     return result;
 }
 
+void Density::save_density(arma::mat result, arma::vec rVals, arma::vec zVals, std::string filename)
+{
+    json data;
+    std::vector<std::vector<double>> resultVec;
+    resultVec.reserve(result.n_rows);
+    for (uint i = 0; i < result.n_rows; i++)
+    {
+        resultVec.push_back(arma::conv_to<std::vector<double>>::from(result.row(i)));
+    }
+    std::vector<double> rValsVec = arma::conv_to<std::vector<double>>::from(rVals);
+    std::vector<double> zValsVec = arma::conv_to<std::vector<double>>::from(zVals);
+    data["rVals"] = rValsVec;
+    data["zVals"] = zValsVec;
+    data["density"] = resultVec;
+
+    std::ofstream file(filename);
+    if (!file.is_open())
+    {
+        throw std::runtime_error("Could not open file " + filename + " for writing.");
+    }
+    file << data.dump(4);
+    file.close();
+}
+
 std::vector<std::vector<double>> Density::mat_to_nested_vector(const arma::mat &mat) const
 {
     std::vector<std::vector<double>> result;
@@ -182,7 +206,23 @@ void Density::save_to_json(const std::map<std::string, arma::vec> &vector_data,
     file.close();
 }
 
-arma::cube Density::calculate_density(arma::mat rho, Basis basis, arma::vec xVals, arma::vec yVals, arma::vec zVals)
+arma::cube Density::calculate_density_naive(arma::mat rho, Basis basis, arma::vec xVals, arma::vec yVals, arma::vec zVals)
+{
+    arma::cube result = arma::zeros(xVals.n_rows, yVals.n_rows, zVals.n_rows);
+    arma::mat xSquared = arma::square(xVals) * arma::ones<arma::rowvec>(yVals.n_rows);
+    arma::mat ySquared = arma::ones<arma::colvec>(xVals.n_rows) * arma::square(yVals).t();
+    arma::mat rGrid = arma::sqrt(xSquared + ySquared);
+    for (uint k = 0; k < rGrid.n_rows; k++)
+    {
+        arma::vec rVals = rGrid.row(k).t();
+        arma::mat density = calculate_density_naive(rho, basis, rVals, zVals);
+        result.row(k) = density;
+    }
+
+    return result;
+}
+
+arma::cube Density::calculate_density_opt(arma::mat rho, Basis basis, arma::vec xVals, arma::vec yVals, arma::vec zVals)
 {
     arma::cube result = arma::zeros(xVals.n_rows, yVals.n_rows, zVals.n_rows);
     arma::mat xSquared = arma::square(xVals) * arma::ones<arma::rowvec>(yVals.n_rows);

@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['h_52',['h',['../namespaceConstants.html#a61bacd4656c964b025748f86511b63a3',1,'Constants']]],
-  ['h_5fbarre_53',['h_barre',['../namespaceConstants.html#adc7fcf3e9df9941c688422e932bac737',1,'Constants']]]
+  ['chars_5fread_5fcurrent_5fline_764',['chars_read_current_line',['../structdetail_1_1position__t.html#a6548d584bd03d1d47bfcd7cf8b1fb0c6',1,'detail::position_t']]],
+  ['chars_5fread_5ftotal_765',['chars_read_total',['../structdetail_1_1position__t.html#ac4d220d61ce61eeffbea40985727a3b0',1,'detail::position_t']]]
 ];

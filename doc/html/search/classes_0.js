@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['basis_32',['Basis',['../classBasis.html',1,'']]]
+  ['actual_5fobject_5fcomparator_416',['actual_object_comparator',['../structdetail_1_1actual__object__comparator.html',1,'detail']]],
+  ['adl_5fserializer_417',['adl_serializer',['../structadl__serializer.html',1,'']]]
 ];

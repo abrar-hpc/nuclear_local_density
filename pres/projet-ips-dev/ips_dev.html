@@ -352,7 +352,7 @@ arma::mat Density::calculate_density_naive(arma::mat rho, Basis basis, arma::vec
 }
 ```
 
-*** Temps d'exécution : ~700ms ***
+*** Temps d'exécution : ~800ms ***
 .vspace[
 ]
 *** Paramètres : rVals : 32 pts, zVals : 64 pts, `$b_{perp}$` = 1.935801664793151, `$b_z$` = 2.829683956491218 ***
@@ -395,7 +395,7 @@ arma::mat Density::calculate_density_opt(arma::mat rho, Basis basis, arma::vec r
 }
 ```
 
-*** Temps d'exécution : ~60ms (14x plus rapide  que l'algorithme naïf)***
+*** Temps d'exécution : ~40ms (20x plus rapide  que l'algorithme naïf)***
 .vspace[
 ]
 *** Paramètres : rVals : 32 pts, zVals : 64 pts, `$b_{perp}$` = 1.935801664793151, `$b_z$` = 2.829683956491218 ***

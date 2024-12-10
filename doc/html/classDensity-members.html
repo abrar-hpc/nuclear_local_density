@@ -5,13 +5,20 @@
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.9.1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>IPS-DEV: Member List</title>
+<title>Local Density (Nuclear System): Member List</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    extensions: ["tex2jax.js"],
+    jax: ["input/TeX","output/HTML-CSS"],
+});
+</script>
+<script type="text/javascript" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -20,12 +27,9 @@
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr style="height: 56px;">
-  <td id="projectlogo"><img alt="Logo" src="ips-dev-logo.png"/></td>
   <td id="projectalign" style="padding-left: 0.5em;">
-   <div id="projectname">IPS-DEV
-   &#160;<span id="projectnumber">1.0.1</span>
+   <div id="projectname">Local Density (Nuclear System)
    </div>
-   <div id="projectbrief">Wave functions calculations and plotting for the quantum 1D Harmonic Oscillator.</div>
   </td>
  </tr>
  </tbody>
@@ -71,15 +75,16 @@ $(function() {
 
 <p>This is the complete list of members for <a class="el" href="classDensity.html">Density</a>, including all inherited members.</p>
 <table class="directory">
-  <tr class="even"><td class="entry"><a class="el" href="classDensity.html#ab82605d575c55721aefd29b8d7315eab">calculate_density_naive</a>(arma::mat rho, Basis basis, arma::vec rVals, arma::vec zVals)</td><td class="entry"><a class="el" href="classDensity.html">Density</a></td><td class="entry"></td></tr>
-  <tr><td class="entry"><a class="el" href="classDensity.html#aee00499f4f3be003b2afeae70e3c51c0">calculate_density_naive</a>(arma::mat rho, Basis basis, arma::vec xVals, arma::vec yVals, arma::vec zVals)</td><td class="entry"><a class="el" href="classDensity.html">Density</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classDensity.html#a6ae1d29c41d1ff126579f9c64e513ce3">calculate_density</a>(arma::mat rho, Basis basis, arma::vec xVals, arma::vec yVals, arma::vec zVals)</td><td class="entry"><a class="el" href="classDensity.html">Density</a></td><td class="entry"></td></tr>
+  <tr><td class="entry"><a class="el" href="classDensity.html#ab82605d575c55721aefd29b8d7315eab">calculate_density_naive</a>(arma::mat rho, Basis basis, arma::vec rVals, arma::vec zVals)</td><td class="entry"><a class="el" href="classDensity.html">Density</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classDensity.html#aabdebc7607b3600df54ba646bb65a903">calculate_density_opt</a>(arma::mat rho, Basis basis, arma::vec rVals, arma::vec zVals)</td><td class="entry"><a class="el" href="classDensity.html">Density</a></td><td class="entry"></td></tr>
-  <tr bgcolor="#f0f0f0"><td class="entry"><b>cube_to_nested_vector</b>(const arma::cube &amp;cube) const (defined in <a class="el" href="classDensity.html">Density</a>)</td><td class="entry"><a class="el" href="classDensity.html">Density</a></td><td class="entry"></td></tr>
+  <tr><td class="entry"><a class="el" href="classDensity.html#ad6d03eb4c95e930ae1c9492cf76ebf8d">cube_to_nested_vector</a>(const arma::cube &amp;cube) const</td><td class="entry"><a class="el" href="classDensity.html">Density</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classDensity.html#a99046638cef631a4c7d9ad4f476ef749">cubeToDf3</a>(const arma::cube &amp;m)</td><td class="entry"><a class="el" href="classDensity.html">Density</a></td><td class="entry"></td></tr>
-  <tr bgcolor="#f0f0f0"><td class="entry"><b>mat_to_nested_vector</b>(const arma::mat &amp;mat) const (defined in <a class="el" href="classDensity.html">Density</a>)</td><td class="entry"><a class="el" href="classDensity.html">Density</a></td><td class="entry"></td></tr>
+  <tr><td class="entry"><a class="el" href="classDensity.html#a2b6292806ebb44648eddafb1ad229589">mat_to_nested_vector</a>(const arma::mat &amp;mat) const</td><td class="entry"><a class="el" href="classDensity.html">Density</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classDensity.html#afdeafaff05eded0c65af51bb532202ca">save_density</a>(arma::mat result, arma::vec rVals, arma::vec zVals, std::string filename)</td><td class="entry"><a class="el" href="classDensity.html">Density</a></td><td class="entry"></td></tr>
-  <tr bgcolor="#f0f0f0"><td class="entry"><b>save_to_json</b>(const std::map&lt; std::string, arma::vec &gt; &amp;vector_data, const arma::cube &amp;density, const std::string &amp;filename) const (defined in <a class="el" href="classDensity.html">Density</a>)</td><td class="entry"><a class="el" href="classDensity.html">Density</a></td><td class="entry"></td></tr>
-  <tr bgcolor="#f0f0f0" class="even"><td class="entry"><b>save_to_json</b>(const std::map&lt; std::string, arma::vec &gt; &amp;vector_data, const arma::mat &amp;density, const std::string &amp;filename) const (defined in <a class="el" href="classDensity.html">Density</a>)</td><td class="entry"><a class="el" href="classDensity.html">Density</a></td><td class="entry"></td></tr>
+  <tr><td class="entry"><a class="el" href="classDensity.html#a1ad9a2e22cc942e9ba5678ba36889965">save_to_json</a>(const std::map&lt; std::string, arma::vec &gt; &amp;vector_data, const arma::cube &amp;density, const std::string &amp;filename) const</td><td class="entry"><a class="el" href="classDensity.html">Density</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classDensity.html#a5dbf77dd72974657f8dbdbdcfa98313d">save_to_json</a>(const std::map&lt; std::string, arma::vec &gt; &amp;vector_data, const arma::mat &amp;density, const std::string &amp;filename) const</td><td class="entry"><a class="el" href="classDensity.html">Density</a></td><td class="entry"></td></tr>
+  <tr><td class="entry"><a class="el" href="classDensity.html#a8796bfe6f6160379ff3f6b99f96a26f9">saveToDf3</a>(const arma::cube &amp;m, const std::string &amp;filename)</td><td class="entry"><a class="el" href="classDensity.html">Density</a></td><td class="entry"></td></tr>
 </table></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

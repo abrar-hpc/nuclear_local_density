@@ -1,5 +1,6 @@
 var searchData=
 [
-  ['n_5fzmax_59',['n_zMax',['../classBasis.html#a457e804b99cbfb30f81bf2bb6d3f794e',1,'Basis']]],
-  ['nmax_60',['nMax',['../classBasis.html#a611451ea36afb2b83e64e6f12cc8f4f7',1,'Basis']]]
+  ['id_768',['id',['../classdetail_1_1exception.html#a63b819fbb2ef34df9dad1e309207fa24',1,'detail::exception']]],
+  ['indent_5fchar_769',['indent_char',['../classdetail_1_1serializer.html#acf6f783e3299d8b18ce4b5d9746f39f6',1,'detail::serializer']]],
+  ['indent_5fstring_770',['indent_string',['../classdetail_1_1serializer.html#a7f6f1d36859514ab42984deb28d2521e',1,'detail::serializer']]]
 ];
