@@ -88,11 +88,18 @@ install-dev: # For development purposes only
 	@echo "Installing Google Test"
 	sudo apt install libgtest-dev
 	@(cd /usr/src/googletest && sudo cmake . && sudo make)
-	@echo "Installing Python requirements"
-	pip install -r requirements.txt
+	@echo "Installing Povray and required fonts"
+	sudo apt-get install povray
+	sudo apt-get install ttf-mscorefonts-installer
+	@echo "Installing xdg-utils"
+	sudo apt install xdg-utils
+plot:
+	povray +Idata/visu.pov +Odata/results/output.png Library_Path="/usr/share/fonts/truetype/msttcorefonts" Display=Keep_Alive
+	@echo "Displaying output"
+	xdg-open data/results/output.png
 
 # Clean up build directory
 clean:
 	@rm -rf $(BUILD_DIR)
 
-.PHONY: all clean test doc install-dev all-dev
+.PHONY: all clean test doc install-dev all-dev plot

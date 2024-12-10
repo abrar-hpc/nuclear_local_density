@@ -20,6 +20,18 @@ arma\+::cube \mbox{\hyperlink{classDensity_aee00499f4f3be003b2afeae70e3c51c0}{ca
 \begin{DoxyCompactList}\small\item\em Calculate density using a naive approach (3D) \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{classDensity_afdeafaff05eded0c65af51bb532202ca}{save\+\_\+density}} (arma\+::mat result, arma\+::vec r\+Vals, arma\+::vec z\+Vals, std\+::string filename)
 \begin{DoxyCompactList}\small\item\em Save calculated density to a file. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classDensity_a2b6292806ebb44648eddafb1ad229589}\label{classDensity_a2b6292806ebb44648eddafb1ad229589}} 
+std\+::vector$<$ std\+::vector$<$ double $>$ $>$ {\bfseries mat\+\_\+to\+\_\+nested\+\_\+vector} (const arma\+::mat \&mat) const
+\item 
+\mbox{\Hypertarget{classDensity_ad6d03eb4c95e930ae1c9492cf76ebf8d}\label{classDensity_ad6d03eb4c95e930ae1c9492cf76ebf8d}} 
+std\+::vector$<$ std\+::vector$<$ std\+::vector$<$ double $>$ $>$ $>$ {\bfseries cube\+\_\+to\+\_\+nested\+\_\+vector} (const arma\+::cube \&cube) const
+\item 
+\mbox{\Hypertarget{classDensity_a1ad9a2e22cc942e9ba5678ba36889965}\label{classDensity_a1ad9a2e22cc942e9ba5678ba36889965}} 
+void {\bfseries save\+\_\+to\+\_\+json} (const std\+::map$<$ std\+::string, arma\+::vec $>$ \&vector\+\_\+data, const arma\+::cube \&density, const std\+::string \&filename) const
+\item 
+\mbox{\Hypertarget{classDensity_a5dbf77dd72974657f8dbdbdcfa98313d}\label{classDensity_a5dbf77dd72974657f8dbdbdcfa98313d}} 
+void {\bfseries save\+\_\+to\+\_\+json} (const std\+::map$<$ std\+::string, arma\+::vec $>$ \&vector\+\_\+data, const arma\+::mat \&density, const std\+::string \&filename) const
+\item 
 std\+::string \mbox{\hyperlink{classDensity_a99046638cef631a4c7d9ad4f476ef749}{cube\+To\+Df3}} (const arma\+::cube \&m)
 \begin{DoxyCompactList}\small\item\em Convert a 3D cube to DF3 format. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
@@ -27,7 +39,7 @@ std\+::string \mbox{\hyperlink{classDensity_a99046638cef631a4c7d9ad4f476ef749}{c
 \doxysubsection{Detailed Description}
 Class for calculating and manipulating nuclear density. 
 
-Definition at line 9 of file density.\+hpp.
+Definition at line 10 of file density.\+hpp.
 
 
 
@@ -58,7 +70,7 @@ arma\+::mat Calculated density
 \end{DoxyReturn}
 
 
-Definition at line 10 of file density.\+cpp.
+Definition at line 8 of file density.\+cpp.
 
 \mbox{\Hypertarget{classDensity_aee00499f4f3be003b2afeae70e3c51c0}\label{classDensity_aee00499f4f3be003b2afeae70e3c51c0}} 
 \index{Density@{Density}!calculate\_density\_naive@{calculate\_density\_naive}}
@@ -88,7 +100,7 @@ arma\+::cube Calculated density
 \end{DoxyReturn}
 
 
-Definition at line 121 of file density.\+cpp.
+Definition at line 219 of file density.\+cpp.
 
 \mbox{\Hypertarget{classDensity_aabdebc7607b3600df54ba646bb65a903}\label{classDensity_aabdebc7607b3600df54ba646bb65a903}} 
 \index{Density@{Density}!calculate\_density\_opt@{calculate\_density\_opt}}
@@ -118,7 +130,7 @@ arma\+::mat Calculated density
 \end{DoxyReturn}
 
 
-Definition at line 51 of file density.\+cpp.
+Definition at line 48 of file density.\+cpp.
 
 \mbox{\Hypertarget{classDensity_a99046638cef631a4c7d9ad4f476ef749}\label{classDensity_a99046638cef631a4c7d9ad4f476ef749}} 
 \index{Density@{Density}!cubeToDf3@{cubeToDf3}}
@@ -140,7 +152,7 @@ std\+::string DF3 formatted string
 \end{DoxyReturn}
 
 
-Definition at line 126 of file density.\+cpp.
+Definition at line 234 of file density.\+cpp.
 
 \mbox{\Hypertarget{classDensity_afdeafaff05eded0c65af51bb532202ca}\label{classDensity_afdeafaff05eded0c65af51bb532202ca}} 
 \index{Density@{Density}!save\_density@{save\_density}}
@@ -165,7 +177,7 @@ Save calculated density to a file.
 \end{DoxyParams}
 
 
-Definition at line 97 of file density.\+cpp.
+Definition at line 101 of file density.\+cpp.
 
 
 

@@ -245,7 +245,7 @@ box
    intervals 10
    density
    {
-    density_file df3 "example.df3"
+    density_file df3 "data/example.df3"
 
 #if (INTERPOLATE=0)
   interpolate 0
