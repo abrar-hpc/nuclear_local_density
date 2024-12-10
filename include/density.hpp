@@ -54,7 +54,7 @@ public:
      * @param zVals The grid values for the z coordinates (arma::vec).
      * @return arma::cube The calculated local density as a 3D cube.
      */
-    arma::cube calculate_density(arma::mat rho, Basis basis, arma::vec xVals, arma::vec yVals, arma::vec zVals);
+    arma::cube calculate_density_opt(arma::mat rho, Basis basis, arma::vec xVals, arma::vec yVals, arma::vec zVals);
     /**
      * @brief Saves the density data to a file.
      *

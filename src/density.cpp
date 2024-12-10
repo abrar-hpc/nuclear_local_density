@@ -229,7 +229,7 @@ arma::cube Density::calculate_density_naive(arma::mat rho, Basis basis, arma::ve
     return result;
 }
 
-arma::cube Density::calculate_density(arma::mat rho, Basis basis, arma::vec xVals, arma::vec yVals, arma::vec zVals)
+arma::cube Density::calculate_density_opt(arma::mat rho, Basis basis, arma::vec xVals, arma::vec yVals, arma::vec zVals)
 {
     arma::cube result = arma::zeros(xVals.n_rows, yVals.n_rows, zVals.n_rows);
     arma::mat xSquared = arma::square(xVals) * arma::ones<arma::rowvec>(yVals.n_rows);
