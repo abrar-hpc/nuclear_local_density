@@ -35,5 +35,5 @@ int main()
     density.save_to_json(vector_data, result, "data/density.json");
     density.save_to_json(vector_data_3d, result3d, "data/density3d.json");
 
-    density.saveToDf3(result3d, "example.df3");
+    density.saveToDf3(result3d, "data/example.df3");
 }
