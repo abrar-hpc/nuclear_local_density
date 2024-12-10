@@ -258,3 +258,15 @@ std::string Density::cubeToDf3(const arma::cube &m)
     }
     return ss.str();
 }
+
+
+void Density::saveToDf3(const arma::cube &m, const std::string &filename)
+{
+    std::ofstream ofs(filename, std::ios::binary);
+    if (!ofs) {
+        throw std::runtime_error("Failed to open file for writing: " + filename);
+    }
+    std::string df3Data = Density::cubeToDf3(m);
+    ofs.write(df3Data.c_str(), df3Data.size());
+    ofs.close();
+}

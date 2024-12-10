@@ -61,4 +61,6 @@ public:
      * @return std::string DF3 formatted string
      */
     std::string cubeToDf3(const arma::cube &m);
+
+    void saveToDf3(const arma::cube &m, const std::string &filename);
 };

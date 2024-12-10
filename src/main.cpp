@@ -14,7 +14,7 @@ int main()
     arma::mat rho;
     rho.load("data/rho.arma", arma::arma_ascii);
     arma::vec rVals = arma::linspace(-10, 10, 32);
-    arma::vec zVals = arma::linspace(-20, 20, 64);
+    arma::vec zVals = arma::linspace(-10, 10, 32);
     Basis basis(1.935801664793151, 2.829683956491218, 14, 1.3);
     Density density;
     arma::mat result = density.calculate_density_naive(rho, basis, rVals, zVals);
@@ -34,4 +34,6 @@ int main()
         {"zVals", zVals}};
     density.save_to_json(vector_data, result, "data/density.json");
     density.save_to_json(vector_data_3d, result3d, "data/density3d.json");
+
+    density.saveToDf3(result3d, "example.df3");
 }
