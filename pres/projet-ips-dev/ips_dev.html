@@ -267,37 +267,32 @@ EXPECT_EQ(Misc::factorial(10), 3628800);
 class: hcenter, middle
 # Polynômes d'Hermite
 
-## Calcul des coefficients des n premiers polynômes d'Hermite en utilisant 
+## Calcul des n premiers polynômes d'Hermite
 
-`$$\forall z \in \mathbb{R}, \forall k \in \mathbb{N}, k \geq2 , H_k(z) = 2zH_{k-1}(z) - 2kH_{k-2}(z)$$`
+`$$\forall z \in \mathbb{R}, \forall k \in \mathbb{N}, k \geq2 , H_k(z) = 2zH_{k-1}(z) - 2(k-1)H_{k-2}(z)$$`
 
 ```c++
-void HermitePolynomial::compute_coefficients()
-{
-    coefficients.resize(n+1, n+1);
-    coefficients(0, 0) = 1;
-    if (n == 0)
-        return;
-    coefficients(1, 1) = 2;
+void Poly::calcHermite(int maxOrder, arma::vec zVals) {
+    int size = zVals.n_elem;
+    hermitePolys = arma::mat(size, maxOrder + 1, arma::fill::zeros);
 
-    for (int k = 2; k <= n; ++k)
-    {
-        // Formule de récurrence : H_k(z) = 2*z*H_k-1(z) - 2*k*H_k-2(z)
-        arma::rowvec H_k_coeffs;
-        H_k_coeffs.resize(n+1);
-
-        const arma::rowvec &H_kminus1_coeffs = coefficients.row(k - 1);
-        const arma::rowvec &H_kminus2_coeffs = coefficients.row(k - 2);
-
-        H_k_coeffs += 2 * arma::shift(H_kminus1_coeffs, 1) - 2 * (k-1) * H_kminus2_coeffs;
-
-        coefficients.row(k) = H_k_coeffs;
+    hermitePolys.col(0).ones();             // H_0(z) = 1
+    if (maxOrder > 0) {
+        hermitePolys.col(1) = 2 * zVals;   // H_1(z) = 2z
     }
+
+    for (int n = 2; n <= maxOrder; ++n) {
+        hermitePolys.col(n) = 2 * zVals % hermitePolys.col(n - 1) - 2 * (n - 1) * hermitePolys.col(n - 2);
+    }
+}
+
+arma::vec Poly::hermite(int n) {
+    return hermitePolys.col(n);
 }
 ```
 ---
 class: hcenter, middle
-# Polynômes d'Hermite
+# Polynômes généralisés de Laguerre
 
 ## Évaluation en un point des n polynômes
 ```c++
