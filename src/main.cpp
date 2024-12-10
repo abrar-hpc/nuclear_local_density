@@ -14,7 +14,7 @@ int main()
     arma::mat rho;
     rho.load("data/rho.arma", arma::arma_ascii);
     arma::vec rVals = arma::linspace(-10, 10, 32);
-    arma::vec zVals = arma::linspace(-10, 10, 32);
+    arma::vec zVals = arma::linspace(-20, 20, 64);
     Basis basis(1.935801664793151, 2.829683956491218, 14, 1.3);
     Density density;
     arma::mat result = density.calculate_density_naive(rho, basis, rVals, zVals);

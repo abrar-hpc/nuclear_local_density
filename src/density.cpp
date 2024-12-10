@@ -26,7 +26,10 @@ arma::mat Density::calculate_density_naive(arma::mat rho, Basis basis, arma::vec
                         {
                             arma::mat funcA = basis.basisFunc(m, n, n_z, zVals, rVals);
                             arma::mat funcB = basis.basisFunc(mp, np, n_zp, zVals, rVals);
-                            result += funcA % funcB * rho(i, j);
+                            // std::cout << result.n_rows << ","<<result.n_cols<< std::endl;
+                            // std::cout << funcA.n_rows << ","<<funcA.n_cols<< std::endl;
+                            // std::cout << funcB.n_rows << ","<<funcB.n_cols<< std::endl;
+                            result += funcA.t() % funcB.t() * rho(i, j);
                             j++; // mat += mat % mat * double
                         }
                     }
@@ -52,46 +55,32 @@ arma::mat Density::calculate_density_opt(arma::mat rho, Basis basis, arma::vec r
     int nbR = rVals.n_rows;
     int nbZ = zVals.n_rows;
     arma::mat result = arma::zeros(nbR, nbZ);
-
-    int maxBasisFuncs = nbR * nbZ;
-    arma::mat funcA_all = arma::zeros(maxBasisFuncs, maxBasisFuncs);
-    arma::mat funcB_all = arma::zeros(maxBasisFuncs, maxBasisFuncs);
-
-    int i = 0;
-    for (int m = 0; m < basis.mMax; ++m)
+    uint i = 0;
+    for (int m = 0; m < basis.mMax; m++)
     {
-        for (int n = 0; n < basis.nMax(m); ++n)
+        for (int n = 0; n < basis.nMax(m); n++)
         {
-            for (int n_z = 0; n_z < basis.n_zMax(m, n); ++n_z)
+            for (int n_z = 0; n_z < basis.n_zMax(m, n); n_z++)
             {
+                uint j = 0;
                 arma::mat funcA = basis.basisFunc(m, n, n_z, zVals, rVals);
-                funcA_all.row(++i) = arma::vectorise(funcA).t();
-            }
-        }
-        int j = 0;
-        for (int np = 0; np < basis.nMax(m); ++np)
-        {
-            for (int n_zp = 0; n_zp < basis.n_zMax(m, np); ++n_zp)
-            {
-                arma::mat funcB = basis.basisFunc(m, np, n_zp, zVals, rVals);
-                funcB_all.row(++j) = arma::vectorise(funcB).t();
+
+                // for (int mp = 0; mp < basis.mMax; mp++)
+                // {
+                    for (int np = 0; np < basis.nMax(m); np++)
+                    {
+                        for (int n_zp = 0; n_zp < basis.n_zMax(m, np); n_zp++)
+                        {
+                            arma::mat funcB = basis.basisFunc(m, np, n_zp, zVals, rVals);
+                            result += funcA % funcB * rho(i, j);
+                            j++; // mat += mat % mat * double
+                        }
+                    }
+                // }
+                i++;
             }
         }
     }
-
-    for (uint k = 0; k < funcA_all.n_rows; ++k)
-    {
-        for (uint l = 0; l < funcB_all.n_rows; ++l)
-        {
-            double rho_val = rho(k, l); // Calcul de la valeur rho
-            arma::mat funcA = arma::reshape(funcA_all.row(k), nbR, nbZ);
-            arma::mat funcB = arma::reshape(funcB_all.row(l), nbR, nbZ);
-
-            result += rho_val * (funcA % funcB);
-        }
-    }
-
-    // result = arma::reshape(result, nbR, nbZ);
 
     int temps = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::high_resolution_clock::now() - start).count();
     std::cout << temps << " ms" << std::endl;
