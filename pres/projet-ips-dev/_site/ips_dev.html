@@ -1,0 +1,723 @@
+<!-- Presentation layout -->
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Hello World Presentation</title>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../assets/fonts/mono.css">
+    <link rel="stylesheet" href="../assets/css/themes/style_core.css"> 
+    <link rel="stylesheet" href="../assets/css/themes/style_ensiie.css">  
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/gitgraph.js/1.15.2/gitgraph.min.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/xterm/5.5.0/xterm.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jstree/3.2.1/themes/default/style.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/asciinema-player/2.6.1/asciinema-player.min.css">
+
+    
+    <link rel="stylesheet" href="assets/css/extensions/tree-icons.css">
+<link rel="stylesheet" href="assets/css/extensions/styled-terminal.css">
+
+    
+  </head>
+  <body>
+    <!-- Wrap the content in a <textarea> -->
+<textarea id="source" readonly>
+
+class: titlepage, center
+
+.title[
+[Projet IPS-DEV](https://gitlab.pedago.ensiie.fr/aminta.diouf1/ips-dev)
+]
+
+.subtitle[
+Densité locale nucléaire (**C++** et **Python**)
+]
+
+.vspace[]
+
+### Objectifs:
+.vspace[]
+
+1.  Calculer les polynômes d'Hermite et de Laguerre généralisé puis en déduire les parties radiales et axiales des fonctions d'onde.
+2.  Calculer les basis quantum values
+3.  Calculer la densité locale nucléaire avec un algorithme naïf et un algorithme optimisé.
+4.  Faire passer tous les tests unitaires
+5.  Plotter la densité locale nucléaire en 3D
+---
+class: toc top
+# Sommaire
+
+1. Organisation du projet
+
+  * Structure du projet
+  * Chaîne de compilation
+  * Tests unitaires
+2. Implémentation
+  
+  * Polynômes d'Hermite
+  * Résultats
+  * Orthonormalité
+3. Outils
+  * Documentation
+  * Git
+---
+# Structure du projet
+
+.row[
+.column.w45[
+<div id="file-tree"></div>
+]
+.column.w55[
+.block[
+* **`src/`** : code source
+* **`include/`** : headers
+* **`build/`** : fichiers binaires
+* **`tests/`** : tests unitaires
+* **`doc/`** : documentation
+* **`data/`** : données générées via C++
+* **`pres/`** : présentation
+* **`Makefile`** : automatisation des tâches
+]
+.vspace[]
+]
+]
+
+.footnote[
+GORGI Skander - ABRAR Patel - AMINTA Diouf
+]
+---
+# Chaîne de compilation et automatisation : Makefile
+
+## Cibles principales
+.vspace[]
+.row[
+.column.w45[
+.row[
+**make**
+] 
+<pre><code class="makefile">
+SRC_DIR = src
+BUILD_DIR = build
+INCLUDE_DIR = include
+
+CC = g++
+STDFLAGS = -std=c++11
+
+CFLAGS = -Wall -Werror $(STDFLAGS) -O2 -I$(INCLUDE_DIR)
+LDFLAGS = -larmadillo -lopenblas -llapack -lblas
+
+TARGET = $(BUILD_DIR)/main
+
+SOURCES = $(wildcard $(SRC_DIR)/*.cpp)
+OBJECTS = $(SOURCES:$(SRC_DIR)/%.cpp=$(BUILD_DIR)/%.o)
+
+all: $(TARGET)
+
+$(TARGET): $(OBJECTS) $(BUILD_DIR)/main.o
+@mkdir -p $(BUILD_DIR)
+$(CC) $(BUILD_DIR)/main.o $(OBJECTS) -o $@ $(LDFLAGS)
+
+$(BUILD_DIR)/main.o: $(SRC_DIR)/main.cpp
+@mkdir -p $(BUILD_DIR)
+$(CC) $(CFLAGS) -c $< -o $@
+
+$(BUILD_DIR)/%.o: $(SRC_DIR)/%.cpp
+@mkdir -p $(BUILD_DIR)
+$(CC) $(CFLAGS) -c $< -o $@
+</code></pre>
+]
+
+.column.w50[
+.row[
+**make test**
+] 
+<pre><code class="makefile">
+TEST_DIR = tests
+BUILD_DIR = build
+INCLUDE_DIR = include
+
+CC = g++
+STDFLAGS_TEST = -std=c++14
+CFLAGS_TEST = -Wall -Werror $(STDFLAGS_TEST) -I$(INCLUDE_DIR)
+
+GTEST_CFLAGS = $(shell pkg-config --cflags gtest)
+GTEST_LIBS = $(shell pkg-config --libs gtest)
+
+TEST_SOURCES = $(wildcard $(TEST_DIR)/test_*.cpp)
+TEST_OBJECTS = $(TEST_SOURCES:$(TEST_DIR)/%.cpp=$(BUILD_DIR)/%.o)
+TEST_EXECUTABLES = $(TEST_OBJECTS:$(BUILD_DIR)/%.o=$(BUILD_DIR)/%)
+
+$(BUILD_DIR)/%.o: $(TEST_DIR)/%.cpp
+@mkdir -p $(BUILD_DIR)
+$(CC) $(CFLAGS_TEST) $(GTEST_CFLAGS) -I$(INCLUDE_DIR) -c $< -o $@
+
+$(BUILD_DIR)/%: $(BUILD_DIR)/%.o $(OBJECTS)
+$(CC) $(CFLAGS) -o $@ $^ $(GTEST_LIBS) -lgtest -lgsl -lgslcblas -lpthread
+
+test: $(TEST_EXECUTABLES)
+@echo "Running tests..."
+@for test_exec in $(TEST_EXECUTABLES); do \
+echo "Running $$test_exec..."; \
+$$test_exec --gtest_color=yes; \
+done
+</code></pre>
+]
+]
+---
+# Makefile 🛠️ : project build
+<asciinema-player src="assets/casts/make.cast" cols="100" rows="30" autoplay preload loop></asciinema-player>
+.footnote[
+GORGI Skander - ABRAR Patel - AMINTA Diouf
+]
+---
+# Makefile 🛠️ : documentation generation
+<asciinema-player src="assets/casts/doc.cast" cols="100" rows="30" autoplay preload loop></asciinema-player>
+.footnote[
+GORGI Skander - ABRAR Patel - AMINTA Diouf
+]
+---
+# Makefile 🛠️ : unit tests (Google Test)
+<asciinema-player src="assets/casts/test.cast" cols="100" rows="30" autoplay preload loop></asciinema-player>
+.footnote[
+GORGI Skander - ABRAR Patel - AMINTA Diouf
+]
+---
+class: hcenter, middle
+# Polynômes d'Hermite
+
+## Calcul des n premiers polynômes d'Hermite
+
+`$$\forall z \in \mathbb{R}, \forall k \in \mathbb{N}, k \geq2 , H_k(z) = 2zH_{k-1}(z) - 2(k-1)H_{k-2}(z)$$`
+
+```c++
+void Poly::calcHermite(int maxOrder, arma::vec zVals) {
+    int size = zVals.n_elem;
+    hermitePolys = arma::mat(size, maxOrder + 1, arma::fill::zeros);
+
+    hermitePolys.col(0).ones();             // H_0(z) = 1
+    if (maxOrder > 0) {
+        hermitePolys.col(1) = 2 * zVals;   // H_1(z) = 2z
+    }
+
+    for (int n = 2; n <= maxOrder; ++n) {
+        hermitePolys.col(n) = 2 * zVals % hermitePolys.col(n - 1) - 2 * (n - 1) * hermitePolys.col(n - 2);
+    }
+}
+
+arma::vec Poly::hermite(int n) {
+    return hermitePolys.col(n);
+}
+```
+---
+class: hcenter, middle
+# Polynômes généralisés de Laguerre
+
+## Calcul des `$max_M$` x `$max_{\text{Order}}$` premiers polynômes de Laguerre généralisés
+
+`$$\forall m \in \mathbb{N}, \forall n \in \mathbb{N}, n \geq 2, L_n^m(z) = \frac{(2n + m - 1 - z)L_{n-1}^m(z) - (n + m - 1)L_{n-2}^m(z)}{n}$$`
+```c++
+void Poly::calcLaguerre(int maxM, int maxOrder, arma::vec zVals) {
+    int size = zVals.n_elem;
+    laguerrePolys = arma::cube(size, maxOrder + 1, maxM + 1, arma::fill::zeros);
+
+    for (int m = 0; m <= maxM; ++m) {
+        laguerrePolys.slice(m).col(0).ones();  // L_0^m(z) = 1
+        if (maxOrder > 0) {
+            laguerrePolys.slice(m).col(1) = 1 + m - zVals;  // L_1^m(z) = m + 1 - z
+        }
+
+        // Récurrence pour n >= 2
+        for (int n = 2; n <= maxOrder; ++n) {
+            laguerrePolys.slice(m).col(n) = ((2 * n + m - 1 - zVals) % laguerrePolys.slice(m).col(n - 1) 
+                                            - (n + m - 1) * laguerrePolys.slice(m).col(n - 2)) / n;
+
+        }
+    }
+}
+
+arma::vec Poly::laguerre(int m, int n) {
+    return laguerrePolys.slice(m).col(n);
+}
+```
+---
+class: hcenter, middle
+# Basis : Troncation des nombres quantiques
+
+## Calcul des `$m_{max}$` et des `$n_{max}$` et des `$n_{z_{max}}$`
+```c++
+void Basis::calculate_truncation()
+{
+
+    // Calcul de mMax
+    for (mMax = 0; nu(mMax) >= 1; ++mMax)
+        ;
+    --mMax;
+
+    // Calcul de nMax pour chaque m
+    nMax = arma::ivec(mMax); // Vecteur de mMax éléments
+    for (int m = 0; m < mMax; ++m)
+    {
+        nMax[m] = static_cast<int>(0.5 * (mMax - m - 1) + 1);
+    }
+
+    // Calcul de n_zMax pour chaque (m, n)
+    n_zMax = arma::imat(mMax, nMax.max());
+    for (int m = 0; m < mMax; ++m)
+    {
+        for (int n = 0; n < nMax[m]; ++n)
+        {
+            n_zMax(m, n) = static_cast<int>(nu(m + 2 * n + 1));
+        }
+    }
+}
+```
+---
+class: hcenter, middle
+# Basis : Calcul des `$r_{Part}$` et `$z_{Part}$` et de la basis WF
+
+## On calcule les parties radiales et axiales des basis WF
+```c++
+arma::vec Basis::zPart(arma::vec z, int nz)
+{
+    arma::vec z2 = z / bz;
+    double normFactor = 1.0 / (std::sqrt(bz * std::pow(2, nz) * std::sqrt(M_PI) * std::tgamma(nz + 1)));
+    arma::vec expPart = arma::exp(-arma::square(z2) / (2.0));
+    poly.calcHermite(nz, z2);
+    arma::vec hermitePart = poly.hermite(nz);
+
+    return normFactor * expPart % hermitePart;
+}
+
+arma::vec Basis::rPart(arma::vec r, int m, int n)
+{
+    arma::vec r2 = r / b_perp;
+    double normFactor = 1.0 / (b_perp * std::sqrt(M_PI)) * std::sqrt(std::tgamma(n + 1) / std::tgamma(n + m + 1));
+    arma::vec expPart = arma::exp(-arma::square(r2) / (2.0));
+    poly.calcLaguerre(m, n, arma::square(r2));
+    arma::vec radialPart = arma::pow(r2, m) % poly.laguerre(m, n);
+    return normFactor * expPart % radialPart;
+}
+
+arma::mat Basis::basisFunc(int m, int n, int n_z, arma::vec zVals, arma::vec rVals)
+{
+    return zPart(zVals, n_z) * rPart(rVals, m, n).t();
+}
+```
+---
+class: hcenter, middle
+# Density : Calcul de la densité locale nucléaire (naïf)
+
+```c++
+arma::mat Density::calculate_density_naive(arma::mat rho, Basis basis, arma::vec rVals, arma::vec zVals)
+{
+    auto start = std::chrono::high_resolution_clock::now();
+    uint i = 0;
+    arma::mat result = arma::zeros(rVals.n_rows, zVals.n_rows); // number of points on r- and z- axes
+    for (int m = 0; m < basis.mMax; m++) {
+        for (int n = 0; n < basis.nMax(m); n++) {
+            for (int n_z = 0; n_z < basis.n_zMax(m, n); n_z++) {
+                uint j = 0;
+                for (int mp = 0; mp < basis.mMax; mp++) {
+                    for (int np = 0; np < basis.nMax(mp); np++) {
+                        for (int n_zp = 0; n_zp < basis.n_zMax(mp, np); n_zp++) {
+                            arma::mat funcA = basis.basisFunc(m, n, n_z, zVals, rVals);
+                            arma::mat funcB = basis.basisFunc(mp, np, n_zp, zVals, rVals);
+                            result += (funcA % funcB).t() * rho(i, j);
+                            j++;
+                        }
+                    }
+                }
+                i++;
+            }
+        }
+    }
+    int temps = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::high_resolution_clock::now() - start).count();
+    std::cout << temps << " ms" << std::endl;
+    return result;
+}
+```
+
+*** Temps d'exécution : ~800ms ***
+.vspace[
+]
+*** Paramètres : rVals : 32 pts, zVals : 64 pts, `$b_{perp}$` = 1.935801664793151, `$b_z$` = 2.829683956491218 ***
+
+---
+class: hcenter, middle
+# Density : Calcul de la densité locale nucléaire (optimisé)
+
+```c++
+arma::mat Density::calculate_density_opt(arma::mat rho, Basis basis, arma::vec rVals, arma::vec zVals)
+{
+    auto start = std::chrono::high_resolution_clock::now();
+    arma::mat result = arma::zeros(rVals.n_rows, zVals.n_rows);
+    uint i = 0;
+    uint j;
+    int mMax = basis.mMax;
+    for (int m = 0; m < mMax; m++) {
+        for (int n = 0; n < basis.nMax(m); n++) {
+            for (int n_z = 0; n_z < basis.n_zMax(m, n); n_z++) {
+                j = 0;
+                arma::mat funcA = basis.basisFunc(m, n, n_z, zVals, rVals);
+                for (int mp = m; mp < mMax; mp++) {
+                    for (int np = (mp == m ? n : 0); np < basis.nMax(mp); np++) {
+                        for (int n_zp = (mp == m && np == n ? n_z : 0); n_zp < basis.n_zMax(mp, np); n_zp++) {
+                            if (m == mp) {
+                                arma::mat funcB = basis.basisFunc(mp, np, n_zp, zVals, rVals);
+                                arma::mat contrib = rho(i, j) * (funcA % funcB).t();
+                                result += contrib;
+                                if (i != j) {
+                                    result += rho(j, i) * (funcB % funcA).t();
+                                }
+                            }
+                            j++;
+                        }}}
+                i++;
+            }}}
+    int temps = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::high_resolution_clock::now() - start).count();
+    std::cout << temps << " ms" << std::endl;
+    return result;
+}
+```
+
+*** Temps d'exécution : ~40ms (20x plus rapide  que l'algorithme naïf)***
+.vspace[
+]
+*** Paramètres : rVals : 32 pts, zVals : 64 pts, `$b_{perp}$` = 1.935801664793151, `$b_z$` = 2.829683956491218 ***
+
+---
+class: hcenter, middle
+# Quadrature pour le produit scalaire
+
+```c++
+double f(double x, void* params)
+    {
+        params_f* p_f = static_cast<params_f*>(params);
+        int n = p_f->n;
+        int m = p_f->m;
+        double N_n = p_f->N_n;
+        double N_m = p_f->N_m;
+        double alpha_osc = p_f->alpha_osc;
+
+        int s = std::max(m, n);
+        HermitePolynomial hp(s);
+        double f_x = N_n * N_m * hp.evaluate(m, alpha_osc * x) * hp.evaluate(n, alpha_osc * x);
+
+        return f_x;
+    }
+
+    double scalar_product(const params_f& p_f, const params_gsl& p_gsl)
+    {
+        double result;
+        gsl_integration_fixed_workspace* w;
+        const gsl_integration_fixed_type* T = gsl_integration_fixed_hermite;
+        gsl_function F;
+        F.function = &gsl_integrand_f;
+        F.params = const_cast<params_f*>(&p_f);
+
+        w = gsl_integration_fixed_alloc(T, p_gsl.N, p_gsl.a, p_gsl.b, p_gsl.alpha, p_gsl.beta);
+        gsl_integration_fixed(&F, &result, w);
+        gsl_integration_fixed_free(w);
+
+        return result;
+    }
+```
+---
+class: hcenter, middle
+# Calcul du produit scalaire et matrice de Gram
+
+```c++
+double Quantum1DHO::scalar_product(int n, int m, int num_points) const
+{
+    double b = std::pow(alpha, 2);
+    Misc::params_gsl p_gsl = {0, b, 0, 0, num_points}; // a , b , alpha , beta , N (selon les notations des weights)
+    Misc::params_f p_f = {n, m, normalization(n), normalization(m), alpha};
+    double sp = Misc::scalar_product(p_f, p_gsl);
+    return sp;
+}
+
+void Quantum1DHO::gram_matrix()
+{
+    if (psi_data.is_empty())
+    {
+        throw std::runtime_error("Wavefunction data has not been generated yet.");
+    }
+
+    
+    arma::mat gram(max_n + 1, max_n + 1, arma::fill::zeros);
+    for (int n = 0; n <= max_n; ++n)
+    {
+        for (int m = 0; m <= n; ++m)
+        {
+            gram(n, m) = scalar_product(n, m, 20);
+            gram(m, n) = gram(n, m);
+        }
+    }
+    gram_m = gram;
+}
+```
+---
+class: hcenter, middle
+# Résultats
+## Fonctions d'onde
+.noflex[
+.rightf.w45[
+![](assets/images/psi_plot_shared.png)
+]
+.leftf.w45[
+<video controls="yes" width="100%" height="auto" preload="auto" loop autoplay muted playsinline>
+    <source src="assets/videos/quantum_wave.mp4" type="video/mp4"/>
+</video>
+
+]
+]
+---
+class: hcenter, middle
+# Matrice de Gram
+
+<img src="assets/images/gram-matrix.png" alt="Matrice de Gram"  style="width: 600px; height: auto;">
+
+
+---
+
+class: hcenter, middle
+# Énergie moyenne des états quantiques (1/3)
+
+### Calcul de l'énergie d'un état quantique
+.column.top.grow[
+.vspace[]
+.block[
+On a : `$\psi_{n}(z) = N_{n} e^{-\frac{\alpha^{2} z^{2}}{2}} H_{n}(\alpha z)$` avec
+`$N_n = \frac{\sqrt{\alpha}}{\sqrt{2^n n! \sqrt{\pi}}}$`
+]
+.vspace[
+En utilisant le fait que `$\frac{dH_n}{dz}(z)  = 2n H_{n-1}(z)$` , on obtient :
+]
+.block[
+- `$\frac{d \psi_{n}}{dz}(z) = \alpha \sqrt{2n} \psi_{n-1}(z) - \alpha^2 z \psi_{n}(z)$`
+
+- `$\frac{d^2 \psi_{n}}{dz^2}(z) = \alpha^4 z^2 \psi_{n}(z) - \alpha^2 \psi_{n}(z) - 2 \alpha^3 \sqrt{2n} z \psi_{n-1}(z) + 2 \alpha^2 \sqrt{n(n-1)} \psi_{n-2}(z)$`
+]
+.vspace[]
+.block[
+On peut alors calculer l'énergie moyenne de l'état `$n$` :
+
+`$E_n = \langle \psi_n | \hat{H} | \psi_n \rangle = \int_{-\infty}^{\infty} \psi_n(z)(-\frac{\hbar^2}{2m} \frac{d^2 \psi_n}{dz^2}(z) + \frac{1}{2} m \omega^2 z^2 \psi_{n}(z)) dz$`
+]
+.vspace[
+En remarquant que `$-\frac{\hbar^2}{2m} \alpha^4 = -\frac{1}{2} m \omega^2$` et que `$-\frac{\hbar^2}{2m} \alpha^2 = -\frac{\hbar \omega}{2}$`, on obtient :
+]
+.block[
+`$-\frac{\hbar^2}{2m} \frac{d^2 \psi_{n}}{dz^2}(z) = \frac{\hbar \omega}{2} \psi_{n}(z) - \frac{1}{2} m \omega^2 z^2 \psi_{n}(z) + \alpha z \sqrt{2n} \hbar \omega \psi_{n-1}(z) - \hbar \omega \sqrt{n(n-1)} \psi_{n-2}(z)$`
+
+D'où : `$E_n = \int_{-\infty}^{\infty} \psi_n(z)(\frac{\hbar \omega}{2} \psi_{n}(z) - \hbar \omega \sqrt{n(n-1)} \psi_{n-2}(z) + \alpha z \sqrt{2n} \hbar \omega \psi_{n-1}(z)) dz$` 
+]
+]
+---
+
+class: hcenter, middle
+# Énergie moyenne des états quantiques (2/3)
+
+.column.top.grow[
+.vspace[
+On aimerait transformer le terme `$\alpha z \sqrt{2n} \hbar \omega \psi_{n-1}(z)$` en un terme de la forme `$\beta \psi_{n}(z)$`.
+
+En utilisant `$N_n = N_{n-1} \frac{1}{\sqrt{2n}}$`
+]
+.block[
+`$\alpha z \sqrt{2n} \hbar \omega \psi_{n-1}(z) = 2 \alpha z \frac{n}{\sqrt{2n}} \hbar \omega N_{n-1} e^{-\frac{\alpha^2 z^2}{2}} H_{n-1}(\alpha z) = 2 \alpha z n \hbar \omega N_{n} e^{-\frac{\alpha^2 z^2}{2}} H_{n-1}(\alpha z)$`
+]
+.vspace[
+ et `$2 x H_{n-1}(x) = H_{n}(x) + 2 (n-1) H_{n-2}(x)$`, on obtient :
+]
+.block[
+`$\alpha z \sqrt{2n} \hbar \omega \psi_{n-1}(z) = n \hbar \omega e^{-\frac{\alpha^2 z^2}{2}} N_n (H_{n}(\alpha z) + 2 (n-1) H_{n-2}(\alpha z)) = n \hbar \omega \psi_{n}(z) + \sqrt{n(n-1)} \hbar \omega \psi_{n-2}(z)$`
+]
+.vspace[
+Enfin :
+]
+.block[
+`$E_n = \int_{-\infty}^{\infty} \psi_n(z)(\frac{\hbar \omega}{2} \psi_{n}(z) + n \hbar \omega \psi_{n}(z) ) dz = (n + \frac{1}{2}) \| \psi_n \|_2^2 \hbar \omega$`
+]
+]
+
+---
+class: hcenter, middle
+# Énergie moyenne des états quantiques (3/3)
+.row[
+<pre><code class="plaintext">
+  Energy of state 0: 9.93e-19 J (6.2 eV)
+  Energy of state 1: 2.98e-18 J (18.6 eV)
+  Energy of state 2: 4.97e-18 J (31 eV)
+  Energy of state 3: 6.95e-18 J (43.4 eV)
+  Energy of state 4: 8.94e-18 J (55.8 eV)
+  Energy of state 5: 1.09e-17 J (68.2 eV)
+  Energy of state 6: 1.29e-17 J (80.6 eV)
+  Energy of state 7: 1.49e-17 J (93 eV)
+  Energy of state 8: 1.69e-17 J (105 eV)
+  Energy of state 9: 1.89e-17 J (118 eV)
+  Energy of state 10: 2.09e-17 J (130 eV)
+  Energy of state 11: 2.28e-17 J (143 eV)
+  </code></pre>
+]
+---
+# Git Graph 📈 : project history
+.row[
+<div class="styled-terminal">
+<pre>
+* <span style="color:olive;">4a0a41a</span><span style="color:olive;"> (</span><span style="font-weight:bold;color:teal;">HEAD -&gt; </span><span style="font-weight:bold;color:green;">main</span><span style="color:olive;">)</span> added full documentation and advancements in the presentation
+* <span style="color:olive;">69c7cb6</span><span style="color:olive;"> (</span><span style="font-weight:bold;color:red;">origin/main</span><span style="color:olive;">, </span><span style="font-weight:bold;color:red;">origin/HEAD</span><span style="color:olive;">)</span> Final optimized algorithm
+* <span style="color:olive;">be001d0</span> adding visu.pov file that was deleted I don't know how
+*   <span style="color:olive;">891922f</span> Merge branch 'main' of https://gitlab.pedago.ensiie.fr/aminta.diouf1/nuclear_local_density
+<span style="color:green;">|</span><span style="color:olive;">\</span>  
+<span style="color:green;">|</span> * <span style="color:olive;">77f8b2f</span> changes on presentation
+<span style="color:green;">|</span> *   <span style="color:olive;">7369816</span> Merge branch 'main' of gitlab.pedago.ensiie.fr:aminta.diouf1/nuclear_local_density
+<span style="color:green;">|</span> <span style="color:blue;">|</span><span style="color:purple;">\</span>  
+<span style="color:green;">|</span> * <span style="color:purple;">|</span> <span style="color:olive;">ac55e31</span> updated presentation
+<span style="color:green;">|</span> * <span style="color:purple;">|</span> <span style="color:olive;">a5611dd</span> Added readme and continuing presentation
+* <span style="color:purple;">|</span> <span style="color:purple;">|</span> <span style="color:olive;">0cf9737</span> Optmized algorithm to calculate local density.
+<span style="color:purple;">|</span> <span style="color:purple;">|</span><span style="color:purple;">/</span>  
+<span style="color:purple;">|</span><span style="color:purple;">/</span><span style="color:purple;">|</span>   
+* <span style="color:purple;">|</span> <span style="color:olive;">280d062</span> Correstion of errors.
+<span style="color:purple;">|</span><span style="color:purple;">/</span>  
+* <span style="color:olive;">c6d5027</span> Adding 3D plot with povray.
+* <span style="color:olive;">9099d59</span> made fixes in the test
+* <span style="color:olive;">7552f12</span> Added better save method and calculations for density when x,y,z are presented
+* <span style="color:olive;">1ec0b82</span> Correction of errors.
+* <span style="color:olive;">deec506</span> Adding comments to classes. Plot with python in 2D. Documentation with doxygen.
+<span style="color:purple;">|</span> * <span style="color:olive;">ee1e7f1</span><span style="color:olive;"> (</span><span style="font-weight:bold;color:purple;">refs/stash</span><span style="color:olive;">)</span> WIP on main: c90a29f Added the data to use in python
+<span style="color:purple;">|</span><span style="color:purple;">/</span><span style="font-weight:bold;color:red;">|</span> 
+<span style="color:purple;">|</span> * <span style="color:olive;">324fe4b</span> index on main: c90a29f Added the data to use in python
+<span style="color:purple;">|</span><span style="color:purple;">/</span>  
+* <span style="color:olive;">c90a29f</span> Added the data to use in python
+* <span style="color:olive;">8e3db4c</span> added naive density calculations, trying to dump results into json wip
+*   <span style="color:olive;">5173907</span> Merge remote-tracking branch 'origin/abrar/tests'
+<span style="font-weight:bold;color:green;">|</span><span style="font-weight:bold;color:olive;">\</span>  
+<span style="font-weight:bold;color:green;">|</span> <span style="font-weight:bold;color:olive;">|</span> * <span style="color:olive;">aa3230f</span><span style="color:olive;"> (</span><span style="font-weight:bold;color:red;">origin/abrar/tests</span><span style="color:olive;">)</span> First correct plot in python
+<span style="font-weight:bold;color:green;">|</span> <span style="font-weight:bold;color:olive;">|</span> * <span style="color:olive;">3f3372f</span> Optimizing
+<span style="font-weight:bold;color:green;">|</span> <span style="font-weight:bold;color:olive;">|</span> * <span style="color:olive;">252b37e</span> Optimizing
+<span style="font-weight:bold;color:green;">|</span> <span style="font-weight:bold;color:olive;">|</span> * <span style="color:olive;">4046bec</span> adding file rho.arma
+<span style="font-weight:bold;color:green;">|</span> <span style="font-weight:bold;color:olive;">|</span> * <span style="color:olive;">352be6a</span> Partially optimized algorithm
+<span style="font-weight:bold;color:green;">|</span> <span style="font-weight:bold;color:olive;">|</span><span style="font-weight:bold;color:olive;">/</span>  
+<span style="font-weight:bold;color:green;">|</span> * <span style="color:olive;">115f226</span> Adding implementation and unit tests of basis truncation. All tests pass.
+<span style="font-weight:bold;color:green;">|</span> * <span style="color:olive;">54d68b9</span> removed unnecessary comments
+<span style="font-weight:bold;color:green;">|</span> * <span style="color:olive;">a4037c4</span> All tests are finally passing
+<span style="font-weight:bold;color:green;">|</span> <span style="font-weight:bold;color:blue;">|</span> * <span style="color:olive;">4678916</span><span style="color:olive;"> (</span><span style="font-weight:bold;color:red;">origin/fix/poly</span><span style="color:olive;">)</span> Made sure some tests worked
+<span style="font-weight:bold;color:green;">|</span> <span style="font-weight:bold;color:blue;">|</span> *   <span style="color:olive;">0b58961</span> Merge branch 'main' into fix/poly
+<span style="font-weight:bold;color:green;">|</span> <span style="font-weight:bold;color:blue;">|</span> <span style="font-weight:bold;color:teal;">|</span><span style="font-weight:bold;color:green;">\</span>  
+<span style="font-weight:bold;color:green;">|</span> <span style="font-weight:bold;color:blue;">|</span><span style="font-weight:bold;color:green;">_</span><span style="font-weight:bold;color:teal;">|</span><span style="font-weight:bold;color:green;">/</span>  
+<span style="font-weight:bold;color:green;">|</span><span style="font-weight:bold;color:green;">/</span><span style="font-weight:bold;color:blue;">|</span> <span style="font-weight:bold;color:teal;">|</span>   
+* <span style="font-weight:bold;color:blue;">|</span> <span style="font-weight:bold;color:teal;">|</span> <span style="color:olive;">4fb4efc</span> added gitignore
+<span style="font-weight:bold;color:blue;">|</span><span style="font-weight:bold;color:blue;">/</span> <span style="font-weight:bold;color:teal;">/</span>  
+* <span style="font-weight:bold;color:teal;">|</span> <span style="color:olive;">539c165</span> final class poly
+<span style="color:red;">|</span> * <span style="color:olive;">88f1c89</span> Some fix in poly
+<span style="color:red;">|</span> * <span style="color:olive;">64f4497</span> added debugging and building on vscode
+<span style="color:red;">|</span> * <span style="color:olive;">8fa8a57</span> Fixes in poly
+<span style="color:red;">|</span> * <span style="color:olive;">11c36c6</span> merged
+<span style="color:red;">|</span> * <span style="color:olive;">2648060</span> merged
+<span style="color:red;">|</span> *   <span style="color:olive;">640659d</span> Merge remote-tracking branch 'origin/class/poly' into HEAD
+<span style="color:red;">|</span> <span style="color:green;">|</span><span style="color:olive;">\</span>  
+<span style="color:red;">|</span> <span style="color:green;">|</span> * <span style="color:olive;">599b129</span><span style="color:olive;"> (</span><span style="font-weight:bold;color:red;">origin/class/poly</span><span style="color:olive;">)</span> Correction de la division entière et de la syntaxe armadillo
+<span style="color:red;">|</span> * <span style="color:olive;">|</span> <span style="color:olive;">6cc0194</span><span style="color:olive;"> (</span><span style="font-weight:bold;color:red;">origin/feature/wavefunction</span><span style="color:olive;">)</span> fixes tests
+<span style="color:red;">|</span><span style="color:red;">/</span> <span style="color:olive;">/</span>  
+* <span style="color:olive;">|</span> <span style="color:olive;">35c2d6e</span> Fixed  the Makefile test because we changed naming convention for tests
+* <span style="color:olive;">|</span> <span style="color:olive;">9e16fd7</span> Adding wave functions
+<span style="color:olive;">|</span> <span style="color:olive;">|</span> * <span style="color:olive;">4a3061b</span><span style="color:olive;"> (</span><span style="font-weight:bold;color:red;">origin/class/basis</span><span style="color:olive;">)</span> class basis
+<span style="color:olive;">|</span> <span style="color:olive;">|</span><span style="color:olive;">/</span>  
+<span style="color:olive;">|</span><span style="color:olive;">/</span><span style="color:olive;">|</span>   
+* <span style="color:olive;">|</span> <span style="color:olive;">2637fbd</span> Merge branch 'class/poly'
+<span style="color:purple;">|</span><span style="color:olive;">\</span><span style="color:olive;">|</span> 
+<span style="color:purple;">|</span> * <span style="color:olive;">02a252e</span> Hermite and Laguerre polynomials
+* <span style="color:teal;">|</span> <span style="color:olive;">03e5bc1</span> adapted the mandatory unit tests to google test
+* <span style="color:teal;">|</span> <span style="color:olive;">b3b5ff8</span> Merge remote-tracking branch 'origin/class/poly'
+<span style="font-weight:bold;color:red;">|</span><span style="color:teal;">\</span><span style="color:teal;">|</span> 
+<span style="font-weight:bold;color:red;">|</span> * <span style="color:olive;">cd5045b</span> Starting class Poly with hermite polynomials
+<span style="font-weight:bold;color:red;">|</span> <span style="font-weight:bold;color:green;">|</span> * <span style="color:olive;">caacba3</span><span style="color:olive;"> (</span><span style="font-weight:bold;color:red;">origin/aminta_branch</span><span style="color:olive;">)</span> Edition d'Hermite dans poly.cpp
+<span style="font-weight:bold;color:red;">|</span> <span style="font-weight:bold;color:green;">|</span> * <span style="color:olive;">324398a</span> edition d'Hermite dans poly.cpp
+<span style="font-weight:bold;color:red;">|</span> <span style="font-weight:bold;color:green;">|</span> * <span style="color:olive;">0f966f6</span> main.cpp
+<span style="font-weight:bold;color:red;">|</span> <span style="font-weight:bold;color:green;">|</span> * <span style="color:olive;">e962a2c</span> Edition d'Hermite dans poly.cpp
+<span style="font-weight:bold;color:red;">|</span> <span style="font-weight:bold;color:green;">|</span> * <span style="color:olive;">b9ea31e</span> Delete main.cpp
+<span style="font-weight:bold;color:red;">|</span> <span style="font-weight:bold;color:green;">|</span> * <span style="color:olive;">02b72a9</span> Delete poly.cpp
+<span style="font-weight:bold;color:red;">|</span> <span style="font-weight:bold;color:green;">|</span> * <span style="color:olive;">4a18377</span> Edition d'Hermite dans poly.cpp
+<span style="font-weight:bold;color:red;">|</span> <span style="font-weight:bold;color:green;">|</span> * <span style="color:olive;">1966fb9</span> Edition d'Hermite dans poly.cpp
+<span style="font-weight:bold;color:red;">|</span> <span style="font-weight:bold;color:green;">|</span> * <span style="color:olive;">f9eed32</span> Edition d'Hermite dans poly.hpp
+<span style="font-weight:bold;color:red;">|</span> <span style="font-weight:bold;color:green;">|</span><span style="font-weight:bold;color:red;">/</span>  
+<span style="font-weight:bold;color:red;">|</span><span style="font-weight:bold;color:red;">/</span><span style="font-weight:bold;color:green;">|</span>   
+<span style="font-weight:bold;color:red;">|</span> <span style="font-weight:bold;color:green;">|</span> * <span style="color:olive;">58d4d13</span><span style="color:olive;"> (</span><span style="font-weight:bold;color:red;">origin/hermite_code</span><span style="color:olive;">)</span> Add new file
+<span style="font-weight:bold;color:red;">|</span> <span style="font-weight:bold;color:green;">|</span><span style="font-weight:bold;color:red;">/</span>  
+<span style="font-weight:bold;color:red;">|</span><span style="font-weight:bold;color:red;">/</span><span style="font-weight:bold;color:green;">|</span>   
+* <span style="font-weight:bold;color:green;">|</span> <span style="color:olive;">56ba8df</span> Repertoire pour la présentation
+* <span style="font-weight:bold;color:green;">|</span> <span style="color:olive;">733cd6f</span> Repertoire pour la documentation Doxygen
+* <span style="font-weight:bold;color:green;">|</span> <span style="color:olive;">91ccdc4</span> Add new file
+* <span style="font-weight:bold;color:green;">|</span> <span style="color:olive;">6b59fbc</span> Update mandatoryUnitTest.h
+<span style="font-weight:bold;color:blue;">|</span> <span style="font-weight:bold;color:green;">|</span> * <span style="color:olive;">0ef9a79</span><span style="color:olive;"> (</span><span style="font-weight:bold;color:red;">origin/feature/ray-tracer</span><span style="color:olive;">)</span> added ray tracer files
+<span style="font-weight:bold;color:blue;">|</span> <span style="font-weight:bold;color:green;">|</span><span style="font-weight:bold;color:blue;">/</span>  
+<span style="font-weight:bold;color:blue;">|</span><span style="font-weight:bold;color:blue;">/</span><span style="font-weight:bold;color:green;">|</span>   
+* <span style="font-weight:bold;color:green;">|</span> <span style="color:olive;">9f34524</span> Test Mandatory unit test donné par le prof et à ne jamais modifier
+* <span style="font-weight:bold;color:green;">|</span> <span style="color:olive;">affd55c</span> ajout du repertoire tests pour les tests.
+<span style="font-weight:bold;color:green;">|</span><span style="font-weight:bold;color:green;">/</span>  
+* <span style="color:olive;">0f62548</span> Starting project
+* <span style="color:olive;">4aaacac</span> Initial commit
+</pre>
+</div>
+]
+.footnote[
+GORGI Skander - ABRAR Patel - AMINTA Diouf
+]
+---
+# Documentation
+
+La documentation est générée automatiquement à l'aide de **Doxygen** et est accessible via *doc.html*. Elle inclut :
+
+- **Descriptions des classes, fonctions et méthodes** (ex: HermitePolynomial et Quantum1DHO).
+- **Liste complète des fichiers documentés**.
+- **Navigation à travers les membres de classe** (méthodes, variables, et symboles).
+
+<div style="display: flex; justify-content: space-between;">
+    <img src="https://gcdnb.pbrd.co/images/UsS1P4W7JjMq.png?o=1" style="width: 32%;">
+    <img src="https://gcdnb.pbrd.co/images/DwD80t4N5vd0.png?o=1" style="width: 32%;">
+    <img src="https://gcdnb.pbrd.co/images/f92GjIoR1Xu4.png?o=1" style="width: 32%;">
+</div>
+
+
+ 
+</textarea>
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/remark/0.14.0/remark.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/ajax/libs/xterm/5.5.0/xterm.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.12.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/ajax/libs/jquery-extendext/1.0.0/jquery-extendext.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gitgraph.js/1.15.2/gitgraph.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jstree/3.2.1/jstree.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/emojify.js/1.1.0/js/emojify.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/asciinema-player/2.6.1/asciinema-player.min.js"></script>
+    <script>
+      // Initialize Remark.js
+      var slideshow = remark.create({
+        highlightStyle: 'monokai',
+        countIncrementalSlides: false,
+        highlightLines: true
+      });
+
+
+      renderMathInElement(document.body, {
+          delimiters: [
+            {left: "$$", right: "$$", display: true},
+            {left:"$", right: "$", display: false},
+            {left: "\\(", right: "\\)", display: false},
+            {left: "\\[", right: "\\]", display: true}
+          ],
+          ignoredTags: ["pre"]
+        });
+    </script>
+    
+    <script src="assets/javascript/project_tree.js"></script>
+
+    
+  </body>
+</html>

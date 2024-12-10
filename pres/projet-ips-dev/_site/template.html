@@ -1,0 +1,517 @@
+<!-- Presentation layout -->
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <title></title>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../assets/fonts/mono.css">
+    <link rel="stylesheet" href="../assets/css/themes/style_core.css"> 
+    <link rel="stylesheet" href="../assets/css/themes/style_ensiie.css">  
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/gitgraph.js/1.15.2/gitgraph.min.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/xterm/5.5.0/xterm.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jstree/3.2.1/themes/default/style.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/asciinema-player/2.6.1/asciinema-player.min.css">
+
+    
+  </head>
+  <body>
+    
+<p>class: titlepage</p>
+
+<p>.title[
+Presentation template - <a href="https://github.com/dubrayn/dubrayn.github.io">Fork me !!!</a>
+]</p>
+
+<p>.subtitle[
+N. Dubray - ENSIIE - 2024
+]</p>
+
+<p>.row[
+<code class="language-plaintext highlighter-rouge">$$\int_{-\infty}^\infty f(x)e^{-x^2} dx \simeq \sum_{i=0}^{n-1}w_if(x_i)$$</code>
+]</p>
+
+<p>.footnote[
+<a href="../index.html">:book:</a>
+]</p>
+
+<p>???</p>
+
+<p>Some slide notes.</p>
+
+<p>Some math can be put inline <code class="language-plaintext highlighter-rouge">$a = \sqrt{b^2+c^2}$</code> or as</p>
+
+<p><code class="language-plaintext highlighter-rouge">$$a_{0}=\frac{1}{4}b_{1}$$</code></p>
+
+<p>Some items:</p>
+<ul>
+  <li>first</li>
+  <li>second</li>
+  <li>third</li>
+</ul>
+
+<hr />
+<p>layout: true
+class: animated fadeIn middle numbers</p>
+
+<p>.footnote[
+Presentation template - N. Dubray - ENSIIE - 2024 - <a href="../index.html">:book:</a>
+]</p>
+
+<hr />
+
+<h1 id="remarkjs--wtf-"><code class="language-plaintext highlighter-rouge">remark.js</code> ??? WTF ?</h1>
+
+<ul>
+  <li>
+    <p><code class="language-plaintext highlighter-rouge">remark.js</code> is a simple HTML5 + javascript presentation tool.</p>
+
+    <p>:arrow_right: to view your presentation, you only need a web browser (even offline).</p>
+  </li>
+  <li>
+    <p>the presentation description is written in <strong>markdown</strong> in the source file.</p>
+
+    <p>:arrow_right: the markdown code for this slide starts like this:</p>
+  </li>
+</ul>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gh"># `remark.js` ??? WTF ?</span>
+<span class="p">
+*</span> <span class="sb">`remark.js`</span> is a simple HTML5 + javascript presentation tool.
+
+  :arrow_right: to view your presentation, you only need a web browser (even offline).<span class="sb">
+
+
+
+</span></code></pre></div></div>
+
+<ul>
+  <li>some extensions allow to include code, <code class="language-plaintext highlighter-rouge">$\LaTeX$</code>, tables, diagrams, emojis…</li>
+</ul>
+
+<hr />
+
+<h1 id="warning-important-remark-for-firefox-users">:warning: important remark for firefox users</h1>
+
+<p>Browsing a <strong>local</strong> <code class="language-plaintext highlighter-rouge">remark.js</code> presentation and some content does not work (asciinema…) ?</p>
+
+<ol>
+  <li>
+    <p>go to <em><code class="language-plaintext highlighter-rouge">about:config</code></em>,</p>
+  </li>
+  <li>
+    <p>search for the <em><code class="language-plaintext highlighter-rouge">origin_policy</code></em> pattern,</p>
+  </li>
+  <li>
+    <p>set the property <em><code class="language-plaintext highlighter-rouge">security.fileuri.strict_origin_policy</code></em> to <em><code class="language-plaintext highlighter-rouge">false</code></em>.</p>
+  </li>
+</ol>
+
+<p>.hcenter.shadow.w80.animated.fadeInUp.wait1s[
+<img src="images/firefox_config.png" alt="" />
+]</p>
+
+<hr />
+
+<p>class: toc top</p>
+<h1 id="example-of-a-table-of-content">Example of a table of content</h1>
+
+<ol>
+  <li>
+    <h2 id="first-section">First section</h2>
+  </li>
+  <li>
+    <h2 id="first-subsection">First subsection</h2>
+  </li>
+  <li>
+    <h2 id="second-subsection">Second subsection</h2>
+  </li>
+  <li>Second section
+    <ul>
+      <li>
+        <h2 id="first-subsection-1">First subsection</h2>
+      </li>
+    </ul>
+  </li>
+  <li>Third section</li>
+  <li>First subsection</li>
+</ol>
+
+<hr />
+
+<h1 id="clipboard-example-of-table">:clipboard: Example of table</h1>
+
+<h2 id="a-table">A table</h2>
+<p>.hcenter[
+| Points                  | <code class="language-plaintext highlighter-rouge">git</code> | <code class="language-plaintext highlighter-rouge">doxygen</code> | <code class="language-plaintext highlighter-rouge">VTK</code> | <code class="language-plaintext highlighter-rouge">python</code> | <code class="language-plaintext highlighter-rouge">gdb</code> | <code class="language-plaintext highlighter-rouge">MPI</code> | <code class="language-plaintext highlighter-rouge">$\LaTeX$</code> | <code class="language-plaintext highlighter-rouge">LAPACK</code> |
+|:————————|:—–:|:———:|:—–:|:——–:|:—–:|:—–:|:————:|:——–:|
+| <em>0</em>. What ?             |       |           |       |          |       |       |              |          |
+| <em>1</em>. I tried it once… |       |           |       |          |       |       |              |          |
+| <em>2</em>. I use it.          |       |           |  :+:  |          |  :+:  |       |              |          |
+| <em>3</em>. I love it !        |  :+:  |    :+:    |       |   :+:    |       |  :+:  |      :+:     |    :+:   |
+]</p>
+
+<p>.hcenter[Centered caption]</p>
+
+<h2 id="some-math">Some math</h2>
+<p><code class="language-plaintext highlighter-rouge">$$\int_0^\infty f(x)e^{-x} dx \simeq \sum_{i=0}^{n-1}w_if(x_i)$$</code></p>
+
+<hr />
+
+<h1 id="how-to-show-a-terminal-capture-or-some-code-">How to show a terminal capture or some code ?</h1>
+
+<ul>
+  <li>Show a colored terminal capture with <code class="language-plaintext highlighter-rouge">gnome-terminal</code> “copy as HTML”:</li>
+</ul>
+
+<pre><code><font color="#FFFFFF">[</font><font color="#FFFD00">dubrayn</font><font color="#FFFFFF">@</font><font color="#23FD00">dell5290</font><font color="#FFFFFF">:</font><font color="#14FFFF">~</font><font color="#FFFFFF">]</font> <font color="#19CB00">duf</font>
+╭────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ 3 local devices                                                                                    │
+├────────────────────────┬────────┬────────┬─────────────────────┬──────────┬────────────────────────┤
+│ MOUNTED ON    │   SIZE │   USED │  AVAIL │         USE%        │ TYPE     │ FILESYSTEM             │
+├───────────────┼────────┼────────┼────────┼─────────────────────┼──────────┼────────────────────────┤
+│ <font color="#71BEF2">/</font>             │ 466.9G │ 347.8G │  <font color="#A8CC8C">95.3G</font> │ <font color="#DBAB79">[#######...]  74.5%</font> │ <font color="#B9BFCA">ext4</font>     │ <font color="#B9BFCA">/dev/ubuntu--vg/root</font>   │
+│ <font color="#71BEF2">/boot/efi</font>     │ 511.0M │   6.1M │ <font color="#E88388">504.9M</font> │ <font color="#A8CC8C">[..........]   1.2%</font> │ <font color="#B9BFCA">vfat</font>     │ <font color="#B9BFCA">/dev/nvme0n1p1</font>         │
+│ <font color="#71BEF2">/home/dubrayn</font> │ 466.9G │ 347.8G │  <font color="#A8CC8C">95.3G</font> │ <font color="#DBAB79">[#######...]  74.5%</font> │ <font color="#B9BFCA">ecryptfs</font> │ <font color="#B9BFCA">/home/dubrayn/.Private</font> │
+╰───────────────┴────────┴────────┴────────┴─────────────────────┴──────────┴────────────────────────╯
+╭──────────────────────────────────────────────────────────────────────────────────────╮
+│ 3 special devices                                                                    │
+├────────────────┬──────┬────────┬───────┬─────────────────────┬──────────┬────────────┤
+│ MOUNTED ON     │ SIZE │   USED │ AVAIL │         USE%        │ TYPE     │ FILESYSTEM │
+├────────────────┼──────┼────────┼───────┼─────────────────────┼──────────┼────────────┤
+│ <font color="#71BEF2">/dev</font>           │ 7.7G │     0B │  <font color="#DBAB79">7.7G</font> │                     │ <font color="#B9BFCA">devtmpfs</font> │ <font color="#B9BFCA">udev</font>       │
+│ <font color="#71BEF2">/run</font>           │ 1.5G │   2.3M │  <font color="#DBAB79">1.5G</font> │ <font color="#A8CC8C">[..........]   0.1%</font> │ <font color="#B9BFCA">tmpfs</font>    │ <font color="#B9BFCA">tmpfs</font>      │
+│ <font color="#71BEF2">/run/lock</font>      │ 5.0M │   4.0K │  <font color="#E88388">5.0M</font> │ <font color="#A8CC8C">[..........]   0.1%</font> │ <font color="#B9BFCA">tmpfs</font>    │ <font color="#B9BFCA">tmpfs</font>      │
+╰────────────────┴──────┴────────┴───────┴─────────────────────┴──────────┴────────────╯
+</code></pre>
+
+<ul>
+  <li>Show some code with syntax highlighting:</li>
+</ul>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">import</span> <span class="n">sys</span>
+
+<span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">Hello !</span><span class="sh">"</span><span class="p">)</span>
+</code></pre></div></div>
+
+<hr />
+
+<p>class: middle</p>
+<h1 id="example-of-an-asciinema-capture">Example of an <code class="language-plaintext highlighter-rouge">asciinema</code> capture</h1>
+
+<p>.hcenter[</p>
+<asciinema-player src="scripts/example.cast"></asciinema-player>
+<p>]</p>
+
+<p>:arrow_right: record your shell sessions with</p>
+
+<div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span>asciinema rec
+</code></pre></div></div>
+
+<hr />
+
+<h1 id="want-to-include-some-emojis--joy">Want to include some emojis ? :joy:</h1>
+
+<p><strong>Yes you can</strong> :exclamation: :smile: :grinning: :trollface:</p>
+
+<p>:arrow_right: It is quite easy ! :+1:</p>
+
+<p>Try not to over-use it :blue_heart: :star2: :musical_note: :v: :panda_face: :cool: !</p>
+
+<hr />
+
+<h1 id="want-to-include-some-math--afracsqrtb2c">Want to include some math ? (<code class="language-plaintext highlighter-rouge">$a=\frac{\sqrt{b^2}}{c}$</code>)</h1>
+
+<p>You can include some <strong>inline math</strong> like <strong><code class="language-plaintext highlighter-rouge">$\sum_aw_a=4$</code></strong>, or centered equations like
+<code class="language-plaintext highlighter-rouge">$$\sum_k\frac{1}{k^2}=\frac{\pi^2}{6}.$$</code>
+Let us suppose that
+<code class="language-plaintext highlighter-rouge">$$M\equiv\left[\begin{array}{ccc}1&amp;0&amp;0\\0&amp;0&amp;1\\0&amp;1&amp;0\end{array}\right],$$</code>
+one can check that
+<code class="language-plaintext highlighter-rouge">$$M \neq M^tM.$$</code></p>
+
+<hr />
+
+<p>Final expression for <code class="language-plaintext highlighter-rouge">$a(x)$</code>:
+<code class="language-plaintext highlighter-rouge">$$a(x) = \frac{A_0}{1 + x^2}+O\left(x^{-3}\right).$$</code></p>
+
+<hr />
+
+<p>class: top</p>
+<h1 id="want-some-item-lists-">Want some item lists ?</h1>
+
+<p>A simple item list :</p>
+<ul>
+  <li>first element</li>
+  <li>second element</li>
+  <li>third element</li>
+  <li>last element</li>
+</ul>
+
+<p>A simple <em>enumerated</em> list (with pauses between items):</p>
+<ol>
+  <li>
+    <h2 id="melon-melon">:melon: melon</h2>
+  </li>
+  <li>
+    <h2 id="apple-apple">:apple: apple</h2>
+  </li>
+  <li>
+    <h2 id="banana-banana">:banana: banana</h2>
+  </li>
+  <li>:grapes: grapes</li>
+</ol>
+
+<p>Take a look at the markdown source to see that an exact numbering is not needed :</p>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>1. :melon: melon
+--
+
+1. :apple: apple
+--
+
+1. :banana: banana
+--
+
+1. :grapes: grapes
+
+</code></pre></div></div>
+
+<hr />
+
+<h1 id="some-tables--blocks-">Some tables / blocks ?</h1>
+
+<p>.hcenter[
+| Example table           | <code class="language-plaintext highlighter-rouge">git</code> | <code class="language-plaintext highlighter-rouge">doxygen</code> | <code class="language-plaintext highlighter-rouge">VTK</code> | <code class="language-plaintext highlighter-rouge">python</code> | <code class="language-plaintext highlighter-rouge">gdb</code> | <code class="language-plaintext highlighter-rouge">MPI</code> | <code class="language-plaintext highlighter-rouge">$\LaTeX$</code> | <code class="language-plaintext highlighter-rouge">LAPACK</code> |
+|:————————|:—–:|:———:|:—–:|:——–:|:—–:|:—–:|:————:|:——–:|
+| <em>0</em>. What ?             |       |           |       |          |       |       |              |          |
+| <em>1</em>. I tried it once… |       |           |       |          |       |       |              |          |
+| <em>2</em>. I use it.          |       |           |  :+:  |          |  :+:  |       |              |          |
+| <em>3</em>. I love it !        |  :+:  |    :+:    |       |   :+:    |       |  :+:  |      :+:     |    :+:   |
+]</p>
+
+<p>.hcenter[This is a serious table.]
+.block[ Some text in a box, with some math: <code class="language-plaintext highlighter-rouge">$$a=b$$</code> ]
+some text
+.alert[ Some important text in a box, with some math: <code class="language-plaintext highlighter-rouge">$$\pi \simeq 3.1415926535$$</code> ]</p>
+
+<hr />
+
+<p>class: middle</p>
+
+<h1 id="a-chart-with-mermaidjs">A chart with <code class="language-plaintext highlighter-rouge">mermaid.js</code></h1>
+
+<p>.mermaid[
+    sequenceDiagram
+        Alice-»+Bob: git clone
+        Bob–»-Alice: cloning
+        Carol-»+Bob: git clone
+        Bob–»-Carol: cloning
+				Note over Alice: commits
+				Note over Carol: commits
+				Alice-»+Bob: git push
+        Bob–»-Alice: new HEAD
+				Carol-»+Bob: git push
+        Bob–»-Carol: not OK
+]</p>
+
+<hr />
+
+<h1 id="highlight-some-text--include-images">Highlight some text / include images</h1>
+
+<p>.noflex[
+.rightf.w20[
+ <img src="images/wikipedia_logo.png" alt="" />
+]</p>
+
+<h2 id="scientific-method">Scientific method</h2>
+<ol>
+  <li>Define a question</li>
+  <li>Gather information and resources (observe)</li>
+  <li>Form an explanatory hypothesis</li>
+  <li>Test the hypothesis by <em>performing an experiment</em> and collecting data in a <strong>reproducible manner</strong></li>
+  <li>Analyze the data</li>
+  <li>Interpret the data and draw conclusions that serve as a starting point for new hypothesis</li>
+  <li><strong>Publish results</strong></li>
+  <li>Retest (frequently done <strong>by other scientists</strong>)
+]</li>
+</ol>
+
+<hr />
+
+<h1 id="how-can-i-insert-images-">How can I insert images ?</h1>
+
+<p>.noflex[
+Use <strong><code class="language-plaintext highlighter-rouge">![](image.png)</code></strong></p>
+
+<h2 id="some-justified-text-wrapping-around-a-floating-image">Some justified text wrapping around a floating image:</h2>
+
+<p>Lorem ipsum morbi taciti id adipiscing sed magna integer arcu eros nibh tortor interdum ultricies senectus accumsan, lacus suscipit a cursus pretium pellentesque est arcu blandit duis vivamus condimentum rhoncus molestie.</p>
+
+<p>.block.rightf.w20.animated.fadeInRight.wait1s[ <img src="images/wikipedia_logo.png" alt="" />.hcenter[Wikipedia logo] ]</p>
+
+<p>Fames quisque volutpat lacus cursus semper varius erat habitant, luctus litora sed pulvinar himenaeos quis sit, vel fermentum taciti posuere fusce quisque tincidunt ut congue aliquam eget.</p>
+
+<p>.block.leftf.w30.animated.fadeInLeft.wait1s[
+Some text in a floating box… <code class="language-plaintext highlighter-rouge">$$\sum_i \hat{\pi}\left[u_i^2\right]=1$$</code>
+]</p>
+
+<p><code class="language-plaintext highlighter-rouge">$$a=1+2+3+4+5+6+\ldots$$</code>
+Fames quisque volutpat lacus cursus semper varius erat habitant, luctus litora sed pulvinar himenaeos quis sit, vel fermentum taciti posuere fusce quisque tincidunt ut congue aliquam eget.
+Fames quisque volutpat lacus cursus semper varius erat habitant, luctus litora sed pulvinar himenaeos quis sit, vel fermentum taciti posuere fusce quisque tincidunt ut congue aliquam eget.
+Fames quisque volutpat lacus cursus semper varius erat habitant, luctus litora sed pulvinar himenaeos quis sit, vel fermentum taciti posuere fusce quisque tincidunt ut congue aliquam eget.
+]</p>
+
+<hr />
+
+<p>class: middle</p>
+<h1 id="animate-">Animate ?</h1>
+
+<p>Yes, you can animate things.</p>
+
+<p>.block.animated.fadeInRight[</p>
+<ul>
+  <li>Here is a sliding <em>block of text</em>.</li>
+  <li>On two lines.
+]</li>
+</ul>
+
+<p>.animated.wait1s.fadeIn[Some text fading in…]</p>
+
+<p>.alert.animated.wait2s.fadeInLeft[Another block :v:
+<code class="language-plaintext highlighter-rouge">$$\int_0^1 x^2 dx = \left[ \frac{x^3}{3} \right]_0^1 $$</code>]</p>
+
+<p>.animated.wait3s.fadeIn[and…]</p>
+
+<p>.hcenter.block.animated.wait4s.fadeInUp[Some final text with some math :panda_face: !!! <code class="language-plaintext highlighter-rouge">$$a=b$$</code>]</p>
+
+<hr />
+
+<h1 id="some-git-graphs">some <code class="language-plaintext highlighter-rouge">git</code> graphs</h1>
+
+<p>.row[
+.column.w30[
+This is a serious <code class="language-plaintext highlighter-rouge">git</code> graph made with <code class="language-plaintext highlighter-rouge">gitgraph.js</code>.
+]
+.column.w65[</p>
+<canvas id="gitExample0"></canvas>
+<p>]
+]</p>
+
+<hr />
+
+<p>class: hcenter, middle</p>
+<h1 id="include-a-video">Include a video</h1>
+
+<video controls="yes" preload="auto" width="100%" height="auto" data-setup="{}" loop="">
+<source src="videos/toto.webm" type="video/webm" />
+</video>
+
+<hr />
+
+<h1 id="include-a-tree">Include a tree</h1>
+
+<p>A tree ? really ?
+.alert.tree.hcenter[
+This</p>
+<ul>
+  <li>is a
+    <ul>
+      <li><strong>tree</strong></li>
+    </ul>
+  </li>
+  <li>like
+    <ul>
+      <li>no
+        <ul>
+          <li>other
+]</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<hr />
+
+<h1 id="plot-with-bokehjs">Plot with <code class="language-plaintext highlighter-rouge">Bokeh.js</code></h1>
+
+<div id="bokeh00" class="hcenter"></div>
+
+<hr />
+
+<h1 id="another-plot-with-bokehjs">Another plot with <code class="language-plaintext highlighter-rouge">Bokeh.js</code></h1>
+
+<div id="bokeh01" class="hcenter"></div>
+
+<hr />
+
+<h1 id="plot-with-plotlyjs">Plot with <code class="language-plaintext highlighter-rouge">Plotly.js</code></h1>
+
+<div id="plotly00" class="hcenter shadow"></div>
+<div id="plotly01" class="hcenter shadow"></div>
+
+<p>???</p>
+
+<p>:warning: BUG: due to a <code class="language-plaintext highlighter-rouge">scale()</code> rule in the CSS of <code class="language-plaintext highlighter-rouge">remark.js</code>, mouse coordinates in the plots are wrong.</p>
+
+<hr />
+
+<h1 id="include-vtk-pipelines-with-vtkjs">Include <code class="language-plaintext highlighter-rouge">VTK</code> pipelines with <a href="https://kitware.github.io/vtk-js/"><code class="language-plaintext highlighter-rouge">vtk.js</code></a></h1>
+
+<iframe src="./vtk00.html" width="100%" height="500px"></iframe>
+
+<hr />
+
+<p>class: hcenter, middle</p>
+<h1 id="conclusion">Conclusion</h1>
+
+<p><strong>That’s all folks !</strong></p>
+
+<p>Start playing with this by simply editing the source file.</p>
+
+<p>Did you try the presentation mode (by pressing <strong>p</strong>) ?</p>
+
+<p>You can also get some help by pressing <strong>h</strong>.</p>
+
+<p>???</p>
+
+<p>Holy :cow: !!! I can put notes on my slides !?!</p>
+
+<p>[]: # (End of the file)
+```</p>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/remark/0.14.0/remark.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/ajax/libs/xterm/5.5.0/xterm.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.12.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/ajax/libs/jquery-extendext/1.0.0/jquery-extendext.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gitgraph.js/1.15.2/gitgraph.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jstree/3.2.1/jstree.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/emojify.js/1.1.0/js/emojify.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/asciinema-player/2.6.1/asciinema-player.min.js"></script>
+    <script>
+      // Initialize Remark.js
+      var slideshow = remark.create({
+        highlightStyle: 'monokai',
+        countIncrementalSlides: false,
+        highlightLines: true
+      });
+
+
+      renderMathInElement(document.body, {
+          delimiters: [
+            {left: "$$", right: "$$", display: true},
+            {left:"$", right: "$", display: false},
+            {left: "\\(", right: "\\)", display: false},
+            {left: "\\[", right: "\\]", display: true}
+          ],
+          ignoredTags: ["pre"]
+        });
+    </script>
+    
+  </body>
+</html>

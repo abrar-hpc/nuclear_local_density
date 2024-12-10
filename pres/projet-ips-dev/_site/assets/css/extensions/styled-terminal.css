@@ -1,0 +1,11 @@
+.styled-terminal {
+    background-color: black;
+    color: white;
+    font-size: 10px;
+    padding: 5px;
+    line-height: 1.2;
+    overflow: auto;
+    max-height: 500px;
+    max-width: 100%;
+    border-radius: 4px;
+}
