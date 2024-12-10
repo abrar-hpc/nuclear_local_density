@@ -1,0 +1,674 @@
+---
+layout: presentation
+title: Hello World Presentation
+custom_css: |
+    <link rel="stylesheet" href="assets/css/extensions/tree-icons.css">
+    <link rel="stylesheet" href="assets/css/extensions/styled-terminal.css">
+custom_scripts: |
+    <script src="assets/javascript/project_tree.js"></script>
+---
+
+<!-- Wrap the content in a <textarea> -->
+<textarea id="source" readonly>
+{% raw %}
+class: titlepage, center
+
+.title[
+[Projet IPS-DEV](https://gitlab.pedago.ensiie.fr/aminta.diouf1/ips-dev)
+]
+
+.subtitle[
+Oscillateur harmonique quantique en 1D (**C++** et **Python**)
+]
+
+.vspace[]
+
+### Objectifs:
+.vspace[]
+
+1.  Calculer les fonctions d'onde $\psi$ sur un intervalle donné et les afficher.
+2.  Vérifier l'orthonormalité des fonctions d'onde (`$\langle \psi_i | \psi_j \rangle = \delta_{ij}$`).
+3.  Calculer l'énergie moyenne d'un état quantique `$n$`.
+---
+class: toc top
+# Sommaire
+
+1. Organisation du projet
+
+  * Structure du projet
+  * Chaîne de compilation
+  * Tests unitaires
+2. Implémentation
+  
+  * Polynômes d'Hermite
+  * Résultats
+  * Orthonormalité
+3. Outils
+  * Documentation
+  * Git
+---
+# Structure du projet (1/2)
+
+.row[
+.column.w45[
+<div id="file-tree"></div>
+]
+.column.w55[
+.block[
+* **`src/`** : code source
+* **`include/`** : headers
+* **`build/`** : fichiers binaires
+* **`tests/`** : tests unitaires
+* **`doc/`** : documentation
+* **`data/`** : données générées via C++ et plots via Python
+* **`misc/`** : animateur avec *matplotlib.animate*
+* **`pres/`** : présentation
+* **`Makefile`** : automatisation des tâches
+]
+.vspace[]
+.block[
+.vspace[]
+.center[
+On respecte les principes de l'industrie de:
+]
+1. **Modularité**
+2. **Lisibilité**
+3. **Scalabilité**
+]
+]
+]
+
+.footnote[
+GORGI Skander - ABRAR Patel - AMINTA Diouf
+]
+---
+class:
+# Structure du projet (2/2)
+
+## Workflow *C++* et *Python*
+.vspace[
+]
+.row[
+.column.w75[
+<image src="https://svgur.com/i/1BHp.svg" width="100%"></image>
+]
+]
+
+.footnote[
+GORGI Skander - ABRAR Patel - AMINTA Diouf
+]
+---
+# Chaîne de compilation et automatisation : Makefile
+
+## Cibles principales
+.vspace[]
+.row[
+.column.w45[
+.row[
+**make**
+] 
+<pre><code class="makefile">
+SRC_DIR = src
+BUILD_DIR = build
+INCLUDE_DIR = include
+
+CC = g++
+STDFLAGS = -std=c++11
+
+CFLAGS = -Wall -Werror $(STDFLAGS) -O2 -I$(INCLUDE_DIR)
+LDFLAGS = -larmadillo -lopenblas -llapack -lgsl -lgslcblas
+
+TARGET = $(BUILD_DIR)/main
+
+SOURCES = $(wildcard $(SRC_DIR)/*.cpp)
+OBJECTS = $(SOURCES:$(SRC_DIR)/%.cpp=$(BUILD_DIR)/%.o)
+
+all: $(TARGET)
+
+$(TARGET): $(OBJECTS) $(BUILD_DIR)/main.o
+@mkdir -p $(BUILD_DIR)
+$(CC) $(BUILD_DIR)/main.o $(OBJECTS) -o $@ $(LDFLAGS)
+
+$(BUILD_DIR)/main.o: $(SRC_DIR)/main.cpp
+@mkdir -p $(BUILD_DIR)
+$(CC) $(CFLAGS) -c $< -o $@
+
+$(BUILD_DIR)/%.o: $(SRC_DIR)/%.cpp
+@mkdir -p $(BUILD_DIR)
+$(CC) $(CFLAGS) -c $< -o $@
+</code></pre>
+]
+
+.column.w50[
+.row[
+**make test**
+] 
+<pre><code class="makefile">
+TEST_DIR = tests
+BUILD_DIR = build
+INCLUDE_DIR = include
+
+CC = g++
+STDFLAGS_TEST = -std=c++14
+CFLAGS_TEST = -Wall -Werror $(STDFLAGS_TEST) -I$(INCLUDE_DIR)
+
+GTEST_CFLAGS = $(shell pkg-config --cflags gtest)
+GTEST_LIBS = $(shell pkg-config --libs gtest)
+
+TEST_SOURCES = $(wildcard $(TEST_DIR)/test_*.cpp)
+TEST_OBJECTS = $(TEST_SOURCES:$(TEST_DIR)/%.cpp=$(BUILD_DIR)/%.o)
+TEST_EXECUTABLES = $(TEST_OBJECTS:$(BUILD_DIR)/%.o=$(BUILD_DIR)/%)
+
+$(BUILD_DIR)/%.o: $(TEST_DIR)/%.cpp
+@mkdir -p $(BUILD_DIR)
+$(CC) $(CFLAGS_TEST) $(GTEST_CFLAGS) -I$(INCLUDE_DIR) -c $< -o $@
+
+$(BUILD_DIR)/%: $(BUILD_DIR)/%.o $(OBJECTS)
+$(CC) $(CFLAGS) -o $@ $^ $(GTEST_LIBS) -lgtest -lgsl -lgslcblas -lpthread
+
+test: $(TEST_EXECUTABLES)
+@echo "Running tests..."
+@for test_exec in $(TEST_EXECUTABLES); do \
+echo "Running $$test_exec..."; \
+$$test_exec --gtest_color=yes; \
+done
+</code></pre>
+]
+]
+---
+# Makefile 🛠️ : project build
+<asciinema-player src="assets/casts/make.cast" cols="100" rows="30" autoplay preload loop></asciinema-player>
+.footnote[
+GORGI Skander - ABRAR Patel - AMINTA Diouf
+]
+---
+# Makefile 🛠️ : documentation generation
+<asciinema-player src="assets/casts/doc.cast" cols="100" rows="30" autoplay preload loop></asciinema-player>
+.footnote[
+GORGI Skander - ABRAR Patel - AMINTA Diouf
+]
+---
+# Makefile 🛠️ : unit tests (Google Test)
+<asciinema-player src="assets/casts/test.cast" cols="100" rows="30" autoplay preload loop></asciinema-player>
+.footnote[
+GORGI Skander - ABRAR Patel - AMINTA Diouf
+]
+---
+# Tests unitaires, quelques exemples
+.row[
+.column.w30[
+.row[
+**test_1d_oscillator.cpp**
+] 
+<pre><code class="cpp">
+TEST(Quantum1DHO_Normalization, ValidParameters)
+{
+Quantum1DHO oscillator(VALID_MAX_N, VALID_OMEGA, VALID_M, VALID_H_BAR);
+double norm0 = oscillator.normalization(0);
+double norm1 = oscillator.normalization(1);
+double norm2 = oscillator.normalization(2);
+
+double relative_tolerance = 1e-6;
+double expected_norm0 = 0.96092244984278467;
+double expected_norm1 = 0.67947478047822312;
+double expected_norm2 = 0.33973739023911156;
+EXPECT_NEAR(norm0, expected_norm0, relative_tolerance * expected_norm0);
+EXPECT_NEAR(norm1, expected_norm1, relative_tolerance * expected_norm1);
+EXPECT_NEAR(norm2, expected_norm2, relative_tolerance * expected_norm2);
+}
+</code></pre>
+]
+
+.column.w30[
+.row[
+**test_hermitePol.cpp**
+] 
+<pre><code class="cpp">
+TEST(HermitePolynomialTest, BoundaryDegreeEvaluation)
+{
+HermitePolynomial hp(5);
+EXPECT_NO_THROW(hp.evaluate(5, 1.7));
+double result = hp.evaluate(5, 1.7);
+double expected_value = -127.72576000000000307;
+EXPECT_NEAR(result, expected_value, relative_tolerance(expected_value));
+}
+</code></pre>
+]
+
+.column.w30[
+.row[
+**test_misc.cpp**
+] 
+<pre><code class="cpp">
+TEST(MiscTest, InitializeFactorials)
+{
+Misc::initialize_factorials(10);
+EXPECT_EQ(Misc::factorial(0), 1);
+EXPECT_EQ(Misc::factorial(1), 1);
+EXPECT_EQ(Misc::factorial(2), 2);
+EXPECT_EQ(Misc::factorial(3), 6);
+EXPECT_EQ(Misc::factorial(4), 24);
+EXPECT_EQ(Misc::factorial(5), 120);
+EXPECT_EQ(Misc::factorial(6), 720);
+EXPECT_EQ(Misc::factorial(7), 5040);
+EXPECT_EQ(Misc::factorial(8), 40320);
+EXPECT_EQ(Misc::factorial(9), 362880);
+EXPECT_EQ(Misc::factorial(10), 3628800);
+}
+</code></pre>
+]
+]
+
+
+---
+class: hcenter, middle
+# Polynômes d'Hermite
+
+## Calcul des coefficients des n premiers polynômes d'Hermite en utilisant 
+
+`$$\forall z \in \mathbb{R}, \forall k \in \mathbb{N}, k \geq2 , H_k(z) = 2zH_{k-1}(z) - 2kH_{k-2}(z)$$`
+
+```c++
+void HermitePolynomial::compute_coefficients()
+{
+    coefficients.resize(n+1, n+1);
+    coefficients(0, 0) = 1;
+    if (n == 0)
+        return;
+    coefficients(1, 1) = 2;
+
+    for (int k = 2; k <= n; ++k)
+    {
+        // Formule de récurrence : H_k(z) = 2*z*H_k-1(z) - 2*k*H_k-2(z)
+        arma::rowvec H_k_coeffs;
+        H_k_coeffs.resize(n+1);
+
+        const arma::rowvec &H_kminus1_coeffs = coefficients.row(k - 1);
+        const arma::rowvec &H_kminus2_coeffs = coefficients.row(k - 2);
+
+        H_k_coeffs += 2 * arma::shift(H_kminus1_coeffs, 1) - 2 * (k-1) * H_kminus2_coeffs;
+
+        coefficients.row(k) = H_k_coeffs;
+    }
+}
+```
+---
+class: hcenter, middle
+# Polynômes d'Hermite
+
+## Évaluation en un point des n polynômes
+```c++
+double HermitePolynomial::evaluate(int m, double x) const
+{
+    if (m < 0)
+    {
+        throw std::out_of_range("Degree m is negative. It must be between 0 and " + std::to_string(n) + ".");
+    }
+    if (m > n)
+    {
+        throw std::out_of_range("Degree m (" + std::to_string(m) + ") exceeds the maximum degree n (" + std::to_string(n) + ").");
+    }
+    const arma::rowvec &coef = coefficients.row(m);
+    double result = 0.0;
+    double x_power = 1.0;
+    for (const auto &c : coef)
+    {
+        result += c * x_power;
+        x_power *= x;
+    }
+    return result;
+}
+```
+---
+class: hcenter, middle
+# Solutions de l'équation
+
+## Calcul des `$\psi_n$`
+```c++
+double Quantum1DHO::psi(int n, double z) const
+{
+    if (n < 0 || n > max_n)
+    {
+        throw std::out_of_range("Quantum number n is out of range.");
+    }
+    double norm = normalization(n);
+    double x = alpha * z;
+    double hermite_value = hermite.evaluate(n, x);
+    double exponential_value = std::exp(-0.5 * std::pow(x, 2));
+    return norm * exponential_value * hermite_value;
+}
+```
+---
+class: hcenter, middle
+# Génération des données pour les plots
+
+```c++
+arma::rowvec Quantum1DHO::generate_psi_data(int n, const arma::rowvec &x_values) const
+{
+    arma::rowvec psi_values(x_values.n_elem);
+
+    for (size_t i = 0; i < x_values.n_elem; ++i)
+    {
+        psi_values[i] = psi(n, x_values[i]);
+    }
+    return psi_values;
+}
+
+arma::mat Quantum1DHO::generate_psi_data(const arma::rowvec &_x_values)
+{
+    arma::mat _psi_values;
+    _psi_values.resize(max_n + 1, _x_values.n_elem);
+
+    for (int n = 0; n <= max_n; ++n)
+    {
+        _psi_values.row(n) = generate_psi_data(n, _x_values);
+    }
+    xvalues = _x_values;
+    psi_data = _psi_values;
+
+    return _psi_values;
+}
+```
+---
+class: hcenter, middle
+# Quadrature pour le produit scalaire
+
+```c++
+double f(double x, void* params)
+    {
+        params_f* p_f = static_cast<params_f*>(params);
+        int n = p_f->n;
+        int m = p_f->m;
+        double N_n = p_f->N_n;
+        double N_m = p_f->N_m;
+        double alpha_osc = p_f->alpha_osc;
+
+        int s = std::max(m, n);
+        HermitePolynomial hp(s);
+        double f_x = N_n * N_m * hp.evaluate(m, alpha_osc * x) * hp.evaluate(n, alpha_osc * x);
+
+        return f_x;
+    }
+
+    double scalar_product(const params_f& p_f, const params_gsl& p_gsl)
+    {
+        double result;
+        gsl_integration_fixed_workspace* w;
+        const gsl_integration_fixed_type* T = gsl_integration_fixed_hermite;
+        gsl_function F;
+        F.function = &gsl_integrand_f;
+        F.params = const_cast<params_f*>(&p_f);
+
+        w = gsl_integration_fixed_alloc(T, p_gsl.N, p_gsl.a, p_gsl.b, p_gsl.alpha, p_gsl.beta);
+        gsl_integration_fixed(&F, &result, w);
+        gsl_integration_fixed_free(w);
+
+        return result;
+    }
+```
+---
+class: hcenter, middle
+# Calcul du produit scalaire et matrice de Gram
+
+```c++
+double Quantum1DHO::scalar_product(int n, int m, int num_points) const
+{
+    double b = std::pow(alpha, 2);
+    Misc::params_gsl p_gsl = {0, b, 0, 0, num_points}; // a , b , alpha , beta , N (selon les notations des weights)
+    Misc::params_f p_f = {n, m, normalization(n), normalization(m), alpha};
+    double sp = Misc::scalar_product(p_f, p_gsl);
+    return sp;
+}
+
+void Quantum1DHO::gram_matrix()
+{
+    if (psi_data.is_empty())
+    {
+        throw std::runtime_error("Wavefunction data has not been generated yet.");
+    }
+
+    
+    arma::mat gram(max_n + 1, max_n + 1, arma::fill::zeros);
+    for (int n = 0; n <= max_n; ++n)
+    {
+        for (int m = 0; m <= n; ++m)
+        {
+            gram(n, m) = scalar_product(n, m, 20);
+            gram(m, n) = gram(n, m);
+        }
+    }
+    gram_m = gram;
+}
+```
+---
+class: hcenter, middle
+# Résultats
+## Fonctions d'onde
+.noflex[
+.rightf.w45[
+![](assets/images/psi_plot_shared.png)
+]
+.leftf.w45[
+<video controls="yes" width="100%" height="auto" preload="auto" loop autoplay muted playsinline>
+    <source src="assets/videos/quantum_wave.mp4" type="video/mp4"/>
+</video>
+
+]
+]
+---
+class: hcenter, middle
+# Matrice de Gram
+
+<img src="assets/images/gram-matrix.png" alt="Matrice de Gram"  style="width: 600px; height: auto;">
+
+
+---
+
+class: hcenter, middle
+# Énergie moyenne des états quantiques (1/3)
+
+### Calcul de l'énergie d'un état quantique
+.column.top.grow[
+.vspace[]
+.block[
+On a : `$\psi_{n}(z) = N_{n} e^{-\frac{\alpha^{2} z^{2}}{2}} H_{n}(\alpha z)$` avec
+`$N_n = \frac{\sqrt{\alpha}}{\sqrt{2^n n! \sqrt{\pi}}}$`
+]
+.vspace[
+En utilisant le fait que `$\frac{dH_n}{dz}(z)  = 2n H_{n-1}(z)$` , on obtient :
+]
+.block[
+- `$\frac{d \psi_{n}}{dz}(z) = \alpha \sqrt{2n} \psi_{n-1}(z) - \alpha^2 z \psi_{n}(z)$`
+
+- `$\frac{d^2 \psi_{n}}{dz^2}(z) = \alpha^4 z^2 \psi_{n}(z) - \alpha^2 \psi_{n}(z) - 2 \alpha^3 \sqrt{2n} z \psi_{n-1}(z) + 2 \alpha^2 \sqrt{n(n-1)} \psi_{n-2}(z)$`
+]
+.vspace[]
+.block[
+On peut alors calculer l'énergie moyenne de l'état `$n$` :
+
+`$E_n = \langle \psi_n | \hat{H} | \psi_n \rangle = \int_{-\infty}^{\infty} \psi_n(z)(-\frac{\hbar^2}{2m} \frac{d^2 \psi_n}{dz^2}(z) + \frac{1}{2} m \omega^2 z^2 \psi_{n}(z)) dz$`
+]
+.vspace[
+En remarquant que `$-\frac{\hbar^2}{2m} \alpha^4 = -\frac{1}{2} m \omega^2$` et que `$-\frac{\hbar^2}{2m} \alpha^2 = -\frac{\hbar \omega}{2}$`, on obtient :
+]
+.block[
+`$-\frac{\hbar^2}{2m} \frac{d^2 \psi_{n}}{dz^2}(z) = \frac{\hbar \omega}{2} \psi_{n}(z) - \frac{1}{2} m \omega^2 z^2 \psi_{n}(z) + \alpha z \sqrt{2n} \hbar \omega \psi_{n-1}(z) - \hbar \omega \sqrt{n(n-1)} \psi_{n-2}(z)$`
+
+D'où : `$E_n = \int_{-\infty}^{\infty} \psi_n(z)(\frac{\hbar \omega}{2} \psi_{n}(z) - \hbar \omega \sqrt{n(n-1)} \psi_{n-2}(z) + \alpha z \sqrt{2n} \hbar \omega \psi_{n-1}(z)) dz$` 
+]
+]
+---
+
+class: hcenter, middle
+# Énergie moyenne des états quantiques (2/3)
+
+.column.top.grow[
+.vspace[
+On aimerait transformer le terme `$\alpha z \sqrt{2n} \hbar \omega \psi_{n-1}(z)$` en un terme de la forme `$\beta \psi_{n}(z)$`.
+
+En utilisant `$N_n = N_{n-1} \frac{1}{\sqrt{2n}}$`
+]
+.block[
+`$\alpha z \sqrt{2n} \hbar \omega \psi_{n-1}(z) = 2 \alpha z \frac{n}{\sqrt{2n}} \hbar \omega N_{n-1} e^{-\frac{\alpha^2 z^2}{2}} H_{n-1}(\alpha z) = 2 \alpha z n \hbar \omega N_{n} e^{-\frac{\alpha^2 z^2}{2}} H_{n-1}(\alpha z)$`
+]
+.vspace[
+ et `$2 x H_{n-1}(x) = H_{n}(x) + 2 (n-1) H_{n-2}(x)$`, on obtient :
+]
+.block[
+`$\alpha z \sqrt{2n} \hbar \omega \psi_{n-1}(z) = n \hbar \omega e^{-\frac{\alpha^2 z^2}{2}} N_n (H_{n}(\alpha z) + 2 (n-1) H_{n-2}(\alpha z)) = n \hbar \omega \psi_{n}(z) + \sqrt{n(n-1)} \hbar \omega \psi_{n-2}(z)$`
+]
+.vspace[
+Enfin :
+]
+.block[
+`$E_n = \int_{-\infty}^{\infty} \psi_n(z)(\frac{\hbar \omega}{2} \psi_{n}(z) + n \hbar \omega \psi_{n}(z) ) dz = (n + \frac{1}{2}) \| \psi_n \|_2^2 \hbar \omega$`
+]
+]
+
+---
+class: hcenter, middle
+# Énergie moyenne des états quantiques (3/3)
+.row[
+<pre><code class="plaintext">
+  Energy of state 0: 9.93e-19 J (6.2 eV)
+  Energy of state 1: 2.98e-18 J (18.6 eV)
+  Energy of state 2: 4.97e-18 J (31 eV)
+  Energy of state 3: 6.95e-18 J (43.4 eV)
+  Energy of state 4: 8.94e-18 J (55.8 eV)
+  Energy of state 5: 1.09e-17 J (68.2 eV)
+  Energy of state 6: 1.29e-17 J (80.6 eV)
+  Energy of state 7: 1.49e-17 J (93 eV)
+  Energy of state 8: 1.69e-17 J (105 eV)
+  Energy of state 9: 1.89e-17 J (118 eV)
+  Energy of state 10: 2.09e-17 J (130 eV)
+  Energy of state 11: 2.28e-17 J (143 eV)
+  </code></pre>
+]
+---
+# Git Graph 📈 : project history
+.row[
+<div class="styled-terminal">
+  <pre>
+    * <span style="color:yellow;">85dbf91</span><span style="color:yellow;"> (</span><span style="font-weight:bold;color:aqua;">HEAD</span><span style="color:yellow;"> -&gt; </span><span style="font-weight:bold;color:lime;">main</span><span style="color:yellow;">, </span><span style="font-weight:bold;color:red;">origin/pres/jekyll-pres</span><span style="color:yellow;">, </span><span style="font-weight:bold;color:lime;">pres/jekyll-pres</span><span style="color:yellow;">)</span> updated doxyfile <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    * <span style="color:yellow;">d6e2d3e</span> fixed a small typo <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    * <span style="color:yellow;">d563598</span> added tests for the energy of a quantum state <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    * <span style="color:yellow;">cba616f</span> Added the calculation of energy <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    * <span style="color:yellow;">dd9dc3e</span> better DPI for the graphs, faster animation because it was too long for the presentation <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    * <span style="color:yellow;">8333f24</span> first step of the presentation <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    * <span style="color:yellow;">b1341cd</span> Added the AUTHORS file <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    <span style="color:red;">|</span> * <span style="color:yellow;">3123e13</span><span style="color:yellow;"> (</span><span style="font-weight:bold;color:red;">origin/pres/abrar</span><span style="color:yellow;">)</span> adding animated results <span style="font-weight:bold;color:#3333FF;">&lt;abrar.patel&gt;</span>
+    <span style="color:red;">|</span> * <span style="color:yellow;">2c806c8</span> Adding the makefile part and the results part in teh presentation <span style="font-weight:bold;color:#3333FF;">&lt;abrar.patel&gt;</span>
+    <span style="color:red;">|</span><span style="color:red;">/</span>  
+    *   <span style="color:yellow;">def1c4c</span><span style="color:yellow;"> (</span><span style="font-weight:bold;color:red;">origin/main</span><span style="color:yellow;">, </span><span style="font-weight:bold;color:red;">origin/HEAD</span><span style="color:yellow;">)</span> Merge branch 'main' of gitlab.pedago.ensiie.fr:aminta.diouf1/ips-dev required for update <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    <span style="color:yellow;">|</span><span style="color:#3333FF;">\</span>  
+    <span style="color:yellow;">|</span> * <span style="color:yellow;">14c51e6</span> deleting none used directories <span style="font-weight:bold;color:#3333FF;">&lt;abrar.patel&gt;</span>
+    <span style="color:yellow;">|</span> * <span style="color:yellow;">7286aa1</span> Starting the presentation with remark.js <span style="font-weight:bold;color:#3333FF;">&lt;abrar.patel&gt;</span>
+    * <span style="color:#3333FF;">|</span> <span style="color:yellow;">d8b09a9</span> Small fix on misc, added the pip install -r requirements.txt for the install-dev target in the Makefile <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    <span style="color:#3333FF;">|</span><span style="color:#3333FF;">/</span>  
+    * <span style="color:yellow;">3583bc8</span> corrected required libraries <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    * <span style="color:yellow;">bf77e93</span> merges and fix in nomenclature <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    * <span style="color:yellow;">b22b20d</span><span style="color:yellow;"> (</span><span style="font-weight:bold;color:red;">origin/unit-test/hermite-pol</span><span style="color:yellow;">)</span> created tests for hermite polynomials <span style="font-weight:bold;color:#3333FF;">&lt;Aminta Diouf&gt;</span>
+    * <span style="color:yellow;">64d8780</span><span style="color:yellow;"> (</span><span style="font-weight:bold;color:red;">origin/unit-test/1d-oscillator</span><span style="color:yellow;">)</span> add misc_test.cpp <span style="font-weight:bold;color:#3333FF;">&lt;abrar.patel&gt;</span>
+    *   <span style="color:yellow;">54f8cc9</span> finalising tests 1d-oscillator <span style="font-weight:bold;color:#3333FF;">&lt;abrar.patel&gt;</span>
+    <span style="color:fuchsia;">|</span><span style="color:aqua;">\</span>  
+    * <span style="color:aqua;">|</span> <span style="color:yellow;">9ad846d</span> tests updated <span style="font-weight:bold;color:#3333FF;">&lt;abrar.patel&gt;</span>
+    * <span style="color:aqua;">|</span> <span style="color:yellow;">892083b</span> start updating unit tests <span style="font-weight:bold;color:#3333FF;">&lt;abrar.patel&gt;</span>
+    <span style="color:aqua;">|</span> <span style="color:aqua;">|</span> * <span style="color:yellow;">aa51d13</span><span style="color:yellow;"> (</span><span style="font-weight:bold;color:fuchsia;">refs/stash</span><span style="color:yellow;">)</span> WIP on main: 3bb5e42 just need the unit tests and we're golden <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    <span style="color:aqua;">|</span> <span style="color:aqua;">|</span><span style="color:aqua;">/</span><span style="font-weight:bold;color:lime;">|</span> 
+    <span style="color:aqua;">|</span> <span style="color:aqua;">|</span> * <span style="color:yellow;">f338821</span> index on main: 3bb5e42 just need the unit tests and we're golden <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    <span style="color:aqua;">|</span> <span style="color:aqua;">|</span><span style="color:aqua;">/</span>  
+    <span style="color:aqua;">|</span> <span style="color:aqua;">|</span> * <span style="color:yellow;">0acfee6</span><span style="color:yellow;"> (</span><span style="font-weight:bold;color:red;">origin/hermitePol_test_cxx</span><span style="color:yellow;">)</span> hermitePol_test_cxx <span style="font-weight:bold;color:#3333FF;">&lt;Aminta DIOUF&gt;</span>
+    <span style="color:aqua;">|</span> <span style="color:aqua;">|</span> * <span style="color:yellow;">aabda3a</span> Test pour hermitePol <span style="font-weight:bold;color:#3333FF;">&lt;Aminta DIOUF&gt;</span>
+    <span style="color:aqua;">|</span> <span style="color:aqua;">|</span><span style="color:aqua;">/</span>  
+    <span style="color:aqua;">|</span> * <span style="color:yellow;">3bb5e42</span> just need the unit tests and we're golden <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    <span style="color:aqua;">|</span> * <span style="color:yellow;">4a1ce78</span> Checked to see if it works with real values of hbar, m and w and it works well; changed the makefile future tests will be written with test_*.cpp and not *_test.cpp anymore <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    <span style="color:aqua;">|</span> * <span style="color:yellow;">3a36597</span><span style="color:yellow;"> (</span><span style="font-weight:bold;color:yellow;">tag: </span><span style="font-weight:bold;color:yellow;">v1.2.0</span><span style="color:yellow;">, </span><span style="font-weight:bold;color:red;">origin/feature/orthonormality-check</span><span style="color:yellow;">, </span><span style="font-weight:bold;color:lime;">feature/orthonormality-check</span><span style="color:yellow;">)</span> Added some documentation <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    <span style="color:aqua;">|</span> * <span style="color:yellow;">599d3ae</span> made the big refacto required <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    <span style="color:aqua;">|</span> * <span style="color:yellow;">6e04a51</span> refacto of factorial in misc and the integration in misc as well, also improved save method and &lt;&lt;overload <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    <span style="color:aqua;">|</span> * <span style="color:yellow;">6d99246</span> Improved the graphs (notations are in latex now) and added a heatmap for the gram matrix (for checking the orthonormality of the psi wave functions <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    <span style="color:aqua;">|</span> * <span style="color:yellow;">e2895a1</span> working scalar product, needs a big refacto <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    <span style="color:aqua;">|</span> * <span style="color:yellow;">6f89887</span> working scalar product but some fixes need tobe done on the hp <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    <span style="color:aqua;">|</span> * <span style="color:yellow;">c612469</span> refacto initiated for the scalar product <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    <span style="color:aqua;">|</span> * <span style="color:yellow;">ae1cae8</span> just experimenting with gsl for integration <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    <span style="color:aqua;">|</span> *   <span style="color:yellow;">cc926b7</span> Merge branch 'fix/vector-to-arma2' into feature/orthonormality-check <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    <span style="color:aqua;">|</span> <span style="font-weight:bold;color:#3333FF;">|</span><span style="color:aqua;">\</span>  
+    <span style="color:aqua;">|</span> <span style="font-weight:bold;color:#3333FF;">|</span><span style="color:aqua;">/</span>  
+    <span style="color:aqua;">|</span><span style="color:aqua;">/</span><span style="font-weight:bold;color:#3333FF;">|</span>   
+    * <span style="font-weight:bold;color:#3333FF;">|</span> <span style="color:yellow;">36a14dc</span><span style="color:yellow;"> (</span><span style="font-weight:bold;color:red;">origin/fix/vector-to-arma2</span><span style="color:yellow;">, </span><span style="font-weight:bold;color:lime;">fix/vector-to-arma2</span><span style="color:yellow;">, </span><span style="font-weight:bold;color:lime;">fix/vector-to-arma</span><span style="color:yellow;">)</span> temporary fix before moving it to project.cpp <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    * <span style="font-weight:bold;color:#3333FF;">|</span> <span style="color:yellow;">5212e3c</span> changed code to use arma::rowvec instead of std::vector <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    <span style="font-weight:bold;color:fuchsia;">|</span> * <span style="color:yellow;">67c17a6</span> Updated makefile, we need to put again the dependencies in the readme, don't install them for the user, kept it as install-dev target for dev purposes, we will simplify the main.cpp with a Project class instead <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    <span style="font-weight:bold;color:fuchsia;">|</span> <span style="font-weight:bold;color:fuchsia;">|</span> * <span style="color:yellow;">6c29086</span><span style="color:yellow;"> (</span><span style="font-weight:bold;color:red;">origin/fix/vector-to-arma</span><span style="color:yellow;">)</span> fixed without any segfault <span style="font-weight:bold;color:#3333FF;">&lt;abrar.patel&gt;</span>
+    <span style="font-weight:bold;color:fuchsia;">|</span> <span style="font-weight:bold;color:fuchsia;">|</span><span style="font-weight:bold;color:fuchsia;">/</span>  
+    <span style="font-weight:bold;color:fuchsia;">|</span><span style="font-weight:bold;color:fuchsia;">/</span><span style="font-weight:bold;color:fuchsia;">|</span>   
+    * <span style="font-weight:bold;color:fuchsia;">|</span> <span style="color:yellow;">bdeba71</span> all vectors turned to arma but segfault <span style="font-weight:bold;color:#3333FF;">&lt;abrar.patel&gt;</span>
+    * <span style="font-weight:bold;color:fuchsia;">|</span> <span style="color:yellow;">309101a</span> keep fixing <span style="font-weight:bold;color:#3333FF;">&lt;abrar.patel&gt;</span>
+    * <span style="font-weight:bold;color:fuchsia;">|</span> <span style="color:yellow;">b48dd65</span> fix <span style="font-weight:bold;color:#3333FF;">&lt;Abrar PATEL&gt;</span>
+    * <span style="font-weight:bold;color:fuchsia;">|</span> <span style="color:yellow;">fdd8d41</span> vector to arma <span style="font-weight:bold;color:#3333FF;">&lt;Abrar PATEL&gt;</span>
+    <span style="font-weight:bold;color:fuchsia;">|</span><span style="font-weight:bold;color:fuchsia;">/</span>  
+    * <span style="color:yellow;">c0fb6d4</span><span style="color:yellow;"> (</span><span style="font-weight:bold;color:yellow;">tag: </span><span style="font-weight:bold;color:yellow;">v1.1.0</span><span style="color:yellow;">, </span><span style="font-weight:bold;color:red;">origin/hermitePol_test</span><span style="color:yellow;">, </span><span style="font-weight:bold;color:red;">origin/feature/unit-tests</span><span style="color:yellow;">, </span><span style="font-weight:bold;color:lime;">feature/unit-tests</span><span style="color:yellow;">)</span> Added the documentation generation and installation of dependencies required in the makefile directly, so the markdowns got simplified <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    * <span style="color:yellow;">26d4903</span> added missing test for compute alpha and some instructions in readme and relative tolerance in some tests <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    * <span style="color:yellow;">a6eaa91</span> added some gtest unit tests <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    * <span style="color:yellow;">d886dc1</span> fixed a small typo in the doc since |psi|² is the probability density not psi <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    * <span style="color:yellow;">5b1038f</span> removed some junk code used for debugging in the notebook <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    * <span style="color:yellow;">99d758b</span> Added a satisfying animation for functions that have multiple states (in occurrence the 1D quantum HO), the problem is that it doesn't work in notebook but we can still save the animation as .mp4 (provided ffmpeg is installed). Future bug fix to make it work on notebook if we have time <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    * <span style="color:yellow;">3387e62</span> Changed location of future plots <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    * <span style="color:yellow;">00c1f62</span> Couldn't use the README.md directly for the doxygen main page so added a mainpage.dox <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    * <span style="color:yellow;">fd6518c</span> Début de README.md pour l'esthétique de la page d'accueil du repo <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    * <span style="color:yellow;">f4cd7df</span> Colormap plus énergétique pour les nombres quantiques plus élevés <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    * <span style="color:yellow;">6c0cfa0</span> Add LICENSE <span style="font-weight:bold;color:#3333FF;">&lt;Mohamed Skander EL GORGI&gt;</span>
+    * <span style="color:yellow;">a553333</span><span style="color:yellow;"> (</span><span style="font-weight:bold;color:red;">origin/docs/add-new</span><span style="color:yellow;">)</span> Documentation très détaillée de toutes les classes (+ du namespace Constants), doxygen Doxyfile pour générer la doc <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    * <span style="color:yellow;">bdbeb61</span> removed the .vscode and added it to the gitignore <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    * <span style="color:yellow;">6c57464</span><span style="color:yellow;"> (</span><span style="font-weight:bold;color:yellow;">tag: </span><span style="font-weight:bold;color:yellow;">v1.0.0</span><span style="color:yellow;">)</span> removed old files <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    *   <span style="color:yellow;">627112c</span> Merge branch 'feature/1d-oscillator' <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    <span style="color:red;">|</span><span style="color:lime;">\</span>  
+    <span style="color:red;">|</span> * <span style="color:yellow;">145013f</span><span style="color:yellow;"> (</span><span style="font-weight:bold;color:red;">origin/feature/1d-oscillator</span><span style="color:yellow;">)</span> refacto, séparation des headers <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    <span style="color:red;">|</span> * <span style="color:yellow;">e6e9c0b</span> just reran the notebook with a bit more points <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    <span style="color:red;">|</span> * <span style="color:yellow;">fd1b136</span> Added save method to the 1d_oscillator (+ some minimal changes), it saves to data/psi_data.json then in the notebook.ipynb we can visualize it using matplotlib and save the png in the data folder <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    <span style="color:red;">|</span> * <span style="color:yellow;">5e985ad</span> Added some checks, save method is next <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    <span style="color:red;">|</span> * <span style="color:yellow;">653d91f</span> Added 1D quantum oscillator, calculating wave function for each n <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    <span style="color:red;">|</span> * <span style="color:yellow;">f7ecbf6</span><span style="color:yellow;"> (</span><span style="font-weight:bold;color:red;">origin/test/makefile-armadillo-arborescence</span><span style="color:yellow;">, </span><span style="font-weight:bold;color:red;">origin/feature/hermite-polynomials</span><span style="color:yellow;">)</span> Completed hermite polynomials calculation, also optimal code <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    <span style="color:red;">|</span> * <span style="color:yellow;">31761f6</span> testing ssh key <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    <span style="color:red;">|</span> * <span style="color:yellow;">13b2957</span> added some changes to hermitePol <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    <span style="color:red;">|</span> * <span style="color:yellow;">d649263</span> some progress on hermite polynomials <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    <span style="color:red;">|</span> <span style="color:lime;">|</span> * <span style="color:yellow;">6d999c7</span><span style="color:yellow;"> (</span><span style="font-weight:bold;color:red;">origin/dev-oscillateur-diouf</span><span style="color:yellow;">)</span> Polynome d'Hermite: Source <span style="font-weight:bold;color:#3333FF;">&lt;Aminta DIOUF&gt;</span>
+    <span style="color:red;">|</span> <span style="color:lime;">|</span> * <span style="color:yellow;">e0104ab</span> Polynome d'Hermite <span style="font-weight:bold;color:#3333FF;">&lt;Aminta DIOUF&gt;</span>
+    <span style="color:red;">|</span> <span style="color:lime;">|</span> * <span style="color:yellow;">e52138c</span> Delete 1d_oscillator.h <span style="font-weight:bold;color:#3333FF;">&lt;Aminta DIOUF&gt;</span>
+    <span style="color:red;">|</span> <span style="color:lime;">|</span> * <span style="color:yellow;">2322b66</span> Add new directory <span style="font-weight:bold;color:#3333FF;">&lt;Aminta DIOUF&gt;</span>
+    <span style="color:red;">|</span> <span style="color:lime;">|</span><span style="color:red;">/</span>  
+    <span style="color:red;">|</span><span style="color:red;">/</span><span style="color:lime;">|</span>   
+    <span style="color:red;">|</span> <span style="color:lime;">|</span> * <span style="color:yellow;">550298f</span><span style="color:yellow;"> (</span><span style="font-weight:bold;color:red;">origin/dev-oscillateur-patel</span><span style="color:yellow;">)</span> Makefile et Hermite <span style="font-weight:bold;color:#3333FF;">&lt;Abrar PATEL&gt;</span>
+    <span style="color:red;">|</span> <span style="color:lime;">|</span><span style="color:red;">/</span>  
+    <span style="color:red;">|</span><span style="color:red;">/</span><span style="color:lime;">|</span>   
+    * <span style="color:lime;">|</span> <span style="color:yellow;">756500b</span> Ajout doc avec doxygen <span style="font-weight:bold;color:#3333FF;">&lt;Abrar PATEL&gt;</span>
+    * <span style="color:lime;">|</span> <span style="color:yellow;">036a7aa</span> Ajout de dossier doc et src <span style="font-weight:bold;color:#3333FF;">&lt;Abrar PATEL&gt;</span>
+    <span style="color:#3333FF;">|</span> <span style="color:lime;">|</span> * <span style="color:yellow;">c8d3485</span><span style="color:yellow;"> (</span><span style="font-weight:bold;color:red;">origin/windows/main</span><span style="color:yellow;">)</span> refacto <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    <span style="color:#3333FF;">|</span> <span style="color:lime;">|</span><span style="color:lime;">/</span>  
+    <span style="color:#3333FF;">|</span> * <span style="color:yellow;">a509fd6</span> Tested successfully on windows <span style="font-weight:bold;color:#3333FF;">&lt;Skanx7&gt;</span>
+    <span style="color:#3333FF;">|</span> * <span style="color:yellow;">ff4eed5</span> Changed the arborescence that we would use in the future <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    <span style="color:#3333FF;">|</span><span style="color:#3333FF;">/</span>  
+    * <span style="color:yellow;">7d7edf2</span> Just testing rights <span style="font-weight:bold;color:#3333FF;">&lt;Skander Gorgi&gt;</span>
+    * <span style="color:yellow;">2de82d8</span> dossier du projet <span style="font-weight:bold;color:#3333FF;">&lt;Aminta DIOUF&gt;</span>
+    * <span style="color:yellow;">f85eb3c</span> Ajout de dossiers et Makefile <span style="font-weight:bold;color:#3333FF;">&lt;Abrar PATEL&gt;</span></pre>
+</div>
+]
+.footnote[
+GORGI Skander - ABRAR Patel - AMINTA Diouf
+]
+---
+# Documentation
+
+La documentation est générée automatiquement à l'aide de **Doxygen** et est accessible via *doc.html*. Elle inclut :
+
+- **Descriptions des classes, fonctions et méthodes** (ex: HermitePolynomial et Quantum1DHO).
+- **Liste complète des fichiers documentés**.
+- **Navigation à travers les membres de classe** (méthodes, variables, et symboles).
+
+<div style="display: flex; justify-content: space-between;">
+    <img src="https://gcdnb.pbrd.co/images/UsS1P4W7JjMq.png?o=1" style="width: 32%;">
+    <img src="https://gcdnb.pbrd.co/images/DwD80t4N5vd0.png?o=1" style="width: 32%;">
+    <img src="https://gcdnb.pbrd.co/images/f92GjIoR1Xu4.png?o=1" style="width: 32%;">
+</div>
+
+
+{% endraw %} 
+</textarea>

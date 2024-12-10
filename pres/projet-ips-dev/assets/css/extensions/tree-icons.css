@@ -1,0 +1,36 @@
+/* Common styles for all custom icons */
+#file-tree .jstree-custom-icon {
+    width: 16px;
+    height: 16px;
+    background-size: contain;  /* Make sure the whole icon fits within the defined size */
+    background-repeat: no-repeat;
+    background-position: center center;  /* Center the icons */
+    margin-top: 4px;
+    margin-left: 5px;
+    margin-right: 5px;
+}
+
+/* Specific styles for file types */
+#file-tree .jstree-python-icon {
+    background-image: url('../../icons/python.svg');
+}
+
+#file-tree .jstree-cpp-icon {
+    background-image: url('../../icons/cpp.svg');
+}
+
+#file-tree .jstree-hpp-icon {
+    background-image: url('../../icons/hpp.svg');
+}
+
+#file-tree .jstree-notebook-icon {
+    background-image: url('../../icons/notebook.svg');
+}
+
+#file-tree .jstree-json-icon {
+    background-image: url('../../icons/json.svg');
+}
+
+#file-tree .jstree-makefile-icon {
+    background-image: url('../../icons/makefile.svg');
+}

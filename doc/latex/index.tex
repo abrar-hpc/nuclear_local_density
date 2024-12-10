@@ -1,0 +1,61 @@
+\hypertarget{index_autotoc_md0}{}\doxysubsubsection{Badges}\label{index_autotoc_md0}
+\href{https://gitlab.pedago.ensiie.fr/aminta.diouf1/ips-dev/-/blob/main/LICENSE}{\texttt{ }} \href{https://en.cppreference.com/w/cpp/11}{\texttt{ }} \href{https://www.python.org/download/releases/3.0/}{\texttt{ }} \hypertarget{index_autotoc_md1}{}\doxysubsection{Instructions to Compile the Project}\label{index_autotoc_md1}
+Follow these steps to run the project\+:
+
+{\bfseries{Clone the Repository}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{git clone git@gitlab.pedago.ensiie.fr:aminta.diouf1/ips-\/dev.git}
+\DoxyCodeLine{cd ips-\/dev}
+
+\end{DoxyCode}
+
+
+{\bfseries{Install Python requirements}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{pip install -\/r requirements.txt}
+
+\end{DoxyCode}
+
+
+{\bfseries{Compile the Project}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{make}
+
+\end{DoxyCode}
+
+
+{\bfseries{Run the Project}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{./build/main}
+
+\end{DoxyCode}
+
+
+{\bfseries{Generate the Documentation}}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{doxygen Doxyfile}
+
+\end{DoxyCode}
+
+
+You can open the documentation by opening the /doc/html/index.html file or by serving the documentation using the following command 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{python3 -\/m http.server -\/-\/directory ./doc/html 8000}
+
+\end{DoxyCode}
+\hypertarget{index_features}{}\doxysection{Features}\label{index_features}
+The IPS-\/\+DEV project simulates a {\bfseries{1D Quantum Harmonic Oscillator}} using both {\bfseries{C++}} and {\bfseries{Python}}. It provides the following features\+:
+\begin{DoxyItemize}
+\item Calculation of wavefunctions (ψ) for different quantum states.
+\item Visualization of the wave functions for the different quantum states. 
+\end{DoxyItemize}

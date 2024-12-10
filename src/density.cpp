@@ -5,8 +5,6 @@
 #include "json.hpp"
 using json = nlohmann::json;
 
-
-
 arma::mat Density::calculate_density_naive(arma::mat rho, Basis basis, arma::vec rVals, arma::vec zVals)
 {
     auto start = std::chrono::high_resolution_clock::now();
@@ -43,41 +41,48 @@ arma::mat Density::calculate_density_naive(arma::mat rho, Basis basis, arma::vec
     return result;
 }
 
-
 ////////////////////////////////
 /// DOESN'T WORK
 ////////////////////////////////
 
-arma::mat Density::calculate_density_opt(arma::mat rho, Basis basis, arma::vec rVals, arma::vec zVals){
+arma::mat Density::calculate_density_opt(arma::mat rho, Basis basis, arma::vec rVals, arma::vec zVals)
+{
     auto start = std::chrono::high_resolution_clock::now();
 
     int nbR = rVals.n_rows;
     int nbZ = zVals.n_rows;
-    arma::mat result = arma::zeros(nbR, nbZ); 
+    arma::mat result = arma::zeros(nbR, nbZ);
 
     int maxBasisFuncs = nbR * nbZ;
     arma::mat funcA_all = arma::zeros(maxBasisFuncs, maxBasisFuncs);
     arma::mat funcB_all = arma::zeros(maxBasisFuncs, maxBasisFuncs);
 
     int i = 0;
-    for (int m = 0; m < basis.mMax; ++m) {
-        for (int n = 0; n < basis.nMax(m); ++n) {
-            for (int n_z = 0; n_z < basis.n_zMax(m, n); ++n_z) {
+    for (int m = 0; m < basis.mMax; ++m)
+    {
+        for (int n = 0; n < basis.nMax(m); ++n)
+        {
+            for (int n_z = 0; n_z < basis.n_zMax(m, n); ++n_z)
+            {
                 arma::mat funcA = basis.basisFunc(m, n, n_z, zVals, rVals);
                 funcA_all.row(++i) = arma::vectorise(funcA).t();
             }
         }
         int j = 0;
-        for (int np = 0; np < basis.nMax(m); ++np) {
-            for (int n_zp = 0; n_zp < basis.n_zMax(m, np); ++n_zp) {
+        for (int np = 0; np < basis.nMax(m); ++np)
+        {
+            for (int n_zp = 0; n_zp < basis.n_zMax(m, np); ++n_zp)
+            {
                 arma::mat funcB = basis.basisFunc(m, np, n_zp, zVals, rVals);
                 funcB_all.row(++j) = arma::vectorise(funcB).t();
             }
         }
     }
 
-    for (uint k = 0; k < funcA_all.n_rows; ++k) {
-        for (uint l = 0; l < funcB_all.n_rows; ++l) {
+    for (uint k = 0; k < funcA_all.n_rows; ++k)
+    {
+        for (uint l = 0; l < funcB_all.n_rows; ++l)
+        {
             double rho_val = rho(k, l); // Calcul de la valeur rho
             arma::mat funcA = arma::reshape(funcA_all.row(k), nbR, nbZ);
             arma::mat funcB = arma::reshape(funcB_all.row(l), nbR, nbZ);
@@ -92,7 +97,6 @@ arma::mat Density::calculate_density_opt(arma::mat rho, Basis basis, arma::vec r
     std::cout << temps << " ms" << std::endl;
     return result;
 }
-
 
 void Density::save_density(arma::mat result, arma::vec rVals, arma::vec zVals, std::string filename)
 {
@@ -118,12 +122,117 @@ void Density::save_density(arma::mat result, arma::vec rVals, arma::vec zVals, s
     file.close();
 }
 
-arma::cube Density::calculate_density_naive(arma::mat rho, Basis basis, arma::vec xVals, arma::vec yVals, arma::vec zVals){
-    arma::cube result = arma::zeros(xVals.n_rows, yVals.n_rows, zVals.n_rows);
-    return result;
+std::vector<std::vector<double>> Density::mat_to_nested_vector(const arma::mat &mat) const
+{
+    std::vector<std::vector<double>> result;
+    result.reserve(mat.n_rows);
 
+    for (size_t i = 0; i < mat.n_rows; ++i)
+    {
+        std::vector<double> row;
+        row.reserve(mat.n_cols);
+        for (size_t j = 0; j < mat.n_cols; ++j)
+        {
+            row.push_back(mat(i, j)); // Push each element
+        }
+        result.push_back(std::move(row)); // Move row to avoid copying
+    }
+
+    return result;
 }
-std::string Density::cubeToDf3(const arma::cube &m) {
+
+std::vector<std::vector<std::vector<double>>> Density::cube_to_nested_vector(const arma::cube &cube) const
+{
+    std::vector<std::vector<std::vector<double>>> result;
+    result.reserve(cube.n_slices);
+
+    for (size_t k = 0; k < cube.n_slices; ++k)
+    {
+        std::vector<std::vector<double>> slice;
+        slice.reserve(cube.n_rows);
+
+        for (size_t i = 0; i < cube.n_rows; ++i)
+        {
+            std::vector<double> row;
+            row.reserve(cube.n_cols);
+            for (size_t j = 0; j < cube.n_cols; ++j)
+            {
+                row.push_back(cube(i, j, k)); // Push each element
+            }
+            slice.push_back(std::move(row)); // Move row to avoid copying
+        }
+        result.push_back(std::move(slice)); // Move slice to avoid copying
+    }
+
+    return result;
+}
+
+void Density::save_to_json(const std::map<std::string, arma::vec> &vector_data,
+                           const arma::cube &density,
+                           const std::string &filename) const
+{
+    json j;
+
+    for (const auto &pair : vector_data)
+    {
+        const std::string &name = pair.first;
+        const arma::vec &vec = pair.second;
+
+        j[name] = arma::conv_to<std::vector<double>>::from(vec);
+    }
+    j["density"] = cube_to_nested_vector(density);
+
+    std::ofstream file(filename);
+    if (!file.is_open())
+    {
+        throw std::runtime_error("Could not open file for writing: " + filename);
+    }
+    file << j.dump(4);
+    file.close();
+}
+
+void Density::save_to_json(const std::map<std::string, arma::vec> &vector_data,
+                           const arma::mat &density,
+                           const std::string &filename) const
+{
+    json j;
+
+    for (const auto &pair : vector_data)
+    {
+        const std::string &name = pair.first;
+        const arma::vec &vec = pair.second;
+
+        j[name] = arma::conv_to<std::vector<double>>::from(vec);
+    }
+
+    j["density"] = mat_to_nested_vector(density);
+
+    std::ofstream file(filename);
+    if (!file.is_open())
+    {
+        throw std::runtime_error("Could not open file for writing: " + filename);
+    }
+    file << j.dump(4);
+    file.close();
+}
+
+arma::cube Density::calculate_density_naive(arma::mat rho, Basis basis, arma::vec xVals, arma::vec yVals, arma::vec zVals)
+{
+    arma::cube result = arma::zeros(xVals.n_rows, yVals.n_rows, zVals.n_rows);
+    arma::mat xSquared = arma::square(xVals) * arma::ones<arma::rowvec>(yVals.n_rows);
+    arma::mat ySquared = arma::ones<arma::colvec>(xVals.n_rows) * arma::square(yVals).t();
+    arma::mat rGrid = arma::sqrt(xSquared + ySquared);
+    for (uint k = 0; k < rGrid.n_rows; k++)
+    {
+        arma::vec rVals = rGrid.row(k).t();
+        arma::mat density = calculate_density_naive(rho, basis, rVals, zVals);
+        result.row(k) = density;
+    }
+
+    return result;
+}
+std::string Density::cubeToDf3(const arma::cube &m)
+{
     std::stringstream ss(std::stringstream::out | std::stringstream::binary);
     int nx = m.n_rows;
     int ny = m.n_cols;

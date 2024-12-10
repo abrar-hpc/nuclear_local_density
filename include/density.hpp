@@ -1,12 +1,14 @@
 #pragma once
 
 #include <armadillo>
+#include <map>
 #include "basis.hpp"
 
 /**
  * @brief Class for calculating and manipulating nuclear density
  */
-class Density {
+class Density
+{
 public:
     /**
      * @brief Calculate density using a naive approach (2D)
@@ -48,6 +50,11 @@ public:
      */
     void save_density(arma::mat result, arma::vec rVals, arma::vec zVals, std::string filename);
 
+    std::vector<std::vector<double>> mat_to_nested_vector(const arma::mat &mat) const;
+    std::vector<std::vector<std::vector<double>>> cube_to_nested_vector(const arma::cube &cube) const;
+
+    void save_to_json(const std::map<std::string, arma::vec> &vector_data, const arma::cube &density, const std::string &filename) const;
+    void save_to_json(const std::map<std::string, arma::vec> &vector_data, const arma::mat &density, const std::string &filename) const;
     /**
      * @brief Convert a 3D cube to DF3 format
      * @param m Input 3D cube

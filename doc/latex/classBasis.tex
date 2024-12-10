@@ -1,5 +1,5 @@
-\doxysection{Basis Class Reference}
-\hypertarget{classBasis}{}\label{classBasis}\index{Basis@{Basis}}
+\hypertarget{classBasis}{}\doxysection{Basis Class Reference}
+\label{classBasis}\index{Basis@{Basis}}
 
 
 Class representing the basis for nuclear calculations.  
@@ -9,28 +9,32 @@ Class representing the basis for nuclear calculations.
 
 {\ttfamily \#include $<$basis.\+hpp$>$}
 
-\doxysubsubsection*{Public Member Functions}
+\doxysubsection*{Public Member Functions}
 \begin{DoxyCompactItemize}
 \item 
 \mbox{\hyperlink{classBasis_a037dc4c020fea93999918338f28ee5ad}{Basis}} (double b\+\_\+perp, double bz, unsigned int N, double Q, double threshold=1)
-\begin{DoxyCompactList}\small\item\em Constructor for \doxylink{classBasis}{Basis} class. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Constructor for \mbox{\hyperlink{classBasis}{Basis}} class. \end{DoxyCompactList}\item 
 arma\+::vec \mbox{\hyperlink{classBasis_aa3e3e50a5f0c6b3c69fe1088a96a01b0}{z\+Part}} (arma\+::vec z, int nz)
 \begin{DoxyCompactList}\small\item\em Calculate the z-\/dependent part of the basis function. \end{DoxyCompactList}\item 
 arma\+::vec \mbox{\hyperlink{classBasis_ae5645b0cbf32ffa6164c7b4262b96904}{r\+Part}} (arma\+::vec r, int m, int n)
 \begin{DoxyCompactList}\small\item\em Calculate the r-\/dependent part of the basis function. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classBasis_a797f66cc6e76ed3ee08fc55451bb0d48}\label{classBasis_a797f66cc6e76ed3ee08fc55451bb0d48}} 
 void \mbox{\hyperlink{classBasis_a797f66cc6e76ed3ee08fc55451bb0d48}{calculate\+\_\+truncation}} ()
 \begin{DoxyCompactList}\small\item\em Calculate the basis truncation based on the threshold. \end{DoxyCompactList}\item 
 double \mbox{\hyperlink{classBasis_a55ee114abdb03bde57345527ca58e030}{nu}} (int i)
 \begin{DoxyCompactList}\small\item\em Calculate the oscillator frequency for a given quantum number. \end{DoxyCompactList}\item 
 arma\+::mat \mbox{\hyperlink{classBasis_a28c7ac919fa87c8207ddd7c836c50295}{basis\+Func}} (int m, int n, int n\+\_\+z, arma\+::vec z, arma\+::vec r)
 \begin{DoxyCompactList}\small\item\em Calculate the full basis function for given quantum numbers and coordinates. \end{DoxyCompactList}\end{DoxyCompactItemize}
-\doxysubsubsection*{Public Attributes}
+\doxysubsection*{Public Attributes}
 \begin{DoxyCompactItemize}
 \item 
+\mbox{\Hypertarget{classBasis_ab6095856207deef6f202fdc127d7c076}\label{classBasis_ab6095856207deef6f202fdc127d7c076}} 
 int \mbox{\hyperlink{classBasis_ab6095856207deef6f202fdc127d7c076}{m\+Max}}
 \begin{DoxyCompactList}\small\item\em Maximum magnetic quantum number. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classBasis_a611451ea36afb2b83e64e6f12cc8f4f7}\label{classBasis_a611451ea36afb2b83e64e6f12cc8f4f7}} 
 arma\+::ivec \mbox{\hyperlink{classBasis_a611451ea36afb2b83e64e6f12cc8f4f7}{n\+Max}}
 \begin{DoxyCompactList}\small\item\em Maximum radial quantum number for each m. \end{DoxyCompactList}\item 
+\mbox{\Hypertarget{classBasis_a457e804b99cbfb30f81bf2bb6d3f794e}\label{classBasis_a457e804b99cbfb30f81bf2bb6d3f794e}} 
 arma\+::imat \mbox{\hyperlink{classBasis_a457e804b99cbfb30f81bf2bb6d3f794e}{n\+\_\+z\+Max}}
 \begin{DoxyCompactList}\small\item\em Maximum longitudinal quantum number for each (m,n) pair. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
@@ -38,12 +42,12 @@ arma\+::imat \mbox{\hyperlink{classBasis_a457e804b99cbfb30f81bf2bb6d3f794e}{n\+\
 \doxysubsection{Detailed Description}
 Class representing the basis for nuclear calculations. 
 
-Definition at line \mbox{\hyperlink{basis_8hpp_source_l00009}{9}} of file \mbox{\hyperlink{basis_8hpp_source}{basis.\+hpp}}.
+Definition at line 9 of file basis.\+hpp.
 
 
 
 \doxysubsection{Constructor \& Destructor Documentation}
-\Hypertarget{classBasis_a037dc4c020fea93999918338f28ee5ad}\label{classBasis_a037dc4c020fea93999918338f28ee5ad} 
+\mbox{\Hypertarget{classBasis_a037dc4c020fea93999918338f28ee5ad}\label{classBasis_a037dc4c020fea93999918338f28ee5ad}} 
 \index{Basis@{Basis}!Basis@{Basis}}
 \index{Basis@{Basis}!Basis@{Basis}}
 \doxysubsubsection{\texorpdfstring{Basis()}{Basis()}}
@@ -51,7 +55,7 @@ Definition at line \mbox{\hyperlink{basis_8hpp_source_l00009}{9}} of file \mbox{
 
 
 
-Constructor for \doxylink{classBasis}{Basis} class. 
+Constructor for \mbox{\hyperlink{classBasis}{Basis}} class. 
 
 
 \begin{DoxyParams}{Parameters}
@@ -68,12 +72,12 @@ Constructor for \doxylink{classBasis}{Basis} class.
 \end{DoxyParams}
 
 
-Definition at line \mbox{\hyperlink{basis_8cpp_source_l00007}{7}} of file \mbox{\hyperlink{basis_8cpp_source}{basis.\+cpp}}.
+Definition at line 7 of file basis.\+cpp.
 
 
 
 \doxysubsection{Member Function Documentation}
-\Hypertarget{classBasis_a28c7ac919fa87c8207ddd7c836c50295}\label{classBasis_a28c7ac919fa87c8207ddd7c836c50295} 
+\mbox{\Hypertarget{classBasis_a28c7ac919fa87c8207ddd7c836c50295}\label{classBasis_a28c7ac919fa87c8207ddd7c836c50295}} 
 \index{Basis@{Basis}!basisFunc@{basisFunc}}
 \index{basisFunc@{basisFunc}!Basis@{Basis}}
 \doxysubsubsection{\texorpdfstring{basisFunc()}{basisFunc()}}
@@ -101,23 +105,9 @@ arma\+::mat Full basis function
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{basis_8cpp_source_l00065}{65}} of file \mbox{\hyperlink{basis_8cpp_source}{basis.\+cpp}}.
+Definition at line 65 of file basis.\+cpp.
 
-\Hypertarget{classBasis_a797f66cc6e76ed3ee08fc55451bb0d48}\label{classBasis_a797f66cc6e76ed3ee08fc55451bb0d48} 
-\index{Basis@{Basis}!calculate\_truncation@{calculate\_truncation}}
-\index{calculate\_truncation@{calculate\_truncation}!Basis@{Basis}}
-\doxysubsubsection{\texorpdfstring{calculate\_truncation()}{calculate\_truncation()}}
-{\footnotesize\ttfamily void Basis\+::calculate\+\_\+truncation (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
-
-
-
-Calculate the basis truncation based on the threshold. 
-
-
-
-Definition at line \mbox{\hyperlink{basis_8cpp_source_l00043}{43}} of file \mbox{\hyperlink{basis_8cpp_source}{basis.\+cpp}}.
-
-\Hypertarget{classBasis_a55ee114abdb03bde57345527ca58e030}\label{classBasis_a55ee114abdb03bde57345527ca58e030} 
+\mbox{\Hypertarget{classBasis_a55ee114abdb03bde57345527ca58e030}\label{classBasis_a55ee114abdb03bde57345527ca58e030}} 
 \index{Basis@{Basis}!nu@{nu}}
 \index{nu@{nu}!Basis@{Basis}}
 \doxysubsubsection{\texorpdfstring{nu()}{nu()}}
@@ -137,9 +127,9 @@ double Oscillator frequency
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{basis_8cpp_source_l00039}{39}} of file \mbox{\hyperlink{basis_8cpp_source}{basis.\+cpp}}.
+Definition at line 39 of file basis.\+cpp.
 
-\Hypertarget{classBasis_ae5645b0cbf32ffa6164c7b4262b96904}\label{classBasis_ae5645b0cbf32ffa6164c7b4262b96904} 
+\mbox{\Hypertarget{classBasis_ae5645b0cbf32ffa6164c7b4262b96904}\label{classBasis_ae5645b0cbf32ffa6164c7b4262b96904}} 
 \index{Basis@{Basis}!rPart@{rPart}}
 \index{rPart@{rPart}!Basis@{Basis}}
 \doxysubsubsection{\texorpdfstring{rPart()}{rPart()}}
@@ -163,9 +153,9 @@ arma\+::vec R-\/dependent part of the basis function
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{basis_8cpp_source_l00029}{29}} of file \mbox{\hyperlink{basis_8cpp_source}{basis.\+cpp}}.
+Definition at line 29 of file basis.\+cpp.
 
-\Hypertarget{classBasis_aa3e3e50a5f0c6b3c69fe1088a96a01b0}\label{classBasis_aa3e3e50a5f0c6b3c69fe1088a96a01b0} 
+\mbox{\Hypertarget{classBasis_aa3e3e50a5f0c6b3c69fe1088a96a01b0}\label{classBasis_aa3e3e50a5f0c6b3c69fe1088a96a01b0}} 
 \index{Basis@{Basis}!zPart@{zPart}}
 \index{zPart@{zPart}!Basis@{Basis}}
 \doxysubsubsection{\texorpdfstring{zPart()}{zPart()}}
@@ -187,52 +177,7 @@ arma\+::vec Z-\/dependent part of the basis function
 \end{DoxyReturn}
 
 
-Definition at line \mbox{\hyperlink{basis_8cpp_source_l00017}{17}} of file \mbox{\hyperlink{basis_8cpp_source}{basis.\+cpp}}.
-
-
-
-\doxysubsection{Member Data Documentation}
-\Hypertarget{classBasis_ab6095856207deef6f202fdc127d7c076}\label{classBasis_ab6095856207deef6f202fdc127d7c076} 
-\index{Basis@{Basis}!mMax@{mMax}}
-\index{mMax@{mMax}!Basis@{Basis}}
-\doxysubsubsection{\texorpdfstring{mMax}{mMax}}
-{\footnotesize\ttfamily int Basis\+::m\+Max}
-
-
-
-Maximum magnetic quantum number. 
-
-
-
-Definition at line \mbox{\hyperlink{basis_8hpp_source_l00021}{21}} of file \mbox{\hyperlink{basis_8hpp_source}{basis.\+hpp}}.
-
-\Hypertarget{classBasis_a457e804b99cbfb30f81bf2bb6d3f794e}\label{classBasis_a457e804b99cbfb30f81bf2bb6d3f794e} 
-\index{Basis@{Basis}!n\_zMax@{n\_zMax}}
-\index{n\_zMax@{n\_zMax}!Basis@{Basis}}
-\doxysubsubsection{\texorpdfstring{n\_zMax}{n\_zMax}}
-{\footnotesize\ttfamily arma\+::imat Basis\+::n\+\_\+z\+Max}
-
-
-
-Maximum longitudinal quantum number for each (m,n) pair. 
-
-
-
-Definition at line \mbox{\hyperlink{basis_8hpp_source_l00023}{23}} of file \mbox{\hyperlink{basis_8hpp_source}{basis.\+hpp}}.
-
-\Hypertarget{classBasis_a611451ea36afb2b83e64e6f12cc8f4f7}\label{classBasis_a611451ea36afb2b83e64e6f12cc8f4f7} 
-\index{Basis@{Basis}!nMax@{nMax}}
-\index{nMax@{nMax}!Basis@{Basis}}
-\doxysubsubsection{\texorpdfstring{nMax}{nMax}}
-{\footnotesize\ttfamily arma\+::ivec Basis\+::n\+Max}
-
-
-
-Maximum radial quantum number for each m. 
-
-
-
-Definition at line \mbox{\hyperlink{basis_8hpp_source_l00022}{22}} of file \mbox{\hyperlink{basis_8hpp_source}{basis.\+hpp}}.
+Definition at line 17 of file basis.\+cpp.
 
 
 
