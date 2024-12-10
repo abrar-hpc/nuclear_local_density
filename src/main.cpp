@@ -35,10 +35,15 @@ int main()
     arma::vec xVals = arma::linspace(-10, 10, 32);
     arma::vec yVals = arma::linspace(-10, 10, 32);
     auto start3 = std::chrono::high_resolution_clock::now();
-    std::cout << "Calculating 3D density (optimal)..." << std::endl;
-    arma::cube result3d = density.calculate_density(rho, basis, xVals, yVals, zVals);
+    std::cout << "Calculating 3D density (naive)..." << std::endl;
+    arma::cube result3d = density.calculate_density_naive(rho, basis, xVals, yVals, zVals);
     int temps3 = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::high_resolution_clock::now() - start3).count();
-    std::cout << "Total (opt): " << temps3 << " ms" << std::endl;
+    std::cout << "Total (naive): " << temps3 << " ms" << std::endl;
+    auto start4 = std::chrono::high_resolution_clock::now();
+    std::cout << "Calculating 3D density (optimal)..." << std::endl;
+    arma::cube result3d_opt = density.calculate_density_opt(rho, basis, xVals, yVals, zVals);
+    int temps4 = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::high_resolution_clock::now() - start4).count();
+    std::cout << "Total (opt): " << temps4 << " ms" << std::endl;
 
     std::map<std::string, arma::vec> vector_data_3d = {
         {"xVals", xVals},
@@ -46,7 +51,7 @@ int main()
         {"zVals", zVals}};
 
     density.save_to_json(vector_data, result, "data/density.json");
-    density.save_to_json(vector_data_3d, result3d, "data/density3d.json");
+    density.save_to_json(vector_data_3d, result3d_opt, "data/density3d.json");
 
     density.saveToDf3(result3d, "data/example.df3");
 }

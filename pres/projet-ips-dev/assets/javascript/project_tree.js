@@ -7,8 +7,16 @@ var treeData = [
                 'text': 'data',
                 'state': { 'opened': true },
                 'children': [
+                    {
+                        'text': 'results',
+                        'state': { 'opened': true },
+                        'children': [
+                            { 'text': 'output.png', 'icon': 'jstree-file' }
+                        ]
+                    },
                     { 'text': 'density3d.json', 'icon': 'jstree-custom-icon jstree-json-icon' },  // JSON file icon
-                    { 'text': 'rho.arma', 'icon': 'jstree-file' }
+                    { 'text': 'rho.arma', 'icon': 'jstree-file' },
+                    { 'text': 'example.df3', 'icon': 'jstree-file' },
                 ]
             },
             {
